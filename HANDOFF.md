@@ -5,6 +5,45 @@
 
 ---
 
+## Session 2026-12-18 (c): illustrative data replaced with sourced data
+
+### Done
+- **Per-state data (`SD`) is now verified** for all 37 states, from two sources:
+  - **FME DNEMIS portal, Annual School Census 2024:** schools, reporting rate, learners, teachers, classrooms, toilets, the three ratios and female %.
+  - **MICS 2021 snapshot (NBS/UNICEF):** primary completion and adjusted net attendance.
+- **Removed:** the old seeded enrolment, compliance, infra and trend fields; `YR_DATA`; and `getSDForYear`, which added `Math.random()` noise. The Year filter is gone; the Region filter now drives the metric cards too.
+- **National figures:** `NAT` now uses the DNEMIS portal (230,844 schools, 53.7% reporting, 39.83M learners), which replaces the July launch-release figures; the conflict is listed in Sources. Also added:
+  - MICS 2021: attendance 68%, completion 73%, attendance GPI.
+  - NDHS 2024: 49% attendance and 94 girls per 100 boys, shown as a conflict with a definitions note.
+  - WASHNORM 2021: schools with basic water 37%, sanitation 30%, hygiene 35%.
+  - World Bank/UIS: primary pupils 2010–2023.
+- **Compliance score → UBE Standards Score.** This score is **DERIVED** and the method is shown on the page. It averages five components: reporting rate, 35/learners-per-teacher, 35/learners-per-classroom, 30/learners-per-toilet, and budget share ÷ 15%.
+  - Each component is capped at 100. Ratios below 10 are treated as implausible and dropped.
+  - Rivers, Cross River and Nasarawa (under 10% of schools reporting) are not scored.
+  - Implausible published values are flagged ⚠ (Enugu toilets, Ebonyi teachers, Edo female %).
+- **Charts:**
+  - ch1: World Bank primary enrolment series.
+  - ch2: DNEMIS learners by level.
+  - ch3: MICS completion by state.
+  - ch4: DNEMIS + MICS gender parity by level.
+  - ch9: DNEMIS zone ratios (derived).
+- **Infrastructure cards:** water, sanitation and classrooms are now verified.
+- **Briefs 0, 1, 3, 5** rewritten from sources: ASC 2024 snapshot, out-of-school children, learners per teacher, gender parity.
+- **New sources:** `DNEMIS_ASC`, `MICS21`, `WASHNORM21`, `WB_PRM`, `NDHS24`. New `.dbadge` (DERIVED). Five new conflict notes.
+- **Browser-tested:** no console errors; 37 rows and 37 markers; the Region filter works.
+
+### Still ILLUSTRATIVE (no reliable source found)
+- School electricity, internet and textbook availability cards. Sources found were dated (Lawal 2017) or secondary and contradictory (internet estimates ranged 17–60%).
+- Brief #4 (digital infrastructure / EdTech readiness).
+
+### Pending / caveats
+- **MICS state values were transcribed from the NBS PDF text.** The extracted columns were offset by one row; the first value was taken as national. This was checked against UNICEF's Katsina 62.5% completion figure. Re-check against the MICS Survey Findings Report tables before launch.
+- **NDHS 2024 state tables** (attendance and GPI by state) would be newer than MICS 2021. Load them when the full report is retrieved.
+- **The World Bank API was unresponsive** for the other indicators. Secondary enrolment and NER series are not loaded.
+- **The DNEMIS portal is client-rendered.** Per-level state tables were read through the browser. A proper ETL is needed in Phase 1.
+
+---
+
 ## Session 2026-12-18 (b): Q2 2027 launch plan + UI pass, committed & pushed
 
 ### Done

@@ -667,7 +667,12 @@ a.srcl:hover{color:var(--green);}
 .land-new{margin-top:16px;font-size:12.5px;color:var(--text2);background:rgba(52,211,103,.06);border:1px solid var(--border2);border-radius:999px;padding:6px 14px;display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:2px;max-width:92vw;}
 .rm-now{margin-top:14px;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--text2);background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.25);border-radius:999px;padding:5px 12px;}
 .rm-now strong{color:var(--gold);}
-@media(max-width:600px){.btable .hide-sm{display:none;}.land-new{font-size:11.5px;border-radius:12px;}}
+.dbadge{display:inline-block;padding:1px 6px;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:.06em;vertical-align:middle;font-family:var(--mono);background:rgba(100,150,230,.12);color:#8FB2F0;border:1px solid rgba(100,150,230,.3);}
+details.method{margin-top:10px;font-size:13px;color:var(--text2);background:rgba(52,211,103,.04);border:1px solid var(--border2);border-radius:10px;padding:8px 14px;}
+details.method summary{cursor:pointer;color:var(--green);font-weight:600;}
+details.method p{margin-top:8px;line-height:1.7;}
+td.num{font-variant-numeric:tabular-nums;}
+@media(max-width:600px){.btable .hide-sm,table .hide-sm{display:none;}.land-new{font-size:11.5px;border-radius:12px;}}
 
 /* ── SHORT SCREENS ── */
 @media(max-height:700px){
@@ -770,7 +775,7 @@ a.srcl:hover{color:var(--green);}
     <div class="reveal">
       <span class="slbl">01 — National Overview</span>
       <h2 class="stitle">Nigeria Education at a Glance</h2>
-      <p class="ssub">Headline figures are <span class="vbadge">VERIFIED</span> with a cited source; cards marked <span class="ibadge">ILLUSTRATIVE</span> are Phase 1 seeded values awaiting real data. Data retrieved 18 Dec 2026.</p>
+      <p class="ssub">Headline figures are <span class="vbadge">VERIFIED</span> with a cited source; cards marked <span class="dbadge">DERIVED</span> are calculated by Edu-Data from cited data, with the method shown. Data retrieved 18 Dec 2026.</p>
       <div class="ssep"></div>
     </div>
 
@@ -778,13 +783,13 @@ a.srcl:hover{color:var(--green);}
     <div class="kpi-strip reveal">
       <div class="kpi-card">
         <div class="kpi-lbl">Learners on DNEMIS <span class="vbadge">VERIFIED</span></div>
-        <div class="kpi-val"><span id="c1">0</span><span class="unit">M+</span></div>
-        <div class="kpi-sub">1.19M teachers captured · <a class="srcl" href="#" onclick="return openSrc('FME_DNEMIS')">FME, Jul 2026</a></div>
+        <div class="kpi-val"><span id="c1">0</span><span class="unit">M</span></div>
+        <div class="kpi-sub">1.19M teachers · ASC 2024, reporting schools only · <a class="srcl" href="#" onclick="return openSrc('DNEMIS_ASC')">DNEMIS</a></div>
       </div>
       <div class="kpi-card">
         <div class="kpi-lbl">Schools in Nigeria <span class="vbadge">VERIFIED</span></div>
         <div class="kpi-val"><span id="c2">0</span><span class="unit">K</span></div>
-        <div class="kpi-sub">124,548 captured on DNEMIS (58.4%) · <a class="srcl" href="#" onclick="return openSrc('FME_DNEMIS')">FME</a></div>
+        <div class="kpi-sub">124,066 reported to DNEMIS (53.7%) · <a class="srcl" href="#" onclick="return openSrc('DNEMIS_ASC')">DNEMIS, Sep 2026</a></div>
       </div>
       <div class="kpi-card">
         <div class="kpi-lbl">Out-of-School Children <span class="vbadge">VERIFIED</span></div>
@@ -800,13 +805,6 @@ a.srcl:hover{color:var(--green);}
 
     <!-- FILTERS — Year & Region only (both functional) -->
     <div class="fbar reveal">
-      <span class="flbl-sm">Year <span class="ibadge" title="The Year filter only changes the illustrative metric cards and compliance scores">ILLUS.</span></span>
-      <select class="fsel" id="yearSel" onchange="applyFilters()">
-        <option value="2024">2024</option>
-        <option value="2023">2023</option>
-        <option value="2022">2022</option>
-      </select>
-      <div class="fdiv"></div>
       <span class="flbl-sm">Region</span>
       <select class="fsel" id="rSel" onchange="applyFilters()">
         <option value="all">All Regions</option>
@@ -817,25 +815,25 @@ a.srcl:hover{color:var(--green);}
         <option value="SE">South-East</option>
         <option value="SS">South-South</option>
       </select>
-      <div class="factive-tag"><span class="live-dot" style="width:5px;height:5px"></span>&nbsp;Showing live filtered data</div>
+      <div class="factive-tag"><span class="live-dot" style="width:5px;height:5px"></span>&nbsp;Filters metric cards, state tables and budgets</div>
     </div>
 
     <!-- METRIC CARDS -->
     <div class="mgrid reveal">
-      <div class="mcard tip ig" data-tip="Net Enrollment Rate: % of school-age children enrolled. 67.4% means roughly 1 in 3 children is still out of school.">
-        <div class="micon ig">📊</div><div><div class="mname">Net Enrollment Rate <span class="ibadge">ILLUSTRATIVE</span></div><div class="mval" id="m-ner">67.4%</div><div class="mtrend"><span class="up" id="m-ner-t">↑ 2.1%</span>&nbsp;from prior year</div></div>
+      <div class="mcard tip ig" data-tip="Primary net attendance rate (adjusted): % of primary-age children (6–11) attending primary school or higher. MICS 2021: 68%. The 2024 NDHS reports 49% using the unadjusted, primary-only definition, so the two are not directly comparable.">
+        <div class="micon ig">📊</div><div><div class="mname">Primary Net Attendance <span class="vbadge">VERIFIED</span></div><div class="mval" id="m-ner">68%</div><div class="mtrend"><span id="m-ner-t">MICS 2021</span>&nbsp;· <a class="srcl" href="#" onclick="return openSrc('MICS21')">NBS/UNICEF</a></div></div>
       </div>
-      <div class="mcard tip" data-tip="Primary Completion: % of children completing the full primary cycle. 71.2% nationally masks large North/South disparities.">
-        <div class="micon ig">🎓</div><div><div class="mname">Primary Completion <span class="ibadge">ILLUSTRATIVE</span></div><div class="mval" id="m-comp">71.2%</div><div class="mtrend"><span class="up" id="m-comp-t">↑ 0.8%</span>&nbsp;from prior year</div></div>
+      <div class="mcard tip" data-tip="Primary completion rate (SDG 4.1.2): % of children 3–5 years above the last-grade age who completed primary. MICS 2021: 73% nationally; junior secondary 68%, senior secondary 54%. State range 30% (Bauchi) to 99% (Anambra).">
+        <div class="micon ig">🎓</div><div><div class="mname">Primary Completion <span class="vbadge">VERIFIED</span></div><div class="mval" id="m-comp">73%</div><div class="mtrend"><span id="m-comp-t">MICS 2021</span>&nbsp;· <a class="srcl" href="#" onclick="return openSrc('MICS21')">NBS/UNICEF</a></div></div>
       </div>
       <div class="mcard tip" data-tip="Adult Literacy: % of adults (15+) who can read and write. 70.4% in 2024 (World Bank, cited in BudgIT's 2026 FG budget analysis) — ranked 131st of 162 countries.">
         <div class="micon iy">📚</div><div><div class="mname">Adult Literacy Rate <span class="vbadge">VERIFIED</span></div><div class="mval" id="m-lit">70.4%</div><div class="mtrend">2024 · World Bank via <a class="srcl" href="#" onclick="return openSrc('BUDGIT_FG26')">BudgIT</a></div></div>
       </div>
-      <div class="mcard tip" data-tip="Gender Parity Index: ratio of girls to boys enrolled. 1.0 = perfect equality. 0.87 national; drops to 0.68 in North-West.">
-        <div class="micon ig">⚖️</div><div><div class="mname">Gender Parity Index <span class="ibadge">ILLUSTRATIVE</span></div><div class="mval" id="m-gpi">0.87</div><div class="mtrend"><span class="up" id="m-gpi-t">↑ 0.03</span>&nbsp;improving</div></div>
+      <div class="mcard tip" data-tip="Gender Parity Index: girls ÷ boys. 1.00 = parity. MICS 2021 primary attendance GPI 0.99 (JSS 1.05, SSS 1.11). NDHS 2024: 94 girls per 100 boys attending primary + secondary. DNEMIS 2024 enrolment ≈0.97 at primary. Zone values are derived from DNEMIS female-learner shares.">
+        <div class="micon ig">⚖️</div><div><div class="mname">Gender Parity Index <span class="vbadge">VERIFIED</span></div><div class="mval" id="m-gpi">0.99</div><div class="mtrend"><span id="m-gpi-t">Primary attendance · MICS 2021</span>&nbsp;· <a class="srcl" href="#" onclick="return openSrc('MICS21')">source</a></div></div>
       </div>
-      <div class="mcard tip" data-tip="Compliance Score: composite 0–100 per state across data reporting, enrollment, infrastructure, budget, and teacher ratios. Below 60 = Watch List.">
-        <div class="micon io">🏆</div><div><div class="mname">Avg. Compliance Score <span class="ibadge">ILLUSTRATIVE</span></div><div class="mval" id="m-cs">66.8/100</div><div class="mtrend"><span class="up" id="m-cs-t">↑ 4.2pts</span>&nbsp;nationwide</div></div>
+      <div class="mcard tip" data-tip="UBE Standards Score (derived by Edu-Data, 0–100): equal-weight mean of DNEMIS reporting rate, learners per teacher, classroom and toilet against UBE minimum standards, and 2026 education budget share against UNESCO's 15%. States where fewer than 10% of schools reported are not scored.">
+        <div class="micon io">🏆</div><div><div class="mname">Avg. UBE Standards Score <span class="dbadge">DERIVED</span></div><div class="mval" id="m-cs">—</div><div class="mtrend"><span id="m-cs-t"></span>&nbsp;· <a class="srcl" href="#compliance">method</a></div></div>
       </div>
       <div class="mcard tip" data-tip="Federal education allocation in the 2026 Appropriation Act: ₦2.73tn of ₦68.30tn (≈4.0%), per BudgIT. UNESCO benchmark: 15–20% of public expenditure. UBEC was cut 31.4% to ₦441.92bn.">
         <div class="micon ir">💰</div><div><div class="mname">Federal Edu. Budget 2026 <span class="vbadge">VERIFIED</span></div><div class="mval" id="m-fund">₦2.73tn</div><div class="mtrend"><span class="dn">≈4.0%</span>&nbsp;of budget · <a class="srcl" href="#" onclick="return openSrc('BUDGIT_FG26')">BudgIT</a></div></div>
@@ -844,12 +842,12 @@ a.srcl:hover{color:var(--green);}
 
     <!-- CHARTS -->
     <div class="cgrid reveal">
-      <div class="ccard"><div class="ctitle">Enrollment Trend (2019–2024) <span class="ibadge">ILLUSTRATIVE</span></div><div class="csub">Total students across all levels, millions</div><div class="cwrap"><canvas id="ch1"></canvas></div></div>
-      <div class="ccard"><div class="ctitle">Enrollment by Level (2024) <span class="ibadge">ILLUSTRATIVE</span></div><div class="csub">Distribution across education levels</div><div class="cwrap"><canvas id="ch2"></canvas></div></div>
+      <div class="ccard"><div class="ctitle">Primary Enrolment, 2010–2023 <span class="vbadge">VERIFIED</span></div><div class="csub">Pupils in primary education, millions · 2022 not reported · <a class="srcl" href="#" onclick="return openSrc('WB_PRM')">World Bank / UNESCO UIS</a></div><div class="cwrap"><canvas id="ch1"></canvas></div></div>
+      <div class="ccard"><div class="ctitle">Learners by Level, 2024/25 <span class="vbadge">VERIFIED</span></div><div class="csub">Millions, reporting schools only · ≈ remainder of the 39.83M total is not split by level on the portal · <a class="srcl" href="#" onclick="return openSrc('DNEMIS_ASC')">DNEMIS</a></div><div class="cwrap"><canvas id="ch2"></canvas></div></div>
     </div>
     <div class="cgrid reveal">
-      <div class="ccard"><div class="ctitle">Primary Completion by Region <span class="ibadge">ILLUSTRATIVE</span></div><div class="csub">Geopolitical zones vs national average</div><div class="cwrap"><canvas id="ch3"></canvas></div></div>
-      <div class="ccard"><div class="ctitle">Gender Parity by Level <span class="ibadge">ILLUSTRATIVE</span></div><div class="csub">Girls per 100 boys — drops at each transition</div><div class="cwrap"><canvas id="ch4"></canvas></div></div>
+      <div class="ccard"><div class="ctitle">Primary Completion by State <span class="vbadge">VERIFIED</span></div><div class="csub">% completing primary · green = at or above the national 73%, red = below 50% · <a class="srcl" href="#" onclick="return openSrc('MICS21')">MICS 2021</a> (Borno: 7 LGAs)</div><div style="max-height:300px;overflow-y:auto"><div style="height:760px;position:relative"><canvas id="ch3"></canvas></div></div></div>
+      <div class="ccard"><div class="ctitle">Gender Parity by Level <span class="vbadge">VERIFIED</span></div><div class="csub">Girls per 100 boys · parity holds to SSS; gaps open in Islamiyya (IQS) and technical/vocational · <a class="srcl" href="#" onclick="return openSrc('DNEMIS_ASC')">DNEMIS 2024</a> (≈ from female %), <a class="srcl" href="#" onclick="return openSrc('MICS21')">MICS 2021</a></div><div class="cwrap"><canvas id="ch4"></canvas></div></div>
     </div>
   </section>
 
@@ -859,15 +857,16 @@ a.srcl:hover{color:var(--green);}
       <div class="reveal" style="margin-bottom:24px">
         <span class="slbl">02 — State Intelligence</span>
         <h2 class="stitle">Interactive States Map</h2>
-        <p class="ssub">Click any marker to see full state metrics. Colour = compliance score tier.</p>
+        <p class="ssub">Click any marker for verified state figures. Colour = derived UBE Standards Score tier; size = learners on DNEMIS.</p>
         <div class="ssep"></div>
       </div>
       <div id="nmap" class="reveal"></div>
       <div class="mleg reveal">
-        <span class="mleg-lbl">Compliance:</span>
-        <div class="mli"><div class="mldot" style="background:#34D367"></div>80–100 High</div>
-        <div class="mli"><div class="mldot" style="background:#F6A623"></div>60–79 Medium</div>
+        <span class="mleg-lbl">UBE score:</span>
+        <div class="mli"><div class="mldot" style="background:#34D367"></div>75–100</div>
+        <div class="mli"><div class="mldot" style="background:#F6A623"></div>60–74</div>
         <div class="mli"><div class="mldot" style="background:#F56565"></div>Below 60 Watch List</div>
+        <div class="mli"><div class="mldot" style="background:#6B7F72"></div>Not scored (&lt;10% reported)</div>
         <div style="margin-left:auto;font-size:12px;color:var(--text3)">Hover or click a marker for details</div>
       </div>
     </div>
@@ -877,8 +876,9 @@ a.srcl:hover{color:var(--green);}
   <section id="compliance">
     <div class="reveal">
       <span class="slbl">03 — Compliance & Accountability</span>
-      <h2 class="stitle">State Compliance Dashboard</h2>
-      <p class="ssub">Ranked by compliance score — data reporting, infrastructure, budget adherence, and teacher quality. <span class="ibadge">ILLUSTRATIVE</span> scores, enrollment and infra are Phase 1 seeded values; the <strong>Edu % 2026</strong> column is <span class="vbadge">VERIFIED</span> (approved 2026 budgets).</p>
+      <h2 class="stitle">State UBE Standards Dashboard</h2>
+      <p class="ssub">Every column is <span class="vbadge">VERIFIED</span>: learners, reporting rate and ratios from <a class="srcl" href="#" onclick="return openSrc('DNEMIS_ASC')">DNEMIS 2024</a>, primary completion from <a class="srcl" href="#" onclick="return openSrc('MICS21')">MICS 2021</a>, budget share from approved 2026 budgets. The score is <span class="dbadge">DERIVED</span> by Edu-Data.</p>
+      <details class="method"><summary>How the UBE Standards Score is calculated</summary><p>Equal-weight average of five components, each 0–100 and capped at 100: (1) % of schools that reported to DNEMIS; (2) 35 ÷ learners per teacher; (3) 35 ÷ learners per classroom; (4) 30 ÷ learners per toilet (UBE minimum standards); (5) 2026 education budget share ÷ 15% (UNESCO minimum). States where fewer than 10% of schools reported (Rivers, Cross River, Nasarawa) are not scored because their ratios describe a handful of schools. Ratios cover reporting schools only, so a low reporting rate also lowers confidence. ⚠ marks a published figure that looks implausible (e.g. Enugu 3 learners per toilet, Ebonyi 7.1 per teacher, Edo 38% female); a ratio below 10 is left out of that state's average. Thresholds: 75+ high, 60–74 medium, below 60 watch list. This is a screening tool, not an official rating.</p></details>
       <div class="ssep"></div>
     </div>
     <div class="tbar reveal">
@@ -887,13 +887,13 @@ a.srcl:hover{color:var(--green);}
       <button class="tbtn" onclick="switchTab('twatch',this)">Watch List</button>
     </div>
     <div id="tall" class="tcontent active reveal">
-      <div class="twrap"><table><thead><tr><th>#</th><th>State</th><th>Region</th><th>Compliance Score</th><th>Enrollment</th><th>Edu % 2026</th><th>Infra</th><th>Trend</th></tr></thead><tbody id="tb1"></tbody></table></div>
+      <div class="twrap"><table><thead><tr><th>#</th><th>State</th><th>Zone</th><th>UBE Score ≈</th><th>Learners</th><th>Schools Reporting</th><th>Learners / Teacher</th><th class="hide-sm">Learners / Classroom</th><th>Edu % 2026</th><th class="hide-sm">Primary Completion</th></tr></thead><tbody id="tb1"></tbody></table></div>
     </div>
     <div id="ttop" class="tcontent">
-      <div class="twrap"><table><thead><tr><th>#</th><th>State</th><th>Score</th><th>Enrollment</th><th>Infra</th></tr></thead><tbody id="tb2"></tbody></table></div>
+      <div class="twrap"><table><thead><tr><th>#</th><th>State</th><th>Score ≈</th><th>Learners</th><th>Schools Reporting</th></tr></thead><tbody id="tb2"></tbody></table></div>
     </div>
     <div id="twatch" class="tcontent">
-      <div class="twrap"><table><thead><tr><th>#</th><th>State</th><th>Score</th><th>Primary Issue</th><th>Trend</th></tr></thead><tbody id="tb3"></tbody></table></div>
+      <div class="twrap"><table><thead><tr><th>#</th><th>State</th><th>Score ≈</th><th>Main gap (lowest component)</th><th>Schools Reporting</th></tr></thead><tbody id="tb3"></tbody></table></div>
     </div>
   </section>
 
@@ -934,24 +934,24 @@ a.srcl:hover{color:var(--green);}
     <div class="reveal">
       <span class="slbl">05 — Infrastructure & Facilities</span>
       <h2 class="stitle">School Infrastructure Index</h2>
-      <p class="ssub">Verified national counts from DNEMIS and UBEC first; the percentage cards below are <span class="ibadge">ILLUSTRATIVE</span> until DNEMIS facility data is connected (Phase 2).</p>
+      <p class="ssub">Counts and ratios from DNEMIS 2024 and UBEC; water and sanitation access from the WASHNORM 2021 school survey. Electricity, internet and textbook cards remain <span class="ibadge">ILLUSTRATIVE</span>: no reliable national source was found (Dec 2026).</p>
       <div class="ssep"></div>
     </div>
     <div class="kpi-strip reveal">
-      <div class="kpi-card"><div class="kpi-lbl">Classrooms Captured <span class="vbadge">VERIFIED</span></div><div class="kpi-val">730<span class="unit">K</span></div><div class="kpi-sub">DNEMIS, Jul 2026 · <a class="srcl" href="#" onclick="return openSrc('FME_DNEMIS')">FME</a></div></div>
-      <div class="kpi-card"><div class="kpi-lbl">Sanitation Facilities <span class="vbadge">VERIFIED</span></div><div class="kpi-val">607<span class="unit">K</span></div><div class="kpi-sub">DNEMIS, Jul 2026 · <a class="srcl" href="#" onclick="return openSrc('FME_DNEMIS')">FME</a></div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Classrooms Captured <span class="vbadge">VERIFIED</span></div><div class="kpi-val">725.8<span class="unit">K</span></div><div class="kpi-sub">ASC 2024, reporting schools · <a class="srcl" href="#" onclick="return openSrc('DNEMIS_ASC')">DNEMIS</a></div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Toilets Captured <span class="vbadge">VERIFIED</span></div><div class="kpi-val">604.5<span class="unit">K</span></div><div class="kpi-sub">ASC 2024, reporting schools · <a class="srcl" href="#" onclick="return openSrc('DNEMIS_ASC')">DNEMIS</a></div></div>
       <div class="kpi-card"><div class="kpi-lbl">Classrooms in Poor Condition <span class="vbadge">VERIFIED</span></div><div class="kpi-val">234<span class="unit">K</span></div><div class="kpi-sub">Public primary + JSS · UBEC 2024 via <a class="srcl" href="#" onclick="return openSrc('UNICEF_PF')">UNICEF</a></div></div>
       <div class="kpi-card"><div class="kpi-lbl">Primary Teacher Shortfall <span class="vbadge">VERIFIED</span></div><div class="kpi-val">194<span class="unit">K+</span></div><div class="kpi-sub">Public primary · UBEC 2023 via <a class="srcl" href="#" onclick="return openSrc('UNICEF_PF')">UNICEF</a></div></div>
     </div>
     <div class="igrid reveal">
-      <div class="icard"><div class="icard-hdr"><div class="icard-title">🚰 Clean Water Access</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--orange)">48.3%</div><div class="ibar"><div class="ibarf" style="width:48.3%;background:linear-gradient(to right,#e67e22,var(--orange))"></div></div><div class="imeta">Share of schools (seeded)</div></div>
-      <div class="icard"><div class="icard-hdr"><div class="icard-title">🔋 Electricity Access</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--orange)">35.7%</div><div class="ibar"><div class="ibarf" style="width:35.7%;background:linear-gradient(to right,#e67e22,var(--orange))"></div></div><div class="imeta">Share of schools (seeded)</div></div>
-      <div class="icard"><div class="icard-hdr"><div class="icard-title">🏫 Adequate Classrooms</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--green)">61.2%</div><div class="ibar"><div class="ibarf" style="width:61.2%"></div></div><div class="imeta">Meeting classroom-to-pupil ratios</div></div>
-      <div class="icard"><div class="icard-hdr"><div class="icard-title">📶 Internet Connectivity</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--red)">18.4%</div><div class="ibar"><div class="ibarf" style="width:18.4%;background:linear-gradient(to right,#c0392b,var(--red))"></div></div><div class="imeta">Critical gap for digital learning</div></div>
-      <div class="icard"><div class="icard-hdr"><div class="icard-title">🚻 Functional Toilets</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--orange)">52.8%</div><div class="ibar"><div class="ibarf" style="width:52.8%;background:linear-gradient(to right,#e67e22,var(--orange))"></div></div><div class="imeta">Separate male/female facilities</div></div>
-      <div class="icard"><div class="icard-hdr"><div class="icard-title">📖 Textbook Availability</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--green)">74.1%</div><div class="ibar"><div class="ibarf" style="width:74.1%"></div></div><div class="imeta">≥1 textbook per 2 students</div></div>
+      <div class="icard"><div class="icard-hdr"><div class="icard-title">🚰 Basic Water Supply</div><span class="vbadge">VERIFIED</span></div><div class="ipct" style="color:var(--orange)">37%</div><div class="ibar"><div class="ibarf" style="width:37%;background:linear-gradient(to right,#e67e22,var(--orange))"></div></div><div class="imeta">Schools with basic water · urban 49%, rural 31% · <a class="srcl" href="#" onclick="return openSrc('WASHNORM21')">WASHNORM 2021</a></div></div>
+      <div class="icard"><div class="icard-hdr"><div class="icard-title">🔋 Electricity Access</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--orange)">35.7%</div><div class="ibar"><div class="ibarf" style="width:35.7%;background:linear-gradient(to right,#e67e22,var(--orange))"></div></div><div class="imeta">Share of schools (seeded; no reliable national source)</div></div>
+      <div class="icard"><div class="icard-hdr"><div class="icard-title">🏫 Learners per Classroom</div><span class="vbadge">VERIFIED</span></div><div class="ipct" style="color:var(--orange)">60.1</div><div class="ibar"><div class="ibarf" style="width:58%;background:linear-gradient(to right,#e67e22,var(--orange))"></div></div><div class="imeta">UBE standard is 35 (bar = 35 ÷ 60.1) · <a class="srcl" href="#" onclick="return openSrc('DNEMIS_ASC')">DNEMIS 2024</a></div></div>
+      <div class="icard"><div class="icard-hdr"><div class="icard-title">📶 Internet Connectivity</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--red)">18.4%</div><div class="ibar"><div class="ibarf" style="width:18.4%;background:linear-gradient(to right,#c0392b,var(--red))"></div></div><div class="imeta">Share of schools (seeded; no reliable national source)</div></div>
+      <div class="icard"><div class="icard-hdr"><div class="icard-title">🚻 Basic Sanitation</div><span class="vbadge">VERIFIED</span></div><div class="ipct" style="color:var(--red)">30%</div><div class="ibar"><div class="ibarf" style="width:30%;background:linear-gradient(to right,#c0392b,var(--red))"></div></div><div class="imeta">Schools with basic sanitation · 65.9 learners per toilet vs UBE 30 · <a class="srcl" href="#" onclick="return openSrc('WASHNORM21')">WASHNORM 2021</a></div></div>
+      <div class="icard"><div class="icard-hdr"><div class="icard-title">📖 Textbook Availability</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--green)">74.1%</div><div class="ibar"><div class="ibarf" style="width:74.1%"></div></div><div class="imeta">≥1 textbook per 2 students (seeded; no national source)</div></div>
     </div>
-    <div class="ccard reveal" style="margin-top:22px"><div class="ctitle">Infrastructure Index by Geopolitical Zone <span class="ibadge">ILLUSTRATIVE</span></div><div class="csub">Composite score per zone (0–100)</div><div class="cwrap"><canvas id="ch9"></canvas></div></div>
+    <div class="ccard reveal" style="margin-top:22px"><div class="ctitle">Learners per Teacher, Classroom and Toilet by Zone <span class="dbadge">DERIVED</span></div><div class="csub">Zone totals of <a class="srcl" href="#" onclick="return openSrc('DNEMIS_ASC')">DNEMIS 2024</a> state counts (reporting schools; Rivers not reported). Dashed line = UBE standard 35. South-East toilet figure is pulled down by Enugu's implausible published ratio.</div><div class="cwrap"><canvas id="ch9"></canvas></div></div>
   </section>
 
   <!-- ═══ REPORTS ═══ -->
@@ -964,12 +964,12 @@ a.srcl:hover{color:var(--green);}
       <div class="ssep"></div>
     </div>
     <div class="bgrid reveal">
-      <div class="bcard" onclick="openArticle(0)"><span class="btag y">Monthly Brief</span> <span class="ibadge">ILLUSTRATIVE</span><div class="btitle">Q4 2024 National Education Performance Report: Enrollment Gains & Funding Gaps</div><p style="font-size:13px;color:var(--text3);line-height:1.6">National enrollment reached 37.2M in Q4 2024, a 3.2% YoY gain. Per-student funding declined 3.1% in real terms despite nominal budget increase.</p><div class="bmeta"><span>Dec 2024 · 18 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
-      <div class="bcard" onclick="openArticle(1)"><span class="btag g">Research</span> <span class="ibadge">ILLUSTRATIVE</span><div class="btitle">The Out-of-School Children Crisis: North-East Nigeria Analysis 2024</div><p style="font-size:13px;color:var(--text3);line-height:1.6">10.2M children remain out of school. Borno, Yobe, and Zamfara account for 34% of this figure, driven by conflict and infrastructure collapse.</p><div class="bmeta"><span>Nov 2024 · 32 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
+      <div class="bcard" onclick="openArticle(0)"><span class="btag y">Data Brief</span> <span class="vbadge">VERIFIED</span><div class="btitle">Inside the 2024 Annual School Census: What DNEMIS Shows, and What It Does Not</div><p style="font-size:13px;color:var(--text3);line-height:1.6">39.83M learners and 230,844 schools on the 2024 census, but only 53.7% of schools reported; Rivers, Cross River and Nasarawa are near zero.</p><div class="bmeta"><span>Dec 2026 · Sourced</span><span style="color:var(--green);font-size:15px">→</span></div></div>
+      <div class="bcard" onclick="openArticle(1)"><span class="btag g">Research</span> <span class="vbadge">VERIFIED</span><div class="btitle">Out-of-School Children: What the Data Agree On, and Where They Differ</div><p style="font-size:13px;color:var(--text3);line-height:1.6">15M (FG) vs 18.3M (UBEC 2018) use different methods. MICS 2021 primary attendance ranges from 34% in Kebbi to 93% in Lagos.</p><div class="bmeta"><span>Dec 2026 · Sourced</span><span style="color:var(--green);font-size:15px">→</span></div></div>
       <div class="bcard" onclick="openArticle(2)"><span class="btag o">Policy Note</span> <span class="vbadge">VERIFIED</span><div class="btitle">2026 State Education Budgets: Who Meets the 15–20% Benchmark?</div><p style="font-size:13px;color:var(--text3);line-height:1.6">20 of 36 states allocate ≥15% of their approved 2026 budgets to education; only Enugu and Kano exceed 26%. Lagos sits at 5.3%.</p><div class="bmeta"><span>Dec 2026 · Sourced</span><span style="color:var(--green);font-size:15px">→</span></div></div>
-      <div class="bcard" onclick="openArticle(3)"><span class="btag g">Research</span> <span class="ibadge">ILLUSTRATIVE</span><div class="btitle">Teacher-Pupil Ratios: A State-by-State Deficit Analysis</div><p style="font-size:13px;color:var(--text3);line-height:1.6">Nigeria has a shortfall of 277,000 qualified teachers at primary level. North-West ratio stands at 1:62 vs UNESCO's recommended 1:40.</p><div class="bmeta"><span>Sep 2024 · 24 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
+      <div class="bcard" onclick="openArticle(3)"><span class="btag g">Research</span> <span class="vbadge">VERIFIED</span><div class="btitle">Learners per Teacher: A State-by-State View from DNEMIS 2024</div><p style="font-size:13px;color:var(--text3);line-height:1.6">33.6 learners per teacher nationally, but 21 states exceed 35 at primary level; Oyo and Yobe are above 130.</p><div class="bmeta"><span>Dec 2026 · Sourced</span><span style="color:var(--green);font-size:15px">→</span></div></div>
       <div class="bcard" onclick="openArticle(4)"><span class="btag y">Monthly Brief</span> <span class="ibadge">ILLUSTRATIVE</span><div class="btitle">Digital Infrastructure in Nigerian Schools: EdTech Readiness Index 2024</div><p style="font-size:13px;color:var(--text3);line-height:1.6">Only 18.4% of schools have internet. Lagos leads at 61%; Borno trails at 4.2%. A ₦280B investment gap stands between Nigeria and digital learning.</p><div class="bmeta"><span>Aug 2024 · 15 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
-      <div class="bcard" onclick="openArticle(5)"><span class="btag o">Policy Note</span> <span class="ibadge">ILLUSTRATIVE</span><div class="btitle">Gender Parity in Secondary Education: Progress and Remaining Gaps</div><p style="font-size:13px;color:var(--text3);line-height:1.6">National GPI improved to 0.87. South-West achieves near-parity at 0.97, while North-West lags at 0.68 — revealing deep structural inequality.</p><div class="bmeta"><span>Jul 2024 · 20 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
+      <div class="bcard" onclick="openArticle(5)"><span class="btag o">Policy Note</span> <span class="vbadge">VERIFIED</span><div class="btitle">Gender Parity: Near Parity Overall, Gaps in the North-West and in Islamiyya and TVET</div><p style="font-size:13px;color:var(--text3);line-height:1.6">Near parity nationally (0.99 primary attendance), but Zamfara and Kebbi have under 43% female learners, and girls are half of boys in Tech/Voc.</p><div class="bmeta"><span>Dec 2026 · Sourced</span><span style="color:var(--green);font-size:15px">→</span></div></div>
     </div>
     <div style="margin-top:24px;text-align:center" class="reveal"><a href="#sources" class="btn-ghost">How we source &amp; verify data →</a></div>
   </section>
@@ -980,7 +980,7 @@ a.srcl:hover{color:var(--green);}
     <div class="reveal">
       <span class="slbl">07 — Sources & Data Status</span>
       <h2 class="stitle">Where Every Verified Figure Comes From</h2>
-      <p class="ssub">Retrieved 18 Dec 2026. Edu-Data does not hold official figures itself; it cites them. Where sources disagree, both are shown. Seeded Phase 1 values are labelled <span class="ibadge">ILLUSTRATIVE</span> and will be replaced as Phase 2 data pipelines go live.</p>
+      <p class="ssub">Retrieved 18 Dec 2026. Edu-Data does not hold official figures itself; it cites them. Where sources disagree, both are shown. Values Edu-Data calculates from cited data are labelled <span class="dbadge">DERIVED</span>. The few remaining seeded values are labelled <span class="ibadge">ILLUSTRATIVE</span>.</p>
       <div class="ssep"></div>
     </div>
     <div class="twrap reveal"><table><thead><tr><th>Source</th><th>Published</th><th>Used for</th></tr></thead><tbody id="tb-src"></tbody></table></div>
@@ -988,7 +988,11 @@ a.srcl:hover{color:var(--green);}
       <div class="ctitle">Known conflicts between sources</div>
       <ul class="conf-list">
         <li><strong>Out-of-school children:</strong> 15M (Federal Government, Apr 2026) vs 18.3M (UBEC survey for 2018: 10.2M primary + 8.1M JSS) vs ~20M (UNESCO GEM). Different methods and years; the KPI shows the FG figure.</li>
-        <li><strong>Learners:</strong> DNEMIS launch release says 40M+ learners captured; an earlier June 2026 ministry statement said 32M. KPI uses the official launch release.</li>
+        <li><strong>Learners and schools:</strong> the DNEMIS portal (22 Sep 2026) lists 230,844 schools, 124,066 reporting (53.7%) and 39.83M learners. The July 2026 launch release said 213,235 schools, 58.4% captured, 40M+ learners, 730K classrooms and 607K sanitation facilities; a June 2026 ministry statement said 32M learners. The dashboard uses the portal.</li>
+        <li><strong>Primary attendance:</strong> MICS 2021 adjusted net attendance 68% vs NDHS 2024 net attendance 49%. MICS counts primary-age children in primary <em>or higher</em>; NDHS counts primary only. The card shows MICS and says so.</li>
+        <li><strong>Gender parity:</strong> MICS 2021 primary attendance GPI 0.99; NDHS 2024 94 girls per 100 boys (primary + secondary attendance); DNEMIS 2024 primary enrolment ≈0.97 (derived). All three indicate near parity.</li>
+        <li><strong>DNEMIS data quality:</strong> some published state ratios look implausible (Enugu 3 learners per toilet; Ebonyi 7.1 learners per teacher; Edo 38.3% female learners) and are flagged ⚠. Rivers (0%), Cross River (0.9%) and Nasarawa (4.8%) barely reported, so they are not scored.</li>
+        <li><strong>Still illustrative:</strong> school electricity, internet and textbook availability, and the digital infrastructure brief. Available figures are dated or secondary sources that disagree (e.g. internet estimates from 17% to 60% of schools).</li>
         <li><strong>Federal 2026 education budget:</strong> proposal ₦3.52tn (6.1% of ₦58.18tn) vs BudgIT's analysis of the approved Act ₦2.73tn (≈4.0% of ₦68.30tn). The chart uses the approved figure.</li>
         <li><strong>State budgets:</strong> proposal-stage figures (Dec 2025) differ from approved budgets for several states (e.g. Anambra 46.9% proposed vs 10.14% approved). The table uses approved figures.</li>
         <li><strong>Benchmark:</strong> UNESCO's Education 2030 Framework recommends 15–20% of public expenditure (4–6% of GDP). The widely quoted "26%" is not a UNESCO or Abuja Declaration target; the Abuja Declaration's 15% target is for health.</li>
@@ -1218,56 +1222,56 @@ document.getElementById('rm').addEventListener('click',e=>{if(e.target===documen
 // ══════════════════════════════════════
 // DATA
 // ══════════════════════════════════════
-// Year-keyed KPI data
-const YR_DATA={
-  '2024':{students:37.2,schools:58.8,lgas:487,datapts:4.2,ner:'67.4%',nerT:'↑ 2.1%',comp:'71.2%',compT:'↑ 0.8%',lit:'62.0%',gpi:'0.87',gpiT:'↑ 0.03',cs:'66.8/100',csT:'↑ 4.2pts',fund:'₦48,200',fundT:'↓ 3.1%'},
-  '2023':{students:36.0,schools:57.7,lgas:412,datapts:3.8,ner:'65.3%',nerT:'↑ 1.8%',comp:'70.4%',compT:'↑ 1.1%',lit:'60.7%',gpi:'0.84',gpiT:'↑ 0.02',cs:'62.6/100',csT:'↑ 2.8pts',fund:'₦49,700',fundT:'↓ 2.4%'},
-  '2022':{students:34.7,schools:56.2,lgas:380,datapts:3.1,ner:'63.1%',nerT:'↑ 1.4%',comp:'69.6%',compT:'↑ 0.6%',lit:'59.4%',gpi:'0.81',gpiT:'↑ 0.02',cs:'58.4/100',csT:'↑ 1.9pts',fund:'₦51,200',fundT:'↓ 1.8%'}
-};
-
+// Per-state indicators (VERIFIED). One row per state = future `state_indicators` table.
+// schools..fem: FME DNEMIS 2024 Annual School Census portal (all levels, reporting schools only; generated 22 Sep 2026) → SOURCES.DNEMIS_ASC
+//   rate = % of schools that reported; ratios cover reporting schools only, so low-rate states are not comparable.
+//   ltr/lcr/ltoi = learners per teacher / classroom / toilet (UBE minimum standards: 35 / 35 / 30). fem = % female learners.
+// pcomp, pnar: MICS 2021 primary completion rate and adjusted net attendance rate (%) → SOURCES.MICS21 (Borno covers 7 LGAs).
+// lat/lng: state capital, for map placement only.
 const SD=[
-  {name:"FCT Abuja",region:"NC",lat:9.0579,lng:7.4951,enrollment:650000,compliance:91,infra:88,trend:"up"},
-  {name:"Lagos",region:"SW",lat:6.5244,lng:3.3792,enrollment:2100000,compliance:87,infra:82,trend:"up"},
-  {name:"Anambra",region:"SE",lat:6.2107,lng:7.0681,enrollment:720000,compliance:83,infra:79,trend:"up"},
-  {name:"Enugu",region:"SE",lat:6.4584,lng:7.5464,enrollment:580000,compliance:81,infra:76,trend:"stable"},
-  {name:"Ogun",region:"SW",lat:6.9980,lng:3.4737,enrollment:830000,compliance:80,infra:77,trend:"up"},
-  {name:"Rivers",region:"SS",lat:4.8396,lng:6.9116,enrollment:890000,compliance:79,infra:75,trend:"up"},
-  {name:"Delta",region:"SS",lat:5.8904,lng:5.6803,enrollment:760000,compliance:77,infra:72,trend:"up"},
-  {name:"Akwa Ibom",region:"SS",lat:5.0077,lng:7.8536,enrollment:710000,compliance:78,infra:73,trend:"up"},
-  {name:"Edo",region:"SS",lat:6.3350,lng:5.6037,enrollment:720000,compliance:78,infra:74,trend:"stable"},
-  {name:"Ekiti",region:"SW",lat:7.7190,lng:5.3110,enrollment:310000,compliance:78,infra:72,trend:"up"},
-  {name:"Osun",region:"SW",lat:7.5629,lng:4.5200,enrollment:490000,compliance:75,infra:69,trend:"stable"},
-  {name:"Oyo",region:"SW",lat:8.1574,lng:3.6146,enrollment:1200000,compliance:76,infra:70,trend:"stable"},
-  {name:"Imo",region:"SE",lat:5.4920,lng:7.0260,enrollment:590000,compliance:76,infra:71,trend:"stable"},
-  {name:"Abia",region:"SE",lat:5.4527,lng:7.5248,enrollment:430000,compliance:74,infra:68,trend:"up"},
-  {name:"Ondo",region:"SW",lat:7.2500,lng:5.1933,enrollment:620000,compliance:74,infra:68,trend:"stable"},
-  {name:"Cross River",region:"SS",lat:5.8702,lng:8.5988,enrollment:490000,compliance:72,infra:66,trend:"stable"},
-  {name:"Kwara",region:"NC",lat:8.9669,lng:4.3874,enrollment:480000,compliance:73,infra:67,trend:"up"},
-  {name:"Bayelsa",region:"SS",lat:4.7719,lng:6.0699,enrollment:280000,compliance:70,infra:65,trend:"stable"},
-  {name:"Ebonyi",region:"SE",lat:6.2649,lng:8.0137,enrollment:340000,compliance:69,infra:63,trend:"up"},
-  {name:"Kano",region:"NW",lat:12.0022,lng:8.5920,enrollment:1850000,compliance:71,infra:64,trend:"up"},
-  {name:"Kaduna",region:"NW",lat:10.5222,lng:7.4383,enrollment:1100000,compliance:68,infra:62,trend:"stable"},
-  {name:"Plateau",region:"NC",lat:9.2182,lng:9.5179,enrollment:510000,compliance:67,infra:63,trend:"stable"},
-  {name:"Benue",region:"NC",lat:7.3369,lng:8.7400,enrollment:620000,compliance:65,infra:59,trend:"stable"},
-  {name:"Nasarawa",region:"NC",lat:8.5378,lng:8.3259,enrollment:370000,compliance:63,infra:60,trend:"up"},
-  {name:"Niger",region:"NC",lat:9.9306,lng:5.5983,enrollment:680000,compliance:61,infra:57,trend:"stable"},
-  {name:"Kogi",region:"NC",lat:7.7337,lng:6.6906,enrollment:450000,compliance:62,infra:58,trend:"down"},
-  {name:"Bauchi",region:"NE",lat:10.3158,lng:9.8442,enrollment:520000,compliance:58,infra:52,trend:"up"},
-  {name:"Adamawa",region:"NE",lat:9.3265,lng:12.3984,enrollment:420000,compliance:56,infra:51,trend:"stable"},
-  {name:"Taraba",region:"NE",lat:7.8700,lng:11.3600,enrollment:350000,compliance:54,infra:49,trend:"down"},
-  {name:"Katsina",region:"NW",lat:12.9890,lng:7.6006,enrollment:890000,compliance:55,infra:50,trend:"stable"},
-  {name:"Gombe",region:"NE",lat:10.2901,lng:11.1671,enrollment:340000,compliance:53,infra:47,trend:"stable"},
-  {name:"Sokoto",region:"NW",lat:13.0059,lng:5.2476,enrollment:680000,compliance:52,infra:48,trend:"stable"},
-  {name:"Jigawa",region:"NW",lat:12.2280,lng:9.5616,enrollment:620000,compliance:50,infra:46,trend:"down"},
-  {name:"Kebbi",region:"NW",lat:12.4500,lng:4.1997,enrollment:380000,compliance:49,infra:45,trend:"stable"},
-  {name:"Zamfara",region:"NW",lat:12.1666,lng:6.2500,enrollment:410000,compliance:47,infra:43,trend:"down"},
-  {name:"Yobe",region:"NE",lat:12.2939,lng:11.4390,enrollment:310000,compliance:46,infra:40,trend:"stable"},
-  {name:"Borno",region:"NE",lat:11.8333,lng:13.1500,enrollment:420000,compliance:44,infra:38,trend:"up"},
+  {name:"FCT Abuja",region:"NC",lat:9.0579,lng:7.4951,schools:6856,reported:815,rate:11.9,learners:327585,teachers:19878,classrooms:8111,toilets:6064,ltr:16.5,lcr:40.7,ltoi:54,fem:51.3,pcomp:91,pnar:86.9},
+  {name:"Lagos",region:"SW",lat:6.5244,lng:3.3792,schools:14622,reported:12464,rate:85.2,learners:2036042,teachers:131636,classrooms:102620,toilets:84828,ltr:15.5,lcr:46.4,ltoi:24,fem:50.6,pcomp:98,pnar:92.9},
+  {name:"Anambra",region:"SE",lat:6.2107,lng:7.0681,schools:5844,reported:722,rate:12.4,learners:159677,teachers:6931,classrooms:6131,toilets:2281,ltr:23,lcr:22.7,ltoi:70,fem:49.5,pcomp:99,pnar:75.7},
+  {name:"Enugu",region:"SE",lat:6.4584,lng:7.5464,schools:4893,reported:3046,rate:62.3,learners:665361,teachers:43498,classrooms:23308,toilets:220405,ltr:15.3,lcr:25.2,ltoi:3,fem:51.6,pcomp:95,pnar:86.3},
+  {name:"Ogun",region:"SW",lat:6.998,lng:3.4737,schools:11487,reported:4909,rate:42.7,learners:1035082,teachers:64297,classrooms:44358,toilets:27988,ltr:16.1,lcr:36.2,ltoi:37,fem:50.7,pcomp:86,pnar:79.3},
+  {name:"Rivers",region:"SS",lat:4.8396,lng:6.9116,schools:5603,reported:1,rate:0,learners:null,teachers:null,classrooms:null,toilets:null,ltr:null,lcr:null,ltoi:null,fem:null,pcomp:96,pnar:87.5},
+  {name:"Delta",region:"SS",lat:5.8904,lng:5.6803,schools:5337,reported:1893,rate:35.5,learners:451373,teachers:23781,classrooms:18268,toilets:7506,ltr:19,lcr:20.7,ltoi:60.1,fem:49.9,pcomp:92,pnar:82.6},
+  {name:"Akwa Ibom",region:"SS",lat:5.0077,lng:7.8536,schools:4131,reported:2099,rate:50.8,learners:594829,teachers:24181,classrooms:11234,toilets:5964,ltr:24.6,lcr:47.9,ltoi:99.7,fem:51.4,pcomp:94,pnar:85.5},
+  {name:"Edo",region:"SS",lat:6.335,lng:5.6037,schools:4968,reported:1591,rate:32,learners:601462,teachers:17119,classrooms:10871,toilets:13678,ltr:35.1,lcr:43.2,ltoi:44,fem:38.3,pcomp:90,pnar:87.5},
+  {name:"Ekiti",region:"SW",lat:7.719,lng:5.311,schools:2905,reported:2223,rate:76.5,learners:424582,teachers:32674,classrooms:17846,toilets:7943,ltr:13,lcr:28.1,ltoi:53.5,fem:51.6,pcomp:95,pnar:84.5},
+  {name:"Osun",region:"SW",lat:7.5629,lng:4.52,schools:7408,reported:1284,rate:17.3,learners:274428,teachers:9429,classrooms:8035,toilets:3624,ltr:29.1,lcr:23.5,ltoi:75.7,fem:51.2,pcomp:92,pnar:71.6},
+  {name:"Oyo",region:"SW",lat:8.1574,lng:3.6146,schools:9654,reported:7005,rate:72.6,learners:2997053,teachers:71738,classrooms:44715,toilets:21306,ltr:41.8,lcr:86,ltoi:140.7,fem:51.6,pcomp:91,pnar:80.7},
+  {name:"Imo",region:"SE",lat:5.492,lng:7.026,schools:4279,reported:2740,rate:64,learners:1526355,teachers:26441,classrooms:19151,toilets:6050,ltr:57.7,lcr:75.7,ltoi:252.3,fem:50.7,pcomp:98,pnar:85.7},
+  {name:"Abia",region:"SE",lat:5.4527,lng:7.5248,schools:8748,reported:4046,rate:46.3,learners:1686406,teachers:54588,classrooms:34208,toilets:14008,ltr:30.9,lcr:74.7,ltoi:120.4,fem:49.8,pcomp:94,pnar:88.3},
+  {name:"Ondo",region:"SW",lat:7.25,lng:5.1933,schools:6308,reported:2598,rate:41.2,learners:451325,teachers:27356,classrooms:20624,toilets:8559,ltr:16.5,lcr:21.7,ltoi:52.7,fem:50.4,pcomp:91,pnar:85.1},
+  {name:"Cross River",region:"SS",lat:5.8702,lng:8.5988,schools:3907,reported:37,rate:0.9,learners:9231,teachers:687,classrooms:332,toilets:148,ltr:13.4,lcr:21.2,ltoi:62.4,fem:50,pcomp:93,pnar:85.9},
+  {name:"Kwara",region:"NC",lat:8.9669,lng:4.3874,schools:6619,reported:3414,rate:51.6,learners:660631,teachers:42685,classrooms:21054,toilets:9048,ltr:15.5,lcr:34.5,ltoi:73,fem:49.7,pcomp:81,pnar:72.2},
+  {name:"Bayelsa",region:"SS",lat:4.7719,lng:6.0699,schools:2610,reported:1587,rate:60.8,learners:282319,teachers:16638,classrooms:11600,toilets:4949,ltr:17,lcr:24.2,ltoi:57,fem:50.7,pcomp:86,pnar:86.4},
+  {name:"Ebonyi",region:"SE",lat:6.2649,lng:8.0137,schools:2852,reported:1548,rate:54.3,learners:375511,teachers:52587,classrooms:9994,toilets:1214,ltr:7.1,lcr:32.7,ltoi:309.3,fem:52.1,pcomp:96,pnar:83.7},
+  {name:"Kano",region:"NW",lat:12.0022,lng:8.592,schools:15810,reported:11717,rate:74.1,learners:5661463,teachers:84217,classrooms:59610,toilets:31995,ltr:67.2,lcr:93.1,ltoi:176.9,fem:52.1,pcomp:69,pnar:63.5},
+  {name:"Kaduna",region:"NW",lat:10.5222,lng:7.4383,schools:8594,reported:6960,rate:81,learners:2718125,teachers:52998,classrooms:35561,toilets:19489,ltr:51.3,lcr:57,ltoi:139.5,fem:49.9,pcomp:71,pnar:77},
+  {name:"Plateau",region:"NC",lat:9.2182,lng:9.5179,schools:5758,reported:2861,rate:49.7,learners:628699,teachers:23922,classrooms:15905,toilets:5566,ltr:26.3,lcr:33,ltoi:113,fem:50.6,pcomp:79,pnar:78.1},
+  {name:"Benue",region:"NC",lat:7.3369,lng:8.74,schools:8899,reported:2379,rate:26.7,learners:458766,teachers:23921,classrooms:15323,toilets:9432,ltr:19.2,lcr:22.9,ltoi:48.6,fem:50.2,pcomp:74,pnar:75.7},
+  {name:"Nasarawa",region:"NC",lat:8.5378,lng:8.3259,schools:6128,reported:296,rate:4.8,learners:64173,teachers:3430,classrooms:1442,toilets:366,ltr:18.7,lcr:34.7,ltoi:175.3,fem:52,pcomp:69,pnar:64.7},
+  {name:"Niger",region:"NC",lat:9.9306,lng:5.5983,schools:9158,reported:3045,rate:33.2,learners:829110,teachers:33841,classrooms:14440,toilets:4087,ltr:24.5,lcr:44.3,ltoi:202.9,fem:46.1,pcomp:59,pnar:55.7},
+  {name:"Kogi",region:"NC",lat:7.7337,lng:6.6906,schools:5765,reported:2678,rate:46.5,learners:356605,teachers:22098,classrooms:13491,toilets:3860,ltr:16.1,lcr:20.3,ltoi:92.4,fem:50.1,pcomp:84,pnar:85.3},
+  {name:"Bauchi",region:"NE",lat:10.3158,lng:9.8442,schools:6458,reported:6320,rate:97.9,learners:1932456,teachers:40731,classrooms:21227,toilets:9351,ltr:47.4,lcr:66.6,ltoi:206.7,fem:48.6,pcomp:30,pnar:38.2},
+  {name:"Adamawa",region:"NE",lat:9.3265,lng:12.3984,schools:5158,reported:4985,rate:96.6,learners:1633168,teachers:46599,classrooms:22455,toilets:9458,ltr:35,lcr:56.2,ltoi:172.7,fem:49.1,pcomp:73,pnar:65.8},
+  {name:"Taraba",region:"NE",lat:7.87,lng:11.36,schools:5129,reported:2299,rate:44.8,learners:1121176,teachers:13392,classrooms:7739,toilets:1349,ltr:83.7,lcr:91.3,ltoi:831.1,fem:48,pcomp:63,pnar:64},
+  {name:"Katsina",region:"NW",lat:12.989,lng:7.6006,schools:5855,reported:3114,rate:53.2,learners:1988281,teachers:25334,classrooms:17142,toilets:14587,ltr:78.5,lcr:106.9,ltoi:136.3,fem:49.1,pcomp:63,pnar:64},
+  {name:"Gombe",region:"NE",lat:10.2901,lng:11.1671,schools:3494,reported:2016,rate:57.7,learners:660132,teachers:21719,classrooms:10242,toilets:4870,ltr:30.4,lcr:58,ltoi:135.6,fem:48.9,pcomp:50,pnar:43.6},
+  {name:"Sokoto",region:"NW",lat:13.0059,lng:5.2476,schools:4825,reported:4596,rate:95.3,learners:1212573,teachers:18607,classrooms:11062,toilets:4501,ltr:65.2,lcr:82.4,ltoi:269.4,fem:46.3,pcomp:36,pnar:44.2},
+  {name:"Jigawa",region:"NW",lat:12.228,lng:9.5616,schools:4609,reported:4568,rate:99.1,learners:1642807,teachers:25826,classrooms:16882,toilets:11681,ltr:63.6,lcr:77.6,ltoi:140.6,fem:49.5,pcomp:38,pnar:53.5},
+  {name:"Kebbi",region:"NW",lat:12.45,lng:4.1997,schools:3463,reported:3239,rate:93.5,learners:1023860,teachers:18491,classrooms:10664,toilets:4498,ltr:55.4,lcr:68.6,ltoi:227.6,fem:42.8,pcomp:40,pnar:34},
+  {name:"Zamfara",region:"NW",lat:12.1666,lng:6.25,schools:2919,reported:2905,rate:99.5,learners:1061385,teachers:21239,classrooms:12905,toilets:5873,ltr:50,lcr:76.1,ltoi:180.7,fem:41.8,pcomp:45,pnar:37.5},
+  {name:"Yobe",region:"NE",lat:12.2939,lng:11.439,schools:2789,reported:2383,rate:85.4,learners:1140079,teachers:18311,classrooms:12244,toilets:7115,ltr:62.3,lcr:98.8,ltoi:160.2,fem:51.3,pcomp:40,pnar:41.4},
+  {name:"Borno",region:"NE",lat:11.8333,lng:13.15,schools:7002,reported:3683,rate:52.6,learners:1133822,teachers:24790,classrooms:14984,toilets:10838,ltr:45.7,lcr:85,ltoi:104.6,fem:49.6,pcomp:51,pnar:45.5},
 ];
 
 // ══════════════════════════════════════
 // VERIFIED DATA (source-cited). Rule: every figure here has a source key in SOURCES.
-// Retrieved 2026-12-18. Anything outside this block (SD, YR_DATA, most charts) is ILLUSTRATIVE.
+// Retrieved 2026-12-18. SD (above) is verified too. Still ILLUSTRATIVE: electricity, internet and
+// textbook cards in Infrastructure, and brief #4 (digital infrastructure). No reliable source found yet.
 // ══════════════════════════════════════
 const RETRIEVED='18 Dec 2026';
 const SOURCES={
@@ -1284,7 +1288,12 @@ const SOURCES={
   BUDGIT_FG26:{name:'BudgIT — 2026 FG Approved Budget Analysis',date:'Jun 2026',url:'https://budgit.org/wp-content/uploads/2026/06/2026FGApprovedBudgetAnalysisNF_-1.pdf'},
   UNICEF_PF:{name:'UNICEF (2026) — Public Finance for Basic Education in Nigeria (Budget Office series)',date:'2026',url:'https://www.unicef.org/nigeria/media/16181/file/UNICEF%20(2026)%20Public%20Finance%20for%20Basic%20Education%20in%20Nigeria.pdf.pdf'},
   FME_DNEMIS:{name:'Federal Ministry of Education — DNEMIS launch press release',date:'2 Jul 2026',url:'https://x.com/NigEducation/status/2072806334261567916'},
-  FME_OOSC:{name:'Vanguard — FG: 15m Nigerian children out of school',date:'Apr 2026',url:'https://www.vanguardngr.com/2026/04/fg-raises-fresh-alarm-15m-nigerian-children-out-of-school/'}
+  FME_OOSC:{name:'Vanguard — FG: 15m Nigerian children out of school',date:'Apr 2026',url:'https://www.vanguardngr.com/2026/04/fg-raises-fresh-alarm-15m-nigerian-children-out-of-school/'},
+  DNEMIS_ASC:{name:'Federal Ministry of Education — DNEMIS portal, Annual School Census 2024 (school year 2024/25)',date:'Generated 22 Sep 2026',url:'https://emis.education.gov.ng/portal/'},
+  MICS21:{name:'NBS & UNICEF — 2021 MICS Statistical Snapshots (education: attendance, completion, learning)',date:'2022',url:'https://www.nigerianstat.gov.ng/pdfuploads/2021%20MICS%20Statistical%20Snapshots%20Report.pdf'},
+  WASHNORM21:{name:'FMWR, NBS & UNICEF — WASHNORM 2021 infographics (WASH in schools)',date:'2022',url:'https://www.unicef.org/nigeria/media/5956/file/2021WASHNORM%20Infographics.pdf'},
+  WB_PRM:{name:'World Bank WDI (UNESCO UIS data) — Primary education, pupils (SE.PRM.ENRL), Nigeria',date:'Accessed 18 Dec 2026',url:'https://data.worldbank.org/indicator/SE.PRM.ENRL?locations=NG'},
+  NDHS24:{name:'NPC & ICF — 2024 Nigeria Demographic and Health Survey, Summary Report (SR294)',date:'2025',url:'https://dhsprogram.com/pubs/pdf/SR294/SR294.pdf'}
 };
 
 // 2026 state education budgets. Amounts in ₦ billion. share = % of total 2026 budget as reported.
@@ -1339,7 +1348,19 @@ const FED_EDU={labels:['2016','2017','2018','2019','2020','2021','2022','2023','
 
 // National headline figures (verified)
 const NAT={
-  schoolsTotal:213235,schoolsCaptured:124548,coverage:58.4,learners:40,teachers:1.19,classrooms:730000,sanitation:607000, // FME_DNEMIS
+  // DNEMIS_ASC portal (22 Sep 2026). Supersedes the Jul 2026 launch release (213,235 schools, 124,548 reported, 730K classrooms, 607K toilets).
+  schoolsTotal:230844,schoolsCaptured:124066,coverage:53.7,learners:39.83,teachers:1.19,classrooms:725778,sanitation:604479,
+  ltr:33.6,lcr:60.1,ltoi:65.9,femLearners:49.6,femTeachers:55.7,publicLearners:31542433,
+  byLevel:{Primary:23056236,JSS:4337718,SSS:3070775,IQS:906929,'Tech/Voc':146184}, // learners; remainder of total not split by level
+  gpiLevel:{Primary:0.97,JSS:1.05,SSS:1.01,IQS:0.79,'Tech/Voc':0.50}, // ≈ derived: female ÷ male learners from DNEMIS female %
+  // MICS21 (national): attendance and completion
+  pnar:68,pcomp:73,jcomp:68,scomp:54,gpiNar:{Primary:0.99,JSS:1.05,SSS:1.11},readFound:26.8,numFound:25.3,
+  // NDHS24: primary NAR (unadjusted, primary only) 49%; girls per 100 boys attending primary+secondary 94
+  ndhsPnar:49,ndhsGirlsPer100:94,
+  // WASHNORM21: % of schools with basic services
+  washWater:37,washSan:30,washHyg:35,washAll:11,
+  // WB_PRM: primary pupils, millions (2022 not reported)
+  prmSeries:{labels:['2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023'],vals:[21.56,23.67,24.82,26.17,25.80,25.44,25.59,24.54,27.89,28.08,30.10,30.46,null,33.42]},
   lgas:774,
   ooscGov:15,ooscUbec:18.3, // FME_OOSC (2026) ; UBEC 2019 survey for 2018 (10.2M primary + 8.1M JSS), cited in UNICEF_PF
   literacy:70.4, // 2024, World Bank via BUDGIT_FG26
@@ -1348,11 +1369,25 @@ const NAT={
   h1StatesSpend:1049 // BUDGIT_H1, 34 states, Jan–Jun 2026
 };
 
-// Adjust compliance scores per year (2023 ≈ -4pts, 2022 ≈ -8pts)
-function getSDForYear(yr){
-  const adj=yr==='2023'?-4:yr==='2022'?-8:0;
-  return SD.map(s=>({...s,compliance:Math.max(30,s.compliance+adj+(Math.floor(Math.random()*3)-1))}));
+// UBE Standards Score (DERIVED, 0–100). Equal-weight mean of five verified components, each capped at 100:
+//   reporting rate · 35/learner-teacher ratio · 35/learner-classroom ratio · 30/learner-toilet ratio · (2026 edu share ÷ 15%).
+// Not scored when fewer than 10% of schools reported (ratios unrepresentative).
+const SCORE_PARTS=[['Data reporting','rate'],['Teachers','ltr'],['Classrooms','lcr'],['Toilets','ltoi'],['Budget share','bud']];
+function ubeScore(s){
+  if(!s.rate||s.rate<10||!s.ltr)return null;
+  const b=budgetOf(s.name),c=x=>Math.min(100,x);
+  const p={rate:c(s.rate),ltr:c(3500/s.ltr),lcr:c(3500/s.lcr),ltoi:c(3000/s.ltoi),bud:b?c(b.share/15*100):0};
+  // A published ratio below 10 is treated as implausible and left out of the average (flagged ⚠ in the table)
+  ['ltr','lcr','ltoi'].forEach(k=>{if(s[k]<10)delete p[k];});
+  const v=Object.values(p),score=Math.round(v.reduce((a,x)=>a+x,0)/v.length);
+  const weakest=SCORE_PARTS.filter(x=>x[1] in p).reduce((w,x)=>p[x[1]]<p[w[1]]?x:w)[0];
+  return {score,p,weakest};
 }
+const scored=()=>SD.map(s=>({...s,u:ubeScore(s)}));
+const tier=v=>v==null?'na':v>=75?'hi':v>=60?'med':'low';
+const fmtM=v=>v==null?'—':(v/1e6).toFixed(2)+'M';
+// Data-quality flags on published DNEMIS ratios that look implausible
+const dqFlag=s=>(s.ltr&&s.ltr<10)||(s.ltoi&&s.ltoi<10)||(s.fem&&s.fem<40)?' <span class="flag" title="One or more published DNEMIS ratios look implausible; check the source">⚠</span>':'';
 
 // ══════════════════════════════════════
 // INIT
@@ -1361,36 +1396,40 @@ let inited=false;
 function initApp(){
   if(inited)return;inited=true;
   // Verified headline KPIs (do not vary with the illustrative year filter)
-  ac('c1',NAT.learners,0);ac('c2',NAT.schoolsTotal/1000,1);ac('c3',NAT.lgas,0);ac('c4',NAT.ooscGov,0);
-  updateKPIs('2024');
-  initCharts();initMap();renderTables(SD,'all');renderBudgets('all');renderSources();
+  ac('c1',NAT.learners,2);ac('c2',NAT.schoolsTotal/1000,1);ac('c3',NAT.lgas,0);ac('c4',NAT.ooscGov,0);
+  updateKPIs('all');
+  initCharts();initMap();renderTables(scored(),'all');renderBudgets('all');renderSources();
   const obs=new IntersectionObserver((es)=>es.forEach((e,i)=>{if(e.isIntersecting){e.target.style.transitionDelay=(i%3)*.08+'s';e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:.08});
   document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 }
 
-function updateKPIs(yr){
-  // Illustrative metric cards only. Verified cards (literacy, federal budget) are static in the HTML.
-  const d=YR_DATA[yr];
-  document.getElementById('m-ner').textContent=d.ner;
-  document.getElementById('m-ner-t').textContent=d.nerT;
-  document.getElementById('m-comp').textContent=d.comp;
-  document.getElementById('m-comp-t').textContent=d.compT;
-  document.getElementById('m-lit').textContent=d.lit;
-  document.getElementById('m-gpi').textContent=d.gpi;
-  document.getElementById('m-gpi-t').textContent=d.gpiT;
-  document.getElementById('m-cs').textContent=d.cs;
-  document.getElementById('m-cs-t').textContent=d.csT;
+function updateKPIs(region){
+  // Metric cards: national values, or the selected zone's states. Zone values are simple ranges/means of state figures.
+  const all=scored(),rows=region==='all'?all:all.filter(s=>s.region===region);
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.innerHTML=v;};
+  if(region==='all'){
+    set('m-ner',NAT.pnar+'%');set('m-ner-t','MICS 2021 · national');
+    set('m-comp',NAT.pcomp+'%');set('m-comp-t','MICS 2021 · national');
+    set('m-gpi',NAT.gpiNar.Primary.toFixed(2));set('m-gpi-t','Primary attendance · MICS 2021');
+  }else{
+    const rng=k=>{const v=rows.map(s=>s[k]).filter(x=>x!=null);return Math.min(...v)+'–'+Math.max(...v)+'%';};
+    set('m-ner',rng('pnar'));set('m-ner-t',`Range across ${rows.length} states · MICS 2021`);
+    set('m-comp',rng('pcomp'));set('m-comp-t',`Range across ${rows.length} states · MICS 2021`);
+    const f=rows.filter(s=>s.learners),L=f.reduce((a,s)=>a+s.learners,0),F=f.reduce((a,s)=>a+s.learners*s.fem/100,0);
+    set('m-gpi','≈'+(F/(L-F)).toFixed(2));set('m-gpi-t','Enrolment, all levels · DNEMIS 2024');
+  }
+  const sc=rows.map(s=>s.u&&s.u.score).filter(v=>v!=null);
+  set('m-cs','≈'+Math.round(sc.reduce((a,v)=>a+v,0)/sc.length)+'/100');
+  set('m-cs-t',`${sc.length} states scored · derived`);
 }
 
 function applyFilters(){
-  const yr=document.getElementById('yearSel').value;
   const region=document.getElementById('rSel').value;
-  gaEvent('filter_applied',{year:yr,region:region});
-  phEvent('filter_applied',{year:yr,region:region});
-  updateKPIs(yr);
-  const data=getSDForYear(yr);
-  const filtered=region==='all'?data:data.filter(s=>s.region===region);
-  renderTables(filtered,region);
+  gaEvent('filter_applied',{region:region});
+  phEvent('filter_applied',{region:region});
+  updateKPIs(region);
+  const data=scored();
+  renderTables(region==='all'?data:data.filter(s=>s.region===region),region);
   renderBudgets(region);
 }
 
@@ -1409,10 +1448,17 @@ function initCharts(){
   Chart.defaults.font.family="'DM Sans',sans-serif";
   const G='#34D367',G2='#27AE60',Y='#F5C842',O='#F6A623',R='#F56565',T='#64C8B4',B='#6496E6';
   const gs=(id,c1,c2)=>{const g=document.getElementById(id).getContext('2d'),gr=g.createLinearGradient(0,0,0,230);gr.addColorStop(0,c1);gr.addColorStop(1,c2);return gr;};
-  new Chart('ch1',{type:'line',data:{labels:['2019','2020','2021','2022','2023','2024'],datasets:[{label:'Total (M)',data:[32.1,31.8,33.4,34.7,36.0,37.2],borderColor:G,backgroundColor:gs('ch1','rgba(52,211,103,.25)','rgba(52,211,103,0)'),fill:true,tension:.4,pointBackgroundColor:G,pointRadius:4,borderWidth:2},{label:'Primary (M)',data:[19.2,18.9,20.1,20.8,21.4,22.1],borderColor:Y,backgroundColor:'transparent',fill:false,tension:.4,pointBackgroundColor:Y,pointRadius:4,borderWidth:2,borderDash:[4,4]}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:12}}}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'}},y:{grid:{color:'rgba(52,211,103,.06)'},ticks:{callback:v=>v+'M'}}}}});
-  new Chart('ch2',{type:'doughnut',data:{labels:['Primary','Junior Sec.','Senior Sec.','Tertiary','Vocational'],datasets:[{data:[22.1,7.4,4.8,2.1,0.8],backgroundColor:[G,Y,O,T,B],borderColor:'#0D1C11',borderWidth:3,hoverOffset:7}]},options:{responsive:true,maintainAspectRatio:true,cutout:'68%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:12},padding:12}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed}M`}}}}});
-  new Chart('ch3',{type:'bar',data:{labels:['South-West','South-East','South-South','North-Central','North-East','North-West'],datasets:[{label:'Completion %',data:[84.2,80.7,77.4,68.3,52.1,48.6],backgroundColor:[G,T,B,O,Y,R],borderRadius:5,borderSkipped:false},{label:'Nat. Avg',data:[71.2,71.2,71.2,71.2,71.2,71.2],type:'line',borderColor:'rgba(245,200,66,.5)',backgroundColor:'transparent',borderDash:[6,4],borderWidth:1.5,pointRadius:0}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:12}}}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'}},y:{grid:{color:'rgba(52,211,103,.06)'},ticks:{callback:v=>v+'%'},min:0,max:100}}}});
-  new Chart('ch4',{type:'bar',data:{labels:['Pre-primary','Primary','JSS','SSS','Tertiary'],datasets:[{label:'Girls per 100 Boys',data:[94,90,83,79,72],backgroundColor:[G,G,O,O,R].map(c=>c+'CC'),borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:true,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'},min:0,max:100},y:{grid:{color:'rgba(52,211,103,.06)'}}}}});
+  // ch1: primary pupils 2010–2023 (VERIFIED, World Bank / UIS). 2022 not reported → gap.
+  new Chart('ch1',{type:'line',data:{labels:NAT.prmSeries.labels,datasets:[{label:'Primary pupils (M)',data:NAT.prmSeries.vals,borderColor:G,backgroundColor:gs('ch1','rgba(52,211,103,.25)','rgba(52,211,103,0)'),fill:true,tension:.3,pointBackgroundColor:G,pointRadius:3,borderWidth:2,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y}M primary pupils`}}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'}},y:{grid:{color:'rgba(52,211,103,.06)'},ticks:{callback:v=>v+'M'}}}}});
+  // ch2: learners by level, DNEMIS ASC 2024 (VERIFIED; "not split by level" = total − sum of levels, derived)
+  const lv=NAT.byLevel,lvSum=Object.values(lv).reduce((a,v)=>a+v,0),lvRest=Math.round(NAT.learners*1e6-lvSum);
+  new Chart('ch2',{type:'doughnut',data:{labels:[...Object.keys(lv),'Not split by level ≈'],datasets:[{data:[...Object.values(lv),lvRest].map(v=>+(v/1e6).toFixed(2)),backgroundColor:[G,Y,O,T,B,'#4A5E52'],borderColor:'#0D1C11',borderWidth:3,hoverOffset:7}]},options:{responsive:true,maintainAspectRatio:true,cutout:'68%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:12},padding:12}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed}M`}}}}});
+  // ch3: primary completion by state, MICS 2021 (VERIFIED)
+  const pc=[...SD].sort((a,b)=>b.pcomp-a.pcomp);
+  new Chart('ch3',{type:'bar',data:{labels:pc.map(s=>s.name),datasets:[{label:'Primary completion %',data:pc.map(s=>s.pcomp),backgroundColor:pc.map(s=>(s.pcomp>=NAT.pcomp?G:s.pcomp>=50?O:R)+'CC'),borderRadius:3,borderSkipped:false},{label:'National 73%',type:'line',data:pc.map(()=>NAT.pcomp),borderColor:'rgba(245,200,66,.6)',borderDash:[6,4],borderWidth:1.5,pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.datasetIndex?' National: 73%':` ${c.parsed.x}% (${pc[c.dataIndex].region})`}}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'},ticks:{callback:v=>v+'%'},min:0,max:100},y:{grid:{display:false},ticks:{font:{size:11},autoSkip:false}}}}});
+  // ch4: girls per 100 boys by level — DNEMIS 2024 enrolment (≈ derived from female %) and MICS 2021 attendance
+  const gl=['Primary','JSS','SSS','IQS','Tech/Voc'];
+  new Chart('ch4',{type:'bar',data:{labels:gl,datasets:[{label:'Enrolment 2024 (DNEMIS) ≈',data:gl.map(k=>Math.round(NAT.gpiLevel[k]*100)),backgroundColor:G+'CC',borderRadius:4,borderSkipped:false},{label:'Attendance 2021 (MICS)',data:gl.map(k=>NAT.gpiNar[k]?Math.round(NAT.gpiNar[k]*100):null),backgroundColor:T+'CC',borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:true,indexAxis:'y',plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:12}}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.x} girls per 100 boys`}}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'},min:0,max:120},y:{grid:{color:'rgba(52,211,103,.06)'}}}}});
   // ch5: education share of approved 2026 budget, all 36 states + FCT (VERIFIED)
   const bs=[...STATE_BUDGETS].sort((a,b)=>b.share-a.share);
   new Chart('ch5',{type:'bar',data:{labels:bs.map(s=>s.state+((s.conflict||s.partial)?' ⚠':'')),datasets:[
@@ -1428,7 +1474,10 @@ function initCharts(){
   const zn=['NW','NE','NC','SW','SE','SS'],zl={NW:'North-West',NE:'North-East',NC:'North-Central',SW:'South-West',SE:'South-East',SS:'South-South'};
   const zsum=zn.map(z=>+STATE_BUDGETS.filter(b=>b.zone===z).reduce((t,b)=>t+eduAmt(b),0).toFixed(1));
   new Chart('ch8',{type:'bar',data:{labels:zn.map(z=>zl[z]),datasets:[{label:'₦bn',data:zsum,backgroundColor:[R,Y,O,G,T,B].map(c=>c+'CC'),borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ₦${c.parsed.y.toLocaleString()}bn`}}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'}},y:{grid:{color:'rgba(52,211,103,.06)'},ticks:{callback:v=>'₦'+v+'B'}}}}});
-  new Chart('ch9',{type:'bar',data:{labels:['South-West','South-East','South-South','North-Central','North-East','North-West'],datasets:[{label:'Classrooms',data:[78,75,72,61,48,45],backgroundColor:G+'99',borderRadius:4,borderSkipped:false},{label:'Water',data:[67,60,55,44,29,25],backgroundColor:T+'99',borderRadius:4,borderSkipped:false},{label:'Electricity',data:[55,48,44,32,18,14],backgroundColor:Y+'99',borderRadius:4,borderSkipped:false},{label:'Internet',data:[38,27,25,14,6,4],backgroundColor:O+'99',borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:12}}}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'}},y:{grid:{color:'rgba(52,211,103,.06)'},ticks:{callback:v=>v+'%'},min:0,max:100}}}});
+  // ch9: learners per teacher / classroom / toilet by zone (DERIVED: zone sums of DNEMIS state counts; Rivers not reported)
+  const zo=['SW','SE','SS','NC','NE','NW'],zlab={NW:'North-West',NE:'North-East',NC:'North-Central',SW:'South-West',SE:'South-East',SS:'South-South'};
+  const zr=k=>zo.map(z=>{const f=SD.filter(s=>s.region===z&&s.learners);const L=f.reduce((a,s)=>a+s.learners,0),D=f.reduce((a,s)=>a+s[k],0);return +(L/D).toFixed(1);});
+  new Chart('ch9',{type:'bar',data:{labels:zo.map(z=>zlab[z]),datasets:[{label:'Learners per teacher (std 35)',data:zr('teachers'),backgroundColor:G+'99',borderRadius:4,borderSkipped:false},{label:'per classroom (std 35)',data:zr('classrooms'),backgroundColor:T+'99',borderRadius:4,borderSkipped:false},{label:'per toilet (std 30)',data:zr('toilets'),backgroundColor:O+'99',borderRadius:4,borderSkipped:false},{label:'UBE standard (35)',type:'line',data:zo.map(()=>35),borderColor:'rgba(245,200,66,.6)',borderDash:[6,4],borderWidth:1.5,pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:12}}}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'}},y:{grid:{color:'rgba(52,211,103,.06)'},min:0}}}});
 }
 
 // ══════════════════════════════════════
@@ -1437,40 +1486,44 @@ function initCharts(){
 function initMap(){
   const map=L.map('nmap',{center:[9.5,8.0],zoom:5.5,zoomControl:true,attributionControl:false});
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Tiles &copy; Esri'}).addTo(map);
-  SD.forEach(s=>{
-    const col=s.compliance>=80?'#34D367':s.compliance>=65?'#F6A623':s.compliance>=55?'#F5C842':'#F56565';
-    const sz=s.enrollment>1500000?14:s.enrollment>800000?11:s.enrollment>450000?9:7;
-    const ti=s.trend==='up'?'↑':s.trend==='down'?'↓':'→';
-    const tc=s.trend==='up'?'#34D367':s.trend==='down'?'#F56565':'#9EC4AC';
-    const sc=s.compliance>=80?'g':s.compliance>=60?'o':'r';
+  const TC={hi:'#34D367',med:'#F6A623',low:'#F56565',na:'#6B7F72'};
+  scored().forEach(s=>{
+    const u=s.u,t=tier(u&&u.score),col=TC[t],b=budgetOf(s.name);
+    const sz=!s.learners?6:s.learners>2500000?14:s.learners>1500000?11:s.learners>800000?9:7;
+    const row=(k,v,c='')=>`<div class="prow"><span class="pk">${k}</span><span class="pv ${c}">${v}</span></div>`;
     const c=L.circleMarker([s.lat,s.lng],{radius:sz,fillColor:col,color:col,weight:1.5,opacity:.9,fillOpacity:.75}).addTo(map);
-    c.bindPopup(`<div class="pname">${s.name}</div><div class="prow"><span class="pk">Compliance</span><span class="pv ${sc}">${s.compliance}/100</span></div><div class="prow"><span class="pk">Enrollment</span><span class="pv">${(s.enrollment/1e6).toFixed(2)}M</span></div><div class="prow"><span class="pk">Edu % 2026 ✓</span><span class="pv">${budgetOf(s.name)?budgetOf(s.name).share+'%':'—'}</span></div><div class="prow"><span class="pk">Edu ₦ 2026 ✓</span><span class="pv">${budgetOf(s.name)?'₦'+eduAmt(budgetOf(s.name)).toLocaleString()+'bn':'—'}</span></div><div class="prow"><span class="pk">Infra Score</span><span class="pv">${s.infra}/100</span></div><div class="prow"><span class="pk">Trend</span><span class="pv" style="color:${tc}">${ti} ${s.trend}</span></div>`,{maxWidth:230});
+    c.bindPopup(`<div class="pname">${s.name}</div>`+
+      row('UBE score ≈',u?u.score+'/100':'not scored',{hi:'g',med:'o',low:'r',na:''}[t])+
+      row('Learners ✓',fmtM(s.learners))+
+      row('Schools reporting ✓',s.rate+'%')+
+      row('Learners/teacher ✓',s.ltr??'—')+
+      row('Learners/classroom ✓',s.lcr??'—')+
+      row('Primary completion ✓',s.pcomp+'%')+
+      row('Edu % 2026 ✓',b?b.share+'%':'—')+
+      row('Edu ₦ 2026 ✓',b?'₦'+eduAmt(b).toLocaleString()+'bn':'—'),{maxWidth:240});
     c.on('mouseover',function(){this.openPopup();});
   });
 }
-
 // ══════════════════════════════════════
 // TABLES
 // ══════════════════════════════════════
 function renderTables(data,region){
-  const sorted=[...data].sort((a,b)=>b.compliance-a.compliance);
+  // Scored states first (by derived score), then unscored (low reporting), by name
+  const sorted=[...data].sort((a,b)=>(b.u?b.u.score:-1)-(a.u?a.u.score:-1)||a.name.localeCompare(b.name));
+  const bar=s=>{const v=s.u&&s.u.score,t=tier(v);return v==null?`<span class="sn" style="color:var(--text3)" title="Fewer than 10% of schools reported to DNEMIS">not scored</span>`:`<div class="sbw"><div class="sb"><div class="sbf ${t==='hi'?'':'med'}" style="width:${v}%"></div></div><span class="sn ${t}">${v}</span></div>`;};
+  const edu=s=>(b=>b?`<span class="sn ${tier(b.share>=20?80:b.share>=15?65:0)}">${b.share}%</span>`:'—')(budgetOf(s.name));
+  const rep=s=>`<span class="sn ${s.rate>=75?'hi':s.rate>=40?'med':'low'}">${s.rate}%</span>`;
   // All states
-  const b1=document.getElementById('tb1');b1.innerHTML='';
-  sorted.forEach((s,i)=>{
-    const r=i+1,sc=s.compliance>=80?'hi':s.compliance>=60?'med':'low',fc=s.compliance>=80?'':'med',rk=r<=3?`r${r}`:'rn';
-    const th=s.trend==='up'?'<span class="tc up">↑ Up</span>':s.trend==='down'?'<span class="tc dn">↓ Down</span>':'<span class="tc nt">→ Stable</span>';
-    b1.innerHTML+=`<tr><td><span class="rb ${rk}">${r}</span></td><td>${s.name}</td><td><span class="rgbdg region-${s.region.toLowerCase()}">${s.region}</span></td><td><div class="sbw"><div class="sb"><div class="sbf ${fc}" style="width:${s.compliance}%"></div></div><span class="sn ${sc}">${s.compliance}</span></div></td><td>${(s.enrollment/1e6).toFixed(2)}M</td><td>${(b=>b?`<span class="sn ${b.share>=20?'hi':b.share>=15?'med':'low'}">${b.share}%</span>`:'—')(budgetOf(s.name))}</td><td>${s.infra}/100</td><td>${th}</td></tr>`;
-  });
+  let rank=0;
+  document.getElementById('tb1').innerHTML=sorted.map(s=>{
+    const r=s.u?++rank:'—',rk=s.u&&rank<=3?`r${rank}`:'rn';
+    return `<tr><td><span class="rb ${rk}">${r}</span></td><td>${s.name}${dqFlag(s)}</td><td><span class="rgbdg region-${s.region.toLowerCase()}">${s.region}</span></td><td>${bar(s)}</td><td>${fmtM(s.learners)}</td><td>${rep(s)}</td><td class="num">${s.ltr??'—'}</td><td class="num hide-sm">${s.lcr??'—'}</td><td>${edu(s)}</td><td class="num hide-sm">${s.pcomp}%</td></tr>`;
+  }).join('');
   // Top performers
-  const b2=document.getElementById('tb2');b2.innerHTML='';
-  sorted.slice(0,10).forEach((s,i)=>{const rk=i<3?`r${i+1}`:'rn';b2.innerHTML+=`<tr><td><span class="rb ${rk}">${i+1}</span></td><td>${s.name}</td><td><span class="sn hi">${s.compliance}</span></td><td>${(s.enrollment/1e6).toFixed(2)}M</td><td>${s.infra}/100</td></tr>`;});
-  // Watch list
-  const issues={NW:'OoSC Crisis, Low GPI',NE:'Conflict, Infrastructure',NC:'Funding Gaps',SS:'Quality Deficit',SE:'Teacher Shortage',SW:'Urban Pressure'};
-  const b3=document.getElementById('tb3');b3.innerHTML='';
-  sorted.filter(s=>s.compliance<60).forEach((s,i)=>{
-    const th=s.trend==='up'?'<span class="tc up">↑ Improving</span>':s.trend==='down'?'<span class="tc dn">↓ Declining</span>':'<span class="tc nt">→ Stable</span>';
-    b3.innerHTML+=`<tr><td>${i+1}</td><td>${s.name}</td><td><span class="sn low">${s.compliance}</span></td><td style="font-size:12px;color:var(--text3)">${issues[s.region]||'Multiple deficits'}</td><td>${th}</td></tr>`;
-  });
+  document.getElementById('tb2').innerHTML=sorted.filter(s=>s.u).slice(0,10).map((s,i)=>`<tr><td><span class="rb ${i<3?'r'+(i+1):'rn'}">${i+1}</span></td><td>${s.name}</td><td><span class="sn hi">${s.u.score}</span></td><td>${fmtM(s.learners)}</td><td>${rep(s)}</td></tr>`).join('');
+  // Watch list: score < 60, plus states too thin to score
+  const w=sorted.filter(s=>!s.u||s.u.score<60).reverse();
+  document.getElementById('tb3').innerHTML=w.map((s,i)=>`<tr><td>${i+1}</td><td>${s.name}</td><td>${s.u?`<span class="sn low">${s.u.score}</span>`:'<span class="sn" style="color:var(--text3)">—</span>'}</td><td style="font-size:12px;color:var(--text2)">${s.u?'Weakest: '+s.u.weakest:'Only '+s.rate+'% of schools reported to DNEMIS'}</td><td>${rep(s)}</td></tr>`).join('');
 }
 // ══════════════════════════════════════
 // STATE BUDGETS (verified) · SOURCES · EXPORT
@@ -1527,7 +1580,7 @@ function exportBudgetsCSV(){
 }
 function openSrc(key){const s=SOURCES[key];if(s)window.open(s.url,'_blank','noopener');return false;}
 function renderSources(){
-  const used={PT_SE:'2026 state budgets (South-east)',PT_SW:'2026 state budgets (South-west)',PT_SS:'2026 state budgets (South-south)',PT_NW:'2026 state budgets (North-west)',PT_NC:'2026 state budgets (North-central)',PT_NE:'2026 state budgets (North-east)',RIVERS:'Rivers 2026 budget',FCT:'FCT 2026 budget',BUDGIT_SOS:'2025 actual state education spending',BUDGIT_H1:'H1 2026 state education spending',BUDGIT_FG26:'Federal 2026 education budget, UBEC, literacy',UNICEF_PF:'Federal series 2016–2025; teacher & classroom gaps; UBEC OOSC survey',FME_DNEMIS:'Schools, learners, teachers, classrooms, sanitation',FME_OOSC:'Out-of-school children (FG estimate)'};
+  const used={PT_SE:'2026 state budgets (South-east)',PT_SW:'2026 state budgets (South-west)',PT_SS:'2026 state budgets (South-south)',PT_NW:'2026 state budgets (North-west)',PT_NC:'2026 state budgets (North-central)',PT_NE:'2026 state budgets (North-east)',RIVERS:'Rivers 2026 budget',FCT:'FCT 2026 budget',BUDGIT_SOS:'2025 actual state education spending',BUDGIT_H1:'H1 2026 state education spending',BUDGIT_FG26:'Federal 2026 education budget, UBEC, literacy',UNICEF_PF:'Federal series 2016–2025; teacher & classroom gaps; UBEC OOSC survey',FME_DNEMIS:'Earlier national counts (superseded by the portal; see conflicts)',FME_OOSC:'Out-of-school children (FG estimate)',DNEMIS_ASC:'National and per-state learners, schools, reporting rate, teachers, classrooms, toilets, ratios, female share; learners by level; UBE score inputs',MICS21:'Primary attendance, completion, gender parity, foundational learning; per-state attendance and completion',WASHNORM21:'Basic water, sanitation and hygiene in schools',WB_PRM:'Primary enrolment trend 2010–2023',NDHS24:'Primary attendance (alternative definition); girls per 100 boys attending'};
   const tb=document.getElementById('tb-src');if(!tb)return;
   tb.innerHTML=Object.entries(SOURCES).map(([k,s])=>`<tr><td><a class="srcl" href="${s.url}" target="_blank" rel="noopener">${s.name}</a></td><td>${s.date}</td><td style="font-size:13px">${used[k]||''}</td></tr>`).join('');
 }
@@ -1536,12 +1589,12 @@ function renderSources(){
 // ARTICLES
 // ══════════════════════════════════════
 const ARTICLES=[
-{tag:'y',tagText:'Monthly Brief',date:'December 2024',pages:'18 pages',title:'Q4 2024 National Education Performance Report: Enrollment Gains & Funding Gaps',authors:'Edu-Data Nigeria Research Team · DO Take Action',findings:[{val:'37.2M',lbl:'Total enrolled students Q4 2024',color:'var(--green)'},{val:'+3.2%',lbl:'Year-on-year enrollment growth',color:'var(--green)'},{val:'−3.1%',lbl:'Per-student funding in real terms',color:'var(--red)'}],body:`<div class="dr-sec"><div class="dr-sec-title">Executive Summary</div><p class="dr-p">Nigeria's Q4 2024 education data presents a story of two realities: encouraging enrollment growth at the top line, and deepening resource stress underneath. Total enrollment across all levels reached 37.2 million — the highest recorded figure — driven by improved primary access in the South-West and North-Central zones. Yet per-student public funding fell to ₦48,200 in real terms, a 3.1% decline driven by inflation outpacing nominal budget increases.</p><p class="dr-p">This report synthesises data from UBEC, NBS, FME, and World Bank Nigeria education indicators to provide a comprehensive Q4 assessment for policymakers, development partners, and civil society.</p></div><div class="dr-sec"><div class="dr-sec-title">Enrollment Performance</div><p class="dr-p">Primary school enrollment accounts for 22.1 million of the national total — a 3.4% increase year-on-year. Growth is concentrated in six states: Lagos (2.1M), Kano (1.85M), Oyo (1.2M), Kaduna (1.1M), Rivers (890K), and Ogun (830K), which together represent 44% of total national enrollment.</p><div class="dr-callout"><strong>Notable finding:</strong> Net Enrollment Rate rose from 65.3% in 2023 to 67.4% in 2024. Nigeria still has an estimated 10.2 million out-of-school children — the world's second-largest such population.</div></div><div class="dr-sec"><div class="dr-sec-title">Financing Analysis</div><p class="dr-p">The federal education budget reached ₦1.38 trillion in nominal terms in 2024. However, adjusted for inflation (CPI: 33.2%), real education expenditure has declined for the fourth consecutive year.</p><table class="dr-tbl"><thead><tr><th>Zone</th><th>₦/Student</th><th>Change vs 2023</th><th>26% Met?</th></tr></thead><tbody><tr><td>South-West</td><td>₦34,200</td><td style="color:var(--green)">+2.1%</td><td style="color:var(--green)">Yes (6/6)</td></tr><tr><td>South-East</td><td>₦28,100</td><td style="color:var(--orange)">−0.8%</td><td style="color:var(--orange)">Partial (3/5)</td></tr><tr><td>North-Central</td><td>₦21,900</td><td style="color:var(--red)">−4.2%</td><td style="color:var(--red)">No (1/6)</td></tr><tr><td>North-East</td><td>₦15,900</td><td style="color:var(--red)">−6.1%</td><td style="color:var(--red)">No (0/6)</td></tr><tr><td>North-West</td><td>₦16,800</td><td style="color:var(--red)">−5.3%</td><td style="color:var(--red)">No (0/7)</td></tr></tbody></table></div><div class="dr-sec"><div class="dr-sec-title">Policy Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Ring-fence education allocations.</strong> State legislatures should enact budget protection clauses preventing mid-year reallocation of education votes.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Index per-student funding to inflation.</strong> UBEC and FME should jointly develop an Education Financing Index that automatically adjusts capitation grants to track CPI movements.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Targeted enrollment drives in the North.</strong> Community mobilisation grants tied to female enrollment targets should be prioritised in 2025 state budgets.</div></div></div>`},
-{tag:'g',tagText:'Research',date:'November 2024',pages:'32 pages',title:'The Out-of-School Children Crisis: North-East Nigeria Analysis 2024',authors:'Edu-Data Nigeria Research Team · DO Take Action',findings:[{val:'10.2M',lbl:'Children out of school nationally',color:'var(--red)'},{val:'34%',lbl:'From Borno, Yobe & Zamfara alone',color:'var(--red)'},{val:'72%',lbl:'Of OoSC in conflict-affected LGAs',color:'var(--orange)'}],body:`<div class="dr-sec"><div class="dr-sec-title">Executive Summary</div><p class="dr-p">Nigeria remains home to the world's second-largest population of out-of-school children (OoSC), estimated at 10.2 million as of Q3 2024. The North-East geopolitical zone — Borno, Yobe, Adamawa, Gombe, Bauchi, and Taraba — accounts for 3.5 million children, or 34% of the national total, despite representing only 14% of Nigeria's population.</p></div><div class="dr-sec"><div class="dr-sec-title">State-Level Breakdown</div><table class="dr-tbl"><thead><tr><th>State</th><th>OoSC Estimate</th><th>OoSC Rate</th><th>Primary Driver</th></tr></thead><tbody><tr><td>Borno</td><td>820,000</td><td style="color:var(--red)">61%</td><td>Armed conflict, displacement</td></tr><tr><td>Yobe</td><td>630,000</td><td style="color:var(--red)">58%</td><td>Conflict spillover, poverty</td></tr><tr><td>Zamfara</td><td>590,000</td><td style="color:var(--red)">52%</td><td>Banditry, school attacks</td></tr><tr><td>Adamawa</td><td>480,000</td><td style="color:var(--orange)">43%</td><td>Displacement, low GPI</td></tr><tr><td>Gombe</td><td>410,000</td><td style="color:var(--orange)">39%</td><td>Poverty, distance to school</td></tr><tr><td>Bauchi</td><td>380,000</td><td style="color:var(--orange)">36%</td><td>Low female enrollment</td></tr></tbody></table><div class="dr-callout alert"><strong>Critical Alert:</strong> 72% of North-East OoSC are in LGAs classified as conflict-affected. School attacks in Borno and Yobe displaced an estimated 218,000 students in 2023–2024.</div></div><div class="dr-sec"><div class="dr-sec-title">Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Safe Schools acceleration.</strong> Scale from 14 to all 112 LGAs in the North-East, prioritising the 28 highest-risk LGAs with documented attack histories.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Accelerated Learning Programmes.</strong> Fund a 3-year ALP expansion targeting 1.2M overage OoSC through flexible, community-based delivery.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Real-time OoSC tracking.</strong> Deploy Edu-Data's LGA-level monitoring module to flag enrollment drops exceeding 5% within 30 days.</div></div></div>`},
+{tag:'y',tagText:'Data Brief',date:'December 2026',pages:'Verified',verified:true,title:"Inside the 2024 Annual School Census: What DNEMIS Shows, and What It Does Not",authors:'Edu-Data Nigeria Research Team · DO Take Action',findings:[{val:"39.83M",lbl:"Learners in schools that reported to DNEMIS, 2024/25",color:"var(--green)"},{val:"53.7%",lbl:"Of 230,844 schools reported to the census",color:"var(--orange)"},{val:"60.1",lbl:"Learners per classroom vs UBE standard of 35",color:"var(--red)"}],body:`<div class="dr-sec"><div class="dr-sec-title">What the census counts</div><p class="dr-p">The Federal Ministry of Education's DNEMIS portal publishes the 2024 Annual School Census (school year 2024/25). It lists 230,844 schools, of which 124,066 (53.7%) reported. Those schools hold 39,825,932 learners, 1,185,610 teachers, 725,778 classrooms and 604,479 toilets.</p><p class="dr-p">Public schools are 49% of schools (113,723) but teach 79% of learners (31.54M). Private schools are 117,121 schools with 8.27M learners.</p></div><div class="dr-sec"><div class="dr-sec-title">Against UBE minimum standards</div><table class="dr-tbl"><thead><tr><th>Indicator</th><th>Nigeria</th><th>UBE standard</th></tr></thead><tbody><tr><td>Learners per teacher</td><td>33.6</td><td><span style="color:var(--green)">35 ✓</span></td></tr><tr><td>Learners per classroom</td><td>60.1</td><td><span style="color:var(--red)">35 ✗</span></td></tr><tr><td>Learners per toilet</td><td>65.9</td><td><span style="color:var(--red)">30 ✗</span></td></tr><tr><td>Female learners</td><td>49.6%</td><td>—</td></tr><tr><td>Female teachers</td><td>55.7%</td><td>—</td></tr></tbody></table><p class="dr-p">The national teacher ratio meets the standard on paper, but this averages very different states. Kano (67.2), Katsina (78.5) and Taraba (83.7) are far above 35, while several southern states are below 20. Classrooms and toilets fall short almost everywhere: 22 of the 36 reporting states have more than 35 learners per classroom, and 34 have more than 30 per toilet.</p></div><div class="dr-sec"><div class="dr-sec-title">Reporting gaps limit comparison</div><p class="dr-p">Reporting rates range from 99.5% (Zamfara) and 99.1% (Jigawa) to 0% in Rivers, 0.9% in Cross River and 4.8% in Nasarawa. FCT (11.9%), Anambra (12.4%) and Osun (17.3%) are also low. In those states the published learner counts and ratios describe a small, possibly unrepresentative set of schools.</p><div class="dr-callout warn"><strong>Earlier figures differ.</strong> The July 2026 DNEMIS launch release cited 213,235 schools with 58.4% captured. The portal (generated 22 Sep 2026) now lists 230,844 schools and a 53.7% reporting rate. Edu-Data uses the portal figures.</div><div class="dr-callout alert"><strong>Some published ratios look implausible</strong>, e.g. Enugu 3 learners per toilet, Ebonyi 7.1 learners per teacher, Edo 38.3% female learners. They are shown as published and flagged ⚠.</div></div><div class="dr-sec"><div class="dr-sec-title">Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Close the reporting gap first.</strong> Rivers, Cross River, Nasarawa, FCT, Anambra and Osun should reach full census returns before state comparisons are used for allocation.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Publish teacher counts by level.</strong> The portal gives ratios by level, but national teacher totals by level would allow direct primary-teacher gap estimates.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Validate outliers at source.</strong> A short data-quality review of flagged ratios would strengthen trust in the census.</div></div></div><div class="dr-sec"><div class="dr-sec-title">Sources</div><p class="dr-p">Federal Ministry of Education, DNEMIS portal, Annual School Census 2024 (generated 22 Sep 2026); DNEMIS launch release (2 Jul 2026). Retrieved 18 Dec 2026.</p></div>`},
+{tag:'g',tagText:'Research',date:'December 2026',pages:'Verified',verified:true,title:"Out-of-School Children: What the Data Agree On, and Where They Differ",authors:'Edu-Data Nigeria Research Team · DO Take Action',findings:[{val:"15M",lbl:"Children out of school, Federal Government estimate (Apr 2026)",color:"var(--red)"},{val:"68%",lbl:"Primary-age children attending school (MICS 2021, adjusted)",color:"var(--orange)"},{val:"34%",lbl:"Primary attendance in Kebbi, the lowest state (MICS 2021)",color:"var(--red)"}],body:`<div class="dr-sec"><div class="dr-sec-title">Three estimates, three methods</div><table class="dr-tbl"><thead><tr><th>Source</th><th>Estimate</th><th>Basis</th></tr></thead><tbody><tr><td>Federal Government (Apr 2026)</td><td><span style="color:var(--red)">15M</span></td><td>Official statement</td></tr><tr><td>UBEC survey for 2018</td><td>18.3M</td><td>10.2M primary + 8.1M junior secondary</td></tr><tr><td>MICS 2021 (NBS/UNICEF)</td><td>26% girls · 25% boys</td><td>Share of primary-age children not attending any level</td></tr></tbody></table><p class="dr-p">The estimates use different years, age ranges and methods, so they should not be compared as a trend. Edu-Data's headline uses the Federal Government figure.</p></div><div class="dr-sec"><div class="dr-sec-title">Attendance by state</div><p class="dr-p">MICS 2021 measured adjusted primary net attendance: the share of children aged 6–11 attending primary school or higher. Nationally it was 68%, from 39% in the poorest households to 88% in the richest, and 60% in rural areas against 82% in urban areas.</p><table class="dr-tbl"><thead><tr><th>Lowest primary attendance</th><th>%</th><th>Highest</th><th>%</th></tr></thead><tbody><tr><td>Kebbi</td><td><span style="color:var(--red)">34.0</span></td><td>Lagos</td><td><span style="color:var(--green)">92.9</span></td></tr><tr><td>Zamfara</td><td><span style="color:var(--red)">37.5</span></td><td>Abia</td><td><span style="color:var(--green)">88.3</span></td></tr><tr><td>Bauchi</td><td><span style="color:var(--red)">38.2</span></td><td>Edo</td><td><span style="color:var(--green)">87.5</span></td></tr><tr><td>Yobe</td><td><span style="color:var(--red)">41.4</span></td><td>Rivers</td><td><span style="color:var(--green)">87.5</span></td></tr><tr><td>Gombe</td><td><span style="color:var(--red)">43.6</span></td><td>FCT</td><td><span style="color:var(--green)">86.9</span></td></tr><tr><td>Sokoto</td><td><span style="color:var(--red)">44.2</span></td><td>Bayelsa</td><td><span style="color:var(--green)">86.4</span></td></tr><tr><td>Borno (7 LGAs)</td><td><span style="color:var(--red)">45.5</span></td><td>Enugu</td><td><span style="color:var(--green)">86.3</span></td></tr></tbody></table><div class="dr-callout warn"><strong>Definitions matter.</strong> The 2024 NDHS reports that 49% of primary-age children attend primary school. That uses the unadjusted, primary-only definition, so it is lower than MICS's 68% by construction, not necessarily because attendance fell.</div></div><div class="dr-sec"><div class="dr-sec-title">Attending is not the same as learning</div><p class="dr-p">Among children aged 7–14, only 26.8% showed foundational reading skills and 25.3% foundational numeracy (MICS 2021). In the North-West the figures were 9.5% and 9.2%; in the North-East 11.7% and 9.7%; in the South-East 55.6% and 49.0%.</p></div><div class="dr-sec"><div class="dr-sec-title">Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Target the lowest-attendance states.</strong> Kebbi, Zamfara, Bauchi, Yobe, Gombe and Sokoto are all below 45% primary attendance.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Fund learning, not only enrolment.</strong> Fewer than one in three children aged 7–14 can read or do basic maths; enrolment drives must be paired with foundational learning programmes.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Agree a single national OOSC method.</strong> Publishing one method and time series would end the confusion between 15M, 18.3M and other figures.</div></div></div><div class="dr-sec"><div class="dr-sec-title">Sources</div><p class="dr-p">NBS & UNICEF, 2021 MICS Statistical Snapshots; NPC & ICF, 2024 NDHS Summary Report; Federal Government via Vanguard (Apr 2026); UBEC 2018 survey via UNICEF (2026). State values transcribed from the MICS snapshot tables. Retrieved 18 Dec 2026.</p></div>`},
 {tag:'o',tagText:'Policy Note',date:'December 2026',pages:'Verified',verified:true,title:"2026 State Education Budgets: Who Meets the 15–20% Benchmark?",authors:'Edu-Data Nigeria Policy Analysis Unit · DO Take Action',findings:[{val:'20/36',lbl:'States allocating ≥15% of their 2026 budget to education',color:'var(--orange)'},{val:'₦5.63tn',lbl:'Combined 2026 education allocations, 36 states + FCT (14.2% of budgets)',color:'var(--green)'},{val:'≈4.0%',lbl:'Federal 2026 education share (₦2.73tn of ₦68.30tn)',color:'var(--red)'}],body:`<div class="dr-sec"><div class="dr-sec-title">The benchmark</div><p class="dr-p">UNESCO's Education 2030 Framework for Action recommends that governments allocate 15–20% of public expenditure (or 4–6% of GDP) to education. The frequently quoted "26%" is not a UNESCO or Abuja Declaration target; the Abuja Declaration's 15% target is for health. This note measures every state's approved 2026 budget against the 15–20% range.</p></div><div class="dr-sec"><div class="dr-sec-title">Headline findings</div><p class="dr-p">Across the 36 states and FCT, approved 2026 budgets total about ₦39.62tn, of which about ₦5.63tn (14.2%) is allocated to education. Twenty of 36 states reach the 15% minimum; five reach 20% (Enugu 32.21%, Kano 28.6%, Jigawa 25.0%, Kaduna 24.7%, Benue 21.4%). Only Enugu and Kano exceed 26%.</p><div class="dr-callout warn"><strong>Lowest shares:</strong> Lagos 5.3% (₦234.6bn of ₦4.4tn), Imo 5.89%, Edo 6.35%, Zamfara 7.5%, Bayelsa 7.52%, Akwa Ibom 8.15%. FCT shows 7.09%, but that counts only its ₦162bn education capital vote.</div></div><div class="dr-sec"><div class="dr-sec-title">Top and bottom states, 2026 approved budgets</div><table class="dr-tbl"><thead><tr><th>State</th><th>Education %</th><th>Education ₦</th><th>vs 15%</th></tr></thead><tbody><tr><td>Enugu</td><td style="color:var(--green)">32.21%</td><td>₦521.87bn</td><td style="color:var(--green)">✓ Above</td></tr><tr><td>Kano</td><td style="color:var(--green)">28.6%</td><td>≈₦423.3bn</td><td style="color:var(--green)">✓ Above</td></tr><tr><td>Jigawa</td><td style="color:var(--green)">25.0%</td><td>≈₦225.5bn</td><td style="color:var(--green)">✓ Above</td></tr><tr><td>Benue</td><td style="color:var(--green)">21.4%</td><td>₦148.73bn</td><td style="color:var(--green)">✓ Above</td></tr><tr><td>Edo</td><td style="color:var(--red)">6.35%</td><td>₦59.72bn</td><td style="color:var(--red)">✗ Below</td></tr><tr><td>Imo</td><td style="color:var(--red)">5.89%</td><td>₦86.6bn</td><td style="color:var(--red)">✗ Below</td></tr><tr><td>Lagos</td><td style="color:var(--red)">5.3%</td><td>₦234.6bn</td><td style="color:var(--red)">✗ Below</td></tr></tbody></table><p class="dr-p">≈ = derived from the reported share × total budget (the source reported shares only for North-west states). Full 37-row table with sources: Financing section.</p></div><div class="dr-sec"><div class="dr-sec-title">Allocation is not spending</div><p class="dr-p">BudgIT's H1 2026 review found 34 states spent ₦1.049tn on education in January–June 2026. Execution varies sharply: Jigawa devoted 29.9% of actual spending to education, while Akwa Ibom spent 0.6%. In 2025, Kano spent ₦99.69bn of its ₦185.59bn education budget (53.7%), leaving ₦85.9bn unspent.</p><div class="dr-callout alert"><strong>Federal squeeze:</strong> BudgIT's analysis of the 2026 Appropriation Act puts federal education at ₦2.73tn (≈4.0% of spending), and UBEC's allocation fell 31.4% to ₦441.92bn. Lower UBEC funding means less matching-grant money reaching states.</div></div><div class="dr-sec"><div class="dr-sec-title">Data caveats</div><p class="dr-p">Kogi's source figures conflict: ₦169.99bn of ₦820.49bn is 20.7%, but the report states 17.1%. Proposal-stage figures differ from approved budgets for several states (Anambra was reported at 46.9% when proposed, 10.14% approved). Rivers (signed Sept 2026) and FCT are not covered by BudgIT's spending reviews.</p></div><div class="dr-sec"><div class="dr-sec-title">Suggestions for decision-makers</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Track releases, not just allocations.</strong> State Assemblies can require quarterly education budget performance reports; the gap between allocation and spend is where children lose out.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Protect counterpart funds.</strong> With UBEC cut 31.4%, states should ring-fence UBEC matching counterpart funds so available grants are not left unaccessed.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Publish itemised budgets.</strong> States and FCT that bundle education with other social services should publish education-specific lines so citizens can verify the share.</div></div></div><div class="dr-sec"><div class="dr-sec-title">Sources</div><p class="dr-p">Premium Times zonal 2026 state budget analyses (Apr & Oct 2026); TheCitizen (Rivers); TheCable (FCT); BudgIT State of States 2026, H1 2026 Education Expenditure, 2026 FG Approved Budget Analysis. Links in the Sources section. Retrieved 18 Dec 2026.</p></div>`},
-{tag:'g',tagText:'Research',date:'September 2024',pages:'24 pages',title:'Teacher-Pupil Ratios: A State-by-State Deficit Analysis',authors:'Edu-Data Nigeria Research Team · DO Take Action',findings:[{val:'277K',lbl:'Teacher shortfall at primary level',color:'var(--red)'},{val:'1:62',lbl:'North-West average vs 1:40 target',color:'var(--red)'},{val:'31%',lbl:'Teachers lacking minimum qualification',color:'var(--orange)'}],body:`<div class="dr-sec"><div class="dr-sec-title">Executive Summary</div><p class="dr-p">Nigeria's teacher crisis is simultaneously a quantity and quality problem. The national Teacher-Pupil Ratio (TPR) stands at 1:46 — above UNESCO's recommended maximum — but this average conceals extreme state-level disparities. In the North-West, the average TPR reaches 1:62, while rural LGAs in Zamfara record ratios exceeding 1:90. Meanwhile, 31% of practising teachers lack the Nigeria Certificate in Education (NCE) minimum qualification.</p></div><div class="dr-sec"><div class="dr-sec-title">Regional Disparities</div><table class="dr-tbl"><thead><tr><th>Zone</th><th>Avg TPR</th><th>Qualified %</th><th>Female Teachers %</th></tr></thead><tbody><tr><td>South-West</td><td style="color:var(--green)">1:36</td><td style="color:var(--green)">84%</td><td style="color:var(--green)">52%</td></tr><tr><td>South-East</td><td style="color:var(--green)">1:38</td><td style="color:var(--green)">81%</td><td style="color:var(--green)">49%</td></tr><tr><td>North-Central</td><td style="color:var(--orange)">1:49</td><td style="color:var(--orange)">67%</td><td style="color:var(--orange)">38%</td></tr><tr><td>North-East</td><td style="color:var(--red)">1:57</td><td style="color:var(--red)">46%</td><td style="color:var(--red)">18%</td></tr><tr><td>North-West</td><td style="color:var(--red)">1:62</td><td style="color:var(--red)">41%</td><td style="color:var(--red)">21%</td></tr></tbody></table><div class="dr-callout alert"><strong>Crisis zone:</strong> Zamfara State records the worst TPR at 1:89. A child in Zamfara has access to less than half the teacher attention of a child in Lagos (1:32).</div></div><div class="dr-sec"><div class="dr-sec-title">Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Emergency Teacher Training Programme.</strong> Fast-track a 24-month distance NCE programme targeting 277,000 unqualified practitioners via NTI partnerships.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Northern deployment incentives.</strong> Introduce a ₦60,000/month hardship supplement for qualified teachers in LGAs with TPR exceeding 1:60.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Real-time TPR monitoring.</strong> Integrate IPPIS payroll data with Edu-Data's school mapping to produce monthly LGA-level TPR dashboards for State UBEBs.</div></div></div>`},
+{tag:'g',tagText:'Research',date:'December 2026',pages:'Verified',verified:true,title:"Learners per Teacher: A State-by-State View from DNEMIS 2024",authors:'Edu-Data Nigeria Research Team · DO Take Action',findings:[{val:"33.6",lbl:"Learners per teacher nationally, all levels (UBE standard 35)",color:"var(--green)"},{val:"21 of 36",lbl:"Reporting states above 35 learners per teacher at primary level",color:"var(--red)"},{val:"≈62",lbl:"North-West learners per teacher, all levels (derived)",color:"var(--red)"}],body:`<div class="dr-sec"><div class="dr-sec-title">Overview</div><p class="dr-p">On the 2024 Annual School Census, Nigeria has 33.6 learners per teacher across all levels, under the UBE standard of 35. The average hides a deep north–south divide, and the gap is widest at primary level, where 21 of the 36 states with data exceed 35.</p><p class="dr-p">UBEC estimated a shortfall of more than 194,000 public primary teachers (2023, cited by UNICEF 2026).</p></div><div class="dr-sec"><div class="dr-sec-title">Primary level: the most stretched states</div><table class="dr-tbl"><thead><tr><th>State</th><th>Learners per teacher (primary)</th><th>Schools reporting</th></tr></thead><tbody><tr><td>Oyo</td><td><span style="color:var(--red)">131.7</span></td><td>72.6%</td></tr><tr><td>Yobe</td><td><span style="color:var(--red)">131.0</span></td><td>85.4%</td></tr><tr><td>Kano</td><td><span style="color:var(--red)">116.3</span></td><td>74.1%</td></tr><tr><td>Katsina</td><td><span style="color:var(--red)">95.4</span></td><td>53.2%</td></tr><tr><td>Zamfara</td><td><span style="color:var(--red)">94.9</span></td><td>99.5%</td></tr><tr><td>Taraba</td><td><span style="color:var(--red)">93.8</span></td><td>44.8%</td></tr><tr><td>Bauchi</td><td><span style="color:var(--red)">92.5</span></td><td>97.9%</td></tr><tr><td>Kaduna</td><td><span style="color:var(--red)">92.1</span></td><td>81.0%</td></tr><tr><td>Jigawa</td><td><span style="color:var(--red)">89.1</span></td><td>99.1%</td></tr></tbody></table></div><div class="dr-sec"><div class="dr-sec-title">By zone (all levels, derived)</div><table class="dr-tbl"><thead><tr><th>Zone</th><th>Learners per teacher</th></tr></thead><tbody><tr><td>North-West</td><td><span style="color:var(--red)">≈62.1</span></td></tr><tr><td>North-East</td><td><span style="color:var(--red)">≈46.0</span></td></tr><tr><td>South-East</td><td><span style="color:var(--green)">≈24.0</span></td></tr><tr><td>South-South</td><td><span style="color:var(--green)">≈23.5</span></td></tr><tr><td>South-West</td><td><span style="color:var(--green)">≈21.4</span></td></tr><tr><td>North-Central</td><td><span style="color:var(--green)">≈19.6</span></td></tr></tbody></table><p class="dr-p">Zone values are total learners ÷ total teachers across the zone's reporting states (Rivers has no data).</p><div class="dr-callout warn"><strong>Women are under-represented in northern classrooms.</strong> Female teachers are 55.7% nationally but 24.5% in Jigawa, 29.5% in Sokoto, 33.6% in Taraba and 33.9% in Kebbi. Female teachers are associated with girls' enrolment and retention.</div><div class="dr-callout alert"><strong>Check before using:</strong> Ebonyi's published ratio of 7.1 learners per teacher (all levels) looks implausible, and Cross River's 13.4 covers only 0.9% of schools.</div></div><div class="dr-sec"><div class="dr-sec-title">Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Deploy new teachers where ratios exceed 80.</strong> Oyo, Yobe, Kano, Katsina, Zamfara, Taraba, Bauchi, Kaduna and Jigawa are above 85 at primary level.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Recruit and incentivise female teachers in the North-West.</strong> Rural postings with housing and allowances can raise female teacher shares above one-third.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Publish teacher counts by level.</strong> This would allow exact primary teacher gap estimates per state.</div></div></div><div class="dr-sec"><div class="dr-sec-title">Sources</div><p class="dr-p">Federal Ministry of Education, DNEMIS Annual School Census 2024 (generated 22 Sep 2026); UBEC 2023 via UNICEF (2026) Public Finance for Basic Education in Nigeria. Retrieved 18 Dec 2026.</p></div>`},
 {tag:'y',tagText:'Monthly Brief',date:'August 2024',pages:'15 pages',title:'Digital Infrastructure in Nigerian Schools: EdTech Readiness Index 2024',authors:'Edu-Data Nigeria Research Team · DO Take Action',findings:[{val:'18.4%',lbl:'Schools with internet connectivity',color:'var(--red)'},{val:'₦280B',lbl:'Estimated digital infrastructure gap',color:'var(--orange)'},{val:'61%',lbl:'Lagos connectivity vs 4.2% Borno',color:'var(--green)'}],body:`<div class="dr-sec"><div class="dr-sec-title">Executive Summary</div><p class="dr-p">The 2024 Edu-Data EdTech Readiness Index (ERI) presents a composite measure of digital infrastructure across Nigeria's 58,841 registered schools. The national ERI score stands at 24.7 out of 100. Only 18.4% of schools have any form of internet connectivity — up from 14.1% in 2022, but far below the 60% target set in Nigeria's NDEPS 2020–2030. At current growth rates, Nigeria will not reach 60% school connectivity until 2041.</p></div><div class="dr-sec"><div class="dr-sec-title">State Connectivity Rankings</div><table class="dr-tbl"><thead><tr><th>Rank</th><th>State</th><th>Connectivity %</th><th>ERI Score</th></tr></thead><tbody><tr><td>1</td><td>Lagos</td><td style="color:var(--green)">61.2%</td><td style="color:var(--green)">68/100</td></tr><tr><td>2</td><td>FCT Abuja</td><td style="color:var(--green)">58.4%</td><td style="color:var(--green)">64/100</td></tr><tr><td>3</td><td>Rivers</td><td style="color:var(--green)">44.1%</td><td style="color:var(--green)">51/100</td></tr><tr><td>35</td><td>Yobe</td><td style="color:var(--red)">4.7%</td><td style="color:var(--red)">7/100</td></tr><tr><td>36</td><td>Borno</td><td style="color:var(--red)">4.2%</td><td style="color:var(--red)">6/100</td></tr></tbody></table><div class="dr-callout warn"><strong>The digital divide within Nigeria is wider than the divide between many countries.</strong> The gap between Lagos (ERI: 68) and Borno (ERI: 6) is larger than the gap between Kenya and Nigeria as a whole.</div></div><div class="dr-sec"><div class="dr-sec-title">Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Accelerate USPF school connectivity grants.</strong> NCC should increase annual USPF disbursements to schools 4× to ₦16B, prioritising LGAs with zero connected schools.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>MNO zero-rating for educational platforms.</strong> Mandate that MTN, Airtel, Glo, and 9mobile zero-rate approved educational platforms for data-free access.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Offline-first EdTech procurement.</strong> FME's guidelines should mandate offline functionality as a minimum requirement for any platform receiving federal subsidy.</div></div></div>`},
-{tag:'o',tagText:'Policy Note',date:'July 2024',pages:'20 pages',title:'Gender Parity in Secondary Education: Progress and Remaining Gaps',authors:'Edu-Data Nigeria Policy Analysis Unit · DO Take Action',findings:[{val:'0.87',lbl:'National Gender Parity Index 2024',color:'var(--orange)'},{val:'0.68',lbl:'North-West GPI — lowest in Nigeria',color:'var(--red)'},{val:'0.97',lbl:'South-West GPI — near parity',color:'var(--green)'}],body:`<div class="dr-sec"><div class="dr-sec-title">Executive Summary</div><p class="dr-p">Nigeria's national Gender Parity Index improved from 0.77 in 2015 to 0.87 in 2024 at primary level. However, this aggregate progress conceals deepening polarisation: national GPI falls to 0.72 at tertiary level, and the North-West records a senior secondary GPI of just 0.48 — meaning fewer than half as many girls as boys transition from JSS to SSS.</p></div><div class="dr-sec"><div class="dr-sec-title">GPI Across Levels and Regions</div><table class="dr-tbl"><thead><tr><th>Zone</th><th>Primary GPI</th><th>JSS GPI</th><th>SSS GPI</th><th>2030 Target?</th></tr></thead><tbody><tr><td>South-West</td><td style="color:var(--green)">0.97</td><td style="color:var(--green)">0.94</td><td style="color:var(--green)">0.91</td><td style="color:var(--green)">Yes</td></tr><tr><td>South-East</td><td style="color:var(--green)">0.96</td><td style="color:var(--green)">0.93</td><td style="color:var(--green)">0.89</td><td style="color:var(--green)">Yes</td></tr><tr><td>North-Central</td><td style="color:var(--orange)">0.86</td><td style="color:var(--orange)">0.80</td><td style="color:var(--orange)">0.74</td><td style="color:var(--orange)">Uncertain</td></tr><tr><td>North-East</td><td style="color:var(--orange)">0.78</td><td style="color:var(--red)">0.71</td><td style="color:var(--red)">0.61</td><td style="color:var(--red)">No</td></tr><tr><td>North-West</td><td style="color:var(--red)">0.68</td><td style="color:var(--red)">0.59</td><td style="color:var(--red)">0.48</td><td style="color:var(--red)">No</td></tr></tbody></table><div class="dr-callout alert"><strong>The North-West emergency:</strong> At current trajectory, North-West GPI at SSS will reach 0.48 by 2030. Without radical intervention, the region is moving further from parity, not toward it.</div></div><div class="dr-sec"><div class="dr-sec-title">Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Conditional Cash Transfer expansion.</strong> Scale the Girls Education Project CCT from 180,000 to 1.2 million girls, targeting 74 LGAs with GPI below 0.60.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Female teacher parity quotas.</strong> Set a binding target of 40% female teachers in Northern states by 2027, with recruitment bonuses and community housing.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Real-time GPI monitoring.</strong> Integrate Edu-Data's gender parity module into SUBEB reporting to flag LGAs where female enrollment drops more than 3% month-on-month.</div></div></div>`}
+{tag:'o',tagText:'Policy Note',date:'December 2026',pages:'Verified',verified:true,title:"Gender Parity: Near Parity Overall, Gaps in the North-West and in Islamiyya and TVET",authors:'Edu-Data Nigeria Policy Analysis Unit · DO Take Action',findings:[{val:"0.99",lbl:"Primary attendance gender parity index (MICS 2021)",color:"var(--green)"},{val:"94",lbl:"Girls per 100 boys attending primary + secondary (NDHS 2024)",color:"var(--orange)"},{val:"41.8%",lbl:"Female share of learners in Zamfara, the lowest reliable state value",color:"var(--red)"}],body:`<div class="dr-sec"><div class="dr-sec-title">Overview</div><p class="dr-p">National enrolment and attendance are close to gender parity. MICS 2021 found attendance parity indices of 0.99 at primary, 1.05 at junior secondary and 1.11 at senior secondary. The 2024 NDHS found 94 girls attending for every 100 boys across primary and secondary. The gaps that remain are concentrated by state and by type of school.</p></div><div class="dr-sec"><div class="dr-sec-title">Parity by level, 2024 enrolment</div><table class="dr-tbl"><thead><tr><th>Level</th><th>Girls per 100 boys (≈)</th></tr></thead><tbody><tr><td>Primary</td><td>97</td></tr><tr><td>Junior secondary</td><td><span style="color:var(--green)">105</span></td></tr><tr><td>Senior secondary</td><td><span style="color:var(--green)">101</span></td></tr><tr><td>Islamiyya / Qur'anic (IQS)</td><td><span style="color:var(--orange)">79</span></td></tr><tr><td>Technical / vocational</td><td><span style="color:var(--red)">50</span></td></tr></tbody></table><p class="dr-p">Derived from DNEMIS female-learner shares (2024/25, reporting schools). The earlier claim on this page that parity "drops at each transition" is not supported by these data.</p></div><div class="dr-sec"><div class="dr-sec-title">Where girls are under-represented</div><table class="dr-tbl"><thead><tr><th>State</th><th>Female learners (DNEMIS 2024)</th></tr></thead><tbody><tr><td>Zamfara</td><td><span style="color:var(--red)">41.8%</span></td></tr><tr><td>Kebbi</td><td><span style="color:var(--red)">42.8%</span></td></tr><tr><td>Niger</td><td><span style="color:var(--orange)">46.1%</span></td></tr><tr><td>Sokoto</td><td><span style="color:var(--orange)">46.3%</span></td></tr><tr><td>Taraba</td><td><span style="color:var(--orange)">48.0%</span></td></tr></tbody></table><div class="dr-callout alert"><strong>Edo shows 38.3% female learners</strong>, with one LGA at 15.3%. This looks like a data error and is excluded from the list above.</div></div><div class="dr-sec"><div class="dr-sec-title">Completion and learning</div><p class="dr-p">MICS 2021 found equal primary completion (73% girls and boys) but a gap at senior secondary: 51% of girls completed against 57% of boys. Girls outperformed boys in foundational reading nationally (28.2% vs 25.4%), but not in the North-West (8.7% vs 10.2%).</p></div><div class="dr-sec"><div class="dr-sec-title">Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Focus on senior secondary completion.</strong> The gender gap is in completing SSS, not in entering school.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Target Zamfara, Kebbi, Sokoto and Niger.</strong> These states have the lowest female shares of learners.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Open technical and vocational routes to girls.</strong> Girls are half as likely as boys to be enrolled in Tech/Voc institutions.</div></div></div><div class="dr-sec"><div class="dr-sec-title">Sources</div><p class="dr-p">NBS & UNICEF, 2021 MICS Statistical Snapshots; NPC & ICF, 2024 NDHS Summary Report; Federal Ministry of Education, DNEMIS Annual School Census 2024. Retrieved 18 Dec 2026.</p></div>`},
 ];
 
 let curArt=0;

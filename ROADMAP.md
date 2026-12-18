@@ -25,7 +25,7 @@ The schedule has no slack. **The stack migration must start by mid-January 2027*
 ## Phase 0: Foundations (18 Dec 2026 – mid-Jan 2027): 🟡 in progress
 | Item | Status | Notes |
 |---|---|---|
-| Reconcile dashboard figures with official ones | 🟡 | 2026-12-18: national KPIs, federal series, all 36+FCT state education budgets verified and cited. Enrollment, NER, completion, GPI, compliance, infra % and 5 of 6 briefs are still illustrative |
+| Reconcile dashboard figures with official ones | 🟡 | 2026-12-18: national KPIs, federal series, all 36+FCT state education budgets verified and cited. Session (c): state indicators (DNEMIS 2024), attendance/completion/GPI (MICS 2021), WASH (WASHNORM 2021) and 4 more briefs verified. Still illustrative: school electricity, internet, textbooks, brief #4 |
 | Verified/illustrative labelling on every figure | ✅ | Badges plus the Sources section |
 | Source registry with retrieval dates | ✅ | `SOURCES` constant, Sources section |
 | Confirm DNEMIS public-portal access and licence terms | ⬜ | PRD dependency; DNEMIS launched 2 Jul 2026 |
@@ -73,9 +73,9 @@ The schedule has no slack. **The stack migration must start by mid-January 2027*
 | State education actual spend 2025 | 35 states (no Rivers, FCT) | ✅ verified (BudgIT) |
 | State education actual spend H1 2026 | 34 states, national total only | 🟡 per-state table not yet loaded |
 | Federal education allocation 2016–2026 | National | ✅ verified |
-| Schools, learners, teachers (DNEMIS) | National totals | ✅ verified; per-state ⬜ |
+| Schools, learners, teachers (DNEMIS) | National + all 37 states (ASC 2024) | ✅ verified; Rivers not reported |
 | Out-of-school children | National (conflicting estimates shown) | ✅; per-state ⬜ |
-| Enrollment, NER, completion, GPI by state/zone | — | ⬜ illustrative |
-| Infrastructure % (water, power, internet…) | — | ⬜ illustrative |
-| Teacher-pupil ratios by state | — | ⬜ illustrative |
+| Enrolment, attendance, completion, GPI by state | DNEMIS 2024, MICS 2021 | ✅ verified (MICS is 2021; refresh when MICS 7 / NDHS state tables are loaded) |
+| Infrastructure: classrooms, toilets, water, sanitation | DNEMIS 2024, WASHNORM 2021 | ✅ verified · electricity, internet, textbooks ⬜ illustrative (no reliable source) |
+| Learner-teacher ratios by state and level | DNEMIS 2024 | ✅ verified (teacher totals by level not published) |
 | LGA-level anything | — | ⬜ |

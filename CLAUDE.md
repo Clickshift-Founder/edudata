@@ -32,7 +32,7 @@ Source documents (in the repo or Downloads, not code): the AI-agent PRD (Dec 202
 
 1. **Every figure needs a source.** A number shown as fact must have a source, a publication date and a retrieval date. Verified figures carry a key into the `SOURCES` object.
 2. **Never invent or "estimate" figures.** If data is missing, show "—" or "not covered" and say so. Derived values (such as share × total) must be marked `≈` and explained.
-3. **Label everything.** Verified figures get `<span class="vbadge">VERIFIED</span>`. Phase 1 seeded values get `<span class="ibadge">ILLUSTRATIVE</span>`. Never remove an ILLUSTRATIVE label unless the value has been replaced with sourced data.
+3. **Label everything.** Verified figures get `<span class="vbadge">VERIFIED</span>`. Values Edu-Data calculates from cited data (such as the UBE Standards Score) get `<span class="dbadge">DERIVED</span>`, with the method shown. Phase 1 seeded values get `<span class="ibadge">ILLUSTRATIVE</span>`. Never remove an ILLUSTRATIVE label unless the value has been replaced with sourced data.
 4. **Show conflicts; do not hide them.** When sources disagree, show both, say which one is used and why (row `note`, `conflict: true`, and the "Known conflicts" list in the Sources section).
 5. **Prefer approved and actual figures over proposals.** Label budget status (Proposed / Approved / Signed).
 6. **Benchmark:** UNESCO Education 2030 recommends 15–20% of public expenditure (4–6% of GDP). The "26%" figure is not a UNESCO or Abuja Declaration target; the Abuja Declaration's 15% target is for health. Do not reintroduce that error.

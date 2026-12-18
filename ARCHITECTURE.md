@@ -28,12 +28,12 @@ Chart.js 4.4.0 · Leaflet 1.9.4 (Esri dark-grey tiles) · Google Fonts (Plus Jak
 | Landing | `#landing` (~680) | Hero and "Login to Dashboard" |
 | Login modal | `#login-overlay` (~706) | Client-side demo check in `doLogin()`; sets `sessionStorage.edu_ok` |
 | Dashboard shell | `#dashboard` (~737) | Fixed nav, Year and Region filters |
-| 01 Overview | `#overview` | **Verified** KPI strip (DNEMIS, OOSC, LGAs); metric cards (literacy and federal budget verified, the rest illustrative); charts ch1–ch4 (illustrative) |
-| 02 States map | `#mapsec` | Leaflet markers from `SD`; popup shows the verified 2026 education share and amount |
-| 03 Compliance | `#compliance` | Leaderboard from `SD` (illustrative scores) plus the verified `Edu % 2026` column |
+| 01 Overview | `#overview` | **Verified** KPI strip (DNEMIS, OOSC, LGAs); metric cards (attendance, completion, GPI, literacy, federal budget verified; avg UBE score derived), filtered by Region via `updateKPIs(region)`; charts ch1–ch4 verified (World Bank/UIS, DNEMIS, MICS) |
+| 02 States map | `#mapsec` | Leaflet markers from `scored()`; colour = derived UBE score tier, size = learners; popup shows verified DNEMIS, MICS and budget figures |
+| 03 Compliance | `#compliance` | UBE Standards leaderboard (`renderTables`): verified DNEMIS/MICS/budget columns, derived score from `ubeScore()`, method in a `<details>` block, ⚠ data-quality flags via `dqFlag()` |
 | 04 Financing | `#financing` | **Verified**: budget KPIs (`#bud-kpis`), ch5 state shares, ch6 federal split, ch7 federal series, ch8 zone totals, 37-row budget table `#tb4`, CSV export |
-| 05 Infrastructure | `#infrastructure` | Verified DNEMIS/UBEC counts; percentage cards and ch9 illustrative |
-| 06 Reports | `#reports` | 6 briefs in `ARTICLES`; drawer shows a verified or illustrative disclaimer per article |
+| 05 Infrastructure | `#infrastructure` | Verified DNEMIS/UBEC counts; water and sanitation cards verified (WASHNORM 2021); electricity, internet, textbook cards still illustrative; ch9 derived zone ratios from DNEMIS |
+| 06 Reports | `#reports` | 6 briefs in `ARTICLES` (5 verified, #4 digital infrastructure illustrative); drawer shows a verified or illustrative disclaimer per article |
 | 07 Sources | `#sources` | Source registry table `#tb-src` and the known-conflicts list |
 | Roadmap modal | `#rm` | Launch plan planned backward from Q2 2027; "You are here" and countdown computed from `LAUNCH_DATE` |
 
@@ -46,15 +46,15 @@ Chart.js 4.4.0 · Leaflet 1.9.4 (Esri dark-grey tiles) · Google Fonts (Plus Jak
 | `FED_EDU` | **Verified** | federal education allocation 2016–2026, ₦bn | `budget_allocations` (federal) |
 | `NAT` | **Verified** | national headline figures | `indicators` |
 | `RETRIEVED` | n/a | retrieval date string | per-load `data_versions.retrieved_at` |
-| `SD` | Illustrative | per-state enrollment, compliance, infra, trend, lat/lng | `states` + `compliance_scores` |
-| `YR_DATA` | Illustrative | 2022–2024 metric cards | `indicators` |
+| `SD` | Verified | per-state DNEMIS 2024 (schools, reporting rate, learners, teachers, classrooms, toilets, ratios, female %) + MICS 2021 (primary completion, attendance) + lat/lng | `states` + `state_indicators` |
+| `ubeScore()` / `scored()` | Derived | UBE Standards Score: mean of reporting rate, 35/LTR, 35/LCR, 30/LToilet, share/15% (capped 100; ratios <10 dropped; not scored if <10% reported) | computed view |
 | `ARTICLES` | Mixed (`verified:true` on the 2026 budget note only) | brief objects with an HTML body | `briefs` |
 
 Helpers: `eduAmt(b)` (reported amount, or derived share × total), `budgetOf(name)`, `fmtBn(v)`.
 
 ### Main functions
 `initApp` → `ac()` counters, `updateKPIs`, `initCharts`, `initMap`, `renderTables`, `renderBudgets`, `renderSources`.
-`applyFilters` re-renders tables and budgets by Region (the Year filter only drives the illustrative cards).
+`applyFilters` re-renders metric cards, state tables and budgets by Region. The Year filter and `YR_DATA` / `getSDForYear` (which added random noise) were removed.
 `exportBudgetsCSV` downloads the budget dataset with source URLs (PRD FR7, CSV only).
 `openSrc(key)` opens a cited source.
 
@@ -106,6 +106,7 @@ Indicative components: Next.js + TypeScript frontend; Node/Express or FastAPI AP
 ## 4. Change log (architecture-relevant)
 | Date | Change |
 |---|---|
+| 2026-12-18 (c) | Illustrative data replaced. `SD` rebuilt from DNEMIS ASC 2024 (all 37 states) + MICS 2021; `NAT` extended (DNEMIS portal, MICS, NDHS, WASHNORM, World Bank primary series). Compliance score replaced by derived UBE Standards Score. Charts ch1–ch4 and ch9 verified/derived. Year filter removed. Briefs 0, 1, 3, 5 rewritten from sources. New sources: DNEMIS_ASC, MICS21, WASHNORM21, WB_PRM, NDHS24. `.dbadge` (DERIVED) added. |
 | 2026-12-18 (b) | Roadmap modal rebuilt for a Q2 2027 launch, with `LAUNCH_DATE` and a live countdown in `openRM()`. Budget table is sortable (`sortBudgets`, `budSort`) and hides columns under 600px (`.hide-sm`). Footer links now go to real sections or mailto. Landing announcement pill. ILLUSTRATIVE badges on brief cards. Dropped `SD.funding`. |
 | 2026-12-18 | Added the verified data layer (`SOURCES`, `STATE_BUDGETS`, `FED_EDU`, `NAT`), Financing rebuild (ch5–ch8 verified), budget table and CSV export, Sources section (07), provenance badges, verified/illustrative article disclaimer. Removed the duplicate `switchTab`. Restored the GA4 ID. |
 | 2026-06 | Mobile-friendly pass; GA4 ID added (later lost; restored 2026-12-18). |
