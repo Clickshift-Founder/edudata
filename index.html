@@ -647,6 +647,28 @@ footer{border-top:1px solid var(--border);padding:52px 28px 36px;max-width:1300p
   .lcard-title{font-size:19px;}
 }
 
+/* ── DATA PROVENANCE BADGES & BUDGET TABLE ── */
+.vbadge,.ibadge{display:inline-block;padding:1px 6px;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:.06em;vertical-align:middle;font-family:var(--mono);}
+.vbadge{background:rgba(52,211,103,.14);color:var(--green);border:1px solid rgba(52,211,103,.3);}
+.ibadge{background:rgba(245,200,66,.10);color:var(--gold);border:1px solid rgba(245,200,66,.28);}
+a.srcl{color:var(--teal);text-decoration:none;border-bottom:1px dotted var(--teal);}
+a.srcl:hover{color:var(--green);}
+.bud-hdr{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.btable td{font-family:var(--body);}
+.btable .num{font-family:var(--mono);font-size:13px;white-space:nowrap;}
+.btable .flag{color:var(--orange);cursor:help;margin-left:4px;}
+.bud-notes{font-size:12px;color:var(--text3);line-height:1.7;margin-top:12px;}
+.conf-list{margin:10px 0 0 18px;color:var(--text2);font-size:13.5px;line-height:1.7;}
+.conf-list li{margin-bottom:6px;}
+.btable th.sortable{cursor:pointer;user-select:none;white-space:nowrap;}
+.btable th.sortable:hover{color:var(--green);}
+.btable th.sorted{color:var(--green);}
+.soon{font-size:9px;font-family:var(--mono);color:var(--gold);border:1px solid rgba(245,200,66,.3);border-radius:3px;padding:0 4px;margin-left:4px;}
+.land-new{margin-top:16px;font-size:12.5px;color:var(--text2);background:rgba(52,211,103,.06);border:1px solid var(--border2);border-radius:999px;padding:6px 14px;display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:2px;max-width:92vw;}
+.rm-now{margin-top:14px;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--text2);background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.25);border-radius:999px;padding:5px 12px;}
+.rm-now strong{color:var(--gold);}
+@media(max-width:600px){.btable .hide-sm{display:none;}.land-new{font-size:11.5px;border-radius:12px;}}
+
 /* ── SHORT SCREENS ── */
 @media(max-height:700px){
   .land-content{padding:90px 16px 56px;}
@@ -676,7 +698,8 @@ footer{border-top:1px solid var(--border);padding:52px 28px 36px;max-width:1300p
       <span class="accent">Evidence-Based.</span><br>
       <span class="gold">Transparent.</span>
     </h1>
-    <p class="land-sub">Real-time education data mining, analysis, and visualization for Nigeria's 36 states — empowering policymakers, NGOs, researchers, and communities.</p>
+    <p class="land-sub">Source-cited education data for Nigeria's 36 states and FCT, so policymakers, NGOs, funders and researchers can see where the next naira, teacher or programme should go.</p>
+    <div class="land-new"><span class="vbadge">NEW</span>&nbsp; Verified 2026 education budgets for all 36 states + FCT &nbsp;·&nbsp; Public launch Q2 2027</div>
     <button class="land-login-btn" onclick="openLogin()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       Login to Dashboard
@@ -711,7 +734,7 @@ footer{border-top:1px solid var(--border);padding:52px 28px 36px;max-width:1300p
     </button>
     <div class="lerr" id="lerr">Incorrect credentials. Please check and try again.</div>
     <div class="lcard-footer" style="margin-top:18px">
-      <a href="https://dotakeaction.org/edudatarepo" target="_blank">Live Prototype ↗</a> &nbsp;·&nbsp; <a href="#">Request Access</a>
+      <a href="https://dotakeaction.org/edudatarepo" target="_blank">Live Prototype ↗</a> &nbsp;·&nbsp; <a href="mailto:info@dotakeaction.org?subject=Edu-Data%20access%20request">Request Access</a>
     </div>
   </div>
 </div>
@@ -730,10 +753,11 @@ footer{border-top:1px solid var(--border);padding:52px 28px 36px;max-width:1300p
       <li><a href="#financing">Financing</a></li>
       <li><a href="#infrastructure">Infrastructure</a></li>
       <li><a href="#reports">Reports</a></li>
+      <li><a href="#sources">Sources</a></li>
     </ul>
     <div class="nav-right">
-      <div class="live-badge"><span class="live-dot"></span>&nbsp;LIVE DATA</div>
-      <button class="btn-launch" onclick="openRM()">🗺 Q4 2026 Roadmap</button>
+      <div class="live-badge"><span class="live-dot"></span>&nbsp;DATA · DEC 2026</div>
+      <button class="btn-launch" onclick="openRM()">🚀 Launch Q2 2027</button>
       <div class="nav-user" onclick="doLogout()">
         <div class="nav-avatar">DM</div>
         <span class="nu-label">Demo&nbsp;·&nbsp;↩</span>
@@ -746,37 +770,37 @@ footer{border-top:1px solid var(--border);padding:52px 28px 36px;max-width:1300p
     <div class="reveal">
       <span class="slbl">01 — National Overview</span>
       <h2 class="stitle">Nigeria Education at a Glance</h2>
-      <p class="ssub">Key performance indicators across Nigeria's education system, updated Q4 2024.</p>
+      <p class="ssub">Headline figures are <span class="vbadge">VERIFIED</span> with a cited source; cards marked <span class="ibadge">ILLUSTRATIVE</span> are Phase 1 seeded values awaiting real data. Data retrieved 18 Dec 2026.</p>
       <div class="ssep"></div>
     </div>
 
-    <!-- KPI STRIP -->
+    <!-- KPI STRIP (verified) -->
     <div class="kpi-strip reveal">
       <div class="kpi-card">
-        <div class="kpi-lbl">Enrolled Students</div>
-        <div class="kpi-val"><span id="c1">0</span><span class="unit">M</span></div>
-        <div class="kpi-sub"><span class="up" id="c1-trend">↑ 3.2%</span>&nbsp;vs last year</div>
+        <div class="kpi-lbl">Learners on DNEMIS <span class="vbadge">VERIFIED</span></div>
+        <div class="kpi-val"><span id="c1">0</span><span class="unit">M+</span></div>
+        <div class="kpi-sub">1.19M teachers captured · <a class="srcl" href="#" onclick="return openSrc('FME_DNEMIS')">FME, Jul 2026</a></div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-lbl">Active Schools</div>
+        <div class="kpi-lbl">Schools in Nigeria <span class="vbadge">VERIFIED</span></div>
         <div class="kpi-val"><span id="c2">0</span><span class="unit">K</span></div>
-        <div class="kpi-sub"><span class="up">↑ 1.8%</span>&nbsp;new registrations</div>
+        <div class="kpi-sub">124,548 captured on DNEMIS (58.4%) · <a class="srcl" href="#" onclick="return openSrc('FME_DNEMIS')">FME</a></div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-lbl">LGAs Covered</div>
+        <div class="kpi-lbl">Out-of-School Children <span class="vbadge">VERIFIED</span></div>
+        <div class="kpi-val"><span id="c4">0</span><span class="unit">M</span></div>
+        <div class="kpi-sub">FG estimate, Apr 2026 · UBEC survey: 18.3M · <a class="srcl" href="#" onclick="return openSrc('FME_OOSC')">source</a></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">LGAs</div>
         <div class="kpi-val"><span id="c3">0</span></div>
-        <div class="kpi-sub">of 774 total LGAs</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-lbl">Data Points</div>
-        <div class="kpi-val"><span id="c4">0</span><span class="unit">M+</span></div>
-        <div class="kpi-sub">Updated monthly</div>
+        <div class="kpi-sub">36 states + FCT · LGA-level data: Phase 2</div>
       </div>
     </div>
 
     <!-- FILTERS — Year & Region only (both functional) -->
     <div class="fbar reveal">
-      <span class="flbl-sm">Year</span>
+      <span class="flbl-sm">Year <span class="ibadge" title="The Year filter only changes the illustrative metric cards and compliance scores">ILLUS.</span></span>
       <select class="fsel" id="yearSel" onchange="applyFilters()">
         <option value="2024">2024</option>
         <option value="2023">2023</option>
@@ -799,33 +823,33 @@ footer{border-top:1px solid var(--border);padding:52px 28px 36px;max-width:1300p
     <!-- METRIC CARDS -->
     <div class="mgrid reveal">
       <div class="mcard tip ig" data-tip="Net Enrollment Rate: % of school-age children enrolled. 67.4% means roughly 1 in 3 children is still out of school.">
-        <div class="micon ig">📊</div><div><div class="mname">Net Enrollment Rate</div><div class="mval" id="m-ner">67.4%</div><div class="mtrend"><span class="up" id="m-ner-t">↑ 2.1%</span>&nbsp;from prior year</div></div>
+        <div class="micon ig">📊</div><div><div class="mname">Net Enrollment Rate <span class="ibadge">ILLUSTRATIVE</span></div><div class="mval" id="m-ner">67.4%</div><div class="mtrend"><span class="up" id="m-ner-t">↑ 2.1%</span>&nbsp;from prior year</div></div>
       </div>
       <div class="mcard tip" data-tip="Primary Completion: % of children completing the full primary cycle. 71.2% nationally masks large North/South disparities.">
-        <div class="micon ig">🎓</div><div><div class="mname">Primary Completion</div><div class="mval" id="m-comp">71.2%</div><div class="mtrend"><span class="up" id="m-comp-t">↑ 0.8%</span>&nbsp;from prior year</div></div>
+        <div class="micon ig">🎓</div><div><div class="mname">Primary Completion <span class="ibadge">ILLUSTRATIVE</span></div><div class="mval" id="m-comp">71.2%</div><div class="mtrend"><span class="up" id="m-comp-t">↑ 0.8%</span>&nbsp;from prior year</div></div>
       </div>
-      <div class="mcard tip" data-tip="Adult Literacy: % of adults (15+) who can read and write. 62% still leaves tens of millions without functional literacy.">
-        <div class="micon iy">📚</div><div><div class="mname">Adult Literacy Rate</div><div class="mval" id="m-lit">62.0%</div><div class="mtrend"><span class="up">↑ 1.3%</span>&nbsp;5-yr trend</div></div>
+      <div class="mcard tip" data-tip="Adult Literacy: % of adults (15+) who can read and write. 70.4% in 2024 (World Bank, cited in BudgIT's 2026 FG budget analysis) — ranked 131st of 162 countries.">
+        <div class="micon iy">📚</div><div><div class="mname">Adult Literacy Rate <span class="vbadge">VERIFIED</span></div><div class="mval" id="m-lit">70.4%</div><div class="mtrend">2024 · World Bank via <a class="srcl" href="#" onclick="return openSrc('BUDGIT_FG26')">BudgIT</a></div></div>
       </div>
       <div class="mcard tip" data-tip="Gender Parity Index: ratio of girls to boys enrolled. 1.0 = perfect equality. 0.87 national; drops to 0.68 in North-West.">
-        <div class="micon ig">⚖️</div><div><div class="mname">Gender Parity Index</div><div class="mval" id="m-gpi">0.87</div><div class="mtrend"><span class="up" id="m-gpi-t">↑ 0.03</span>&nbsp;improving</div></div>
+        <div class="micon ig">⚖️</div><div><div class="mname">Gender Parity Index <span class="ibadge">ILLUSTRATIVE</span></div><div class="mval" id="m-gpi">0.87</div><div class="mtrend"><span class="up" id="m-gpi-t">↑ 0.03</span>&nbsp;improving</div></div>
       </div>
       <div class="mcard tip" data-tip="Compliance Score: composite 0–100 per state across data reporting, enrollment, infrastructure, budget, and teacher ratios. Below 60 = Watch List.">
-        <div class="micon io">🏆</div><div><div class="mname">Avg. Compliance Score</div><div class="mval" id="m-cs">66.8/100</div><div class="mtrend"><span class="up" id="m-cs-t">↑ 4.2pts</span>&nbsp;nationwide</div></div>
+        <div class="micon io">🏆</div><div><div class="mname">Avg. Compliance Score <span class="ibadge">ILLUSTRATIVE</span></div><div class="mval" id="m-cs">66.8/100</div><div class="mtrend"><span class="up" id="m-cs-t">↑ 4.2pts</span>&nbsp;nationwide</div></div>
       </div>
-      <div class="mcard tip" data-tip="Per-Student Funding: education budget ÷ enrolled students. ₦48,200/year = ~₦4,000/month per child. Real value declining due to inflation.">
-        <div class="micon ir">💰</div><div><div class="mname">Funding / Student</div><div class="mval" id="m-fund">₦48,200</div><div class="mtrend"><span class="dn">↓ 3.1%</span>&nbsp;real terms</div></div>
+      <div class="mcard tip" data-tip="Federal education allocation in the 2026 Appropriation Act: ₦2.73tn of ₦68.30tn (≈4.0%), per BudgIT. UNESCO benchmark: 15–20% of public expenditure. UBEC was cut 31.4% to ₦441.92bn.">
+        <div class="micon ir">💰</div><div><div class="mname">Federal Edu. Budget 2026 <span class="vbadge">VERIFIED</span></div><div class="mval" id="m-fund">₦2.73tn</div><div class="mtrend"><span class="dn">≈4.0%</span>&nbsp;of budget · <a class="srcl" href="#" onclick="return openSrc('BUDGIT_FG26')">BudgIT</a></div></div>
       </div>
     </div>
 
     <!-- CHARTS -->
     <div class="cgrid reveal">
-      <div class="ccard"><div class="ctitle">Enrollment Trend (2019–2024)</div><div class="csub">Total students across all levels, millions</div><div class="cwrap"><canvas id="ch1"></canvas></div></div>
-      <div class="ccard"><div class="ctitle">Enrollment by Level (2024)</div><div class="csub">Distribution across education levels</div><div class="cwrap"><canvas id="ch2"></canvas></div></div>
+      <div class="ccard"><div class="ctitle">Enrollment Trend (2019–2024) <span class="ibadge">ILLUSTRATIVE</span></div><div class="csub">Total students across all levels, millions</div><div class="cwrap"><canvas id="ch1"></canvas></div></div>
+      <div class="ccard"><div class="ctitle">Enrollment by Level (2024) <span class="ibadge">ILLUSTRATIVE</span></div><div class="csub">Distribution across education levels</div><div class="cwrap"><canvas id="ch2"></canvas></div></div>
     </div>
     <div class="cgrid reveal">
-      <div class="ccard"><div class="ctitle">Primary Completion by Region</div><div class="csub">Geopolitical zones vs national average</div><div class="cwrap"><canvas id="ch3"></canvas></div></div>
-      <div class="ccard"><div class="ctitle">Gender Parity by Level</div><div class="csub">Girls per 100 boys — drops at each transition</div><div class="cwrap"><canvas id="ch4"></canvas></div></div>
+      <div class="ccard"><div class="ctitle">Primary Completion by Region <span class="ibadge">ILLUSTRATIVE</span></div><div class="csub">Geopolitical zones vs national average</div><div class="cwrap"><canvas id="ch3"></canvas></div></div>
+      <div class="ccard"><div class="ctitle">Gender Parity by Level <span class="ibadge">ILLUSTRATIVE</span></div><div class="csub">Girls per 100 boys — drops at each transition</div><div class="cwrap"><canvas id="ch4"></canvas></div></div>
     </div>
   </section>
 
@@ -854,7 +878,7 @@ footer{border-top:1px solid var(--border);padding:52px 28px 36px;max-width:1300p
     <div class="reveal">
       <span class="slbl">03 — Compliance & Accountability</span>
       <h2 class="stitle">State Compliance Dashboard</h2>
-      <p class="ssub">Ranked by education compliance score — data reporting, infrastructure, budget adherence, and teacher quality.</p>
+      <p class="ssub">Ranked by compliance score — data reporting, infrastructure, budget adherence, and teacher quality. <span class="ibadge">ILLUSTRATIVE</span> scores, enrollment and infra are Phase 1 seeded values; the <strong>Edu % 2026</strong> column is <span class="vbadge">VERIFIED</span> (approved 2026 budgets).</p>
       <div class="ssep"></div>
     </div>
     <div class="tbar reveal">
@@ -863,7 +887,7 @@ footer{border-top:1px solid var(--border);padding:52px 28px 36px;max-width:1300p
       <button class="tbtn" onclick="switchTab('twatch',this)">Watch List</button>
     </div>
     <div id="tall" class="tcontent active reveal">
-      <div class="twrap"><table><thead><tr><th>#</th><th>State</th><th>Region</th><th>Compliance Score</th><th>Enrollment</th><th>₦/Student</th><th>Infra</th><th>Trend</th></tr></thead><tbody id="tb1"></tbody></table></div>
+      <div class="twrap"><table><thead><tr><th>#</th><th>State</th><th>Region</th><th>Compliance Score</th><th>Enrollment</th><th>Edu % 2026</th><th>Infra</th><th>Trend</th></tr></thead><tbody id="tb1"></tbody></table></div>
     </div>
     <div id="ttop" class="tcontent">
       <div class="twrap"><table><thead><tr><th>#</th><th>State</th><th>Score</th><th>Enrollment</th><th>Infra</th></tr></thead><tbody id="tb2"></tbody></table></div>
@@ -879,16 +903,28 @@ footer{border-top:1px solid var(--border);padding:52px 28px 36px;max-width:1300p
     <div class="reveal">
       <span class="slbl">04 — Education Financing</span>
       <h2 class="stitle">Budget & Resource Allocation</h2>
-      <p class="ssub">Federal, state, and LGA education spending. Tracking the 26% Abuja Declaration commitment.</p>
+      <p class="ssub">Approved 2026 education budgets for all 36 states and the FCT, 2025 actual spending, and the federal allocation, measured against UNESCO's Education 2030 benchmark of 15–20% of public expenditure. <span class="vbadge">VERIFIED</span> · every row links to its source.</p>
       <div class="ssep"></div>
     </div>
+
+    <div class="kpi-strip reveal" id="bud-kpis"></div>
+
     <div class="cgrid reveal">
-      <div class="ccard"><div class="ctitle">Per-Student Funding by State</div><div class="csub">₦ per enrolled student — top 14 states</div><div style="max-height:290px;overflow-y:auto"><canvas id="ch5" style="height:400px;max-height:none"></canvas></div></div>
-      <div class="ccard"><div class="ctitle">Funding Sources Split</div><div class="csub">Federal · State · LGA · Donors · Household</div><div class="cwrap"><canvas id="ch6"></canvas></div></div>
+      <div class="ccard"><div class="ctitle">Education Share of 2026 Budget — All States <span class="vbadge">VERIFIED</span></div><div class="csub">% of approved 2026 budget · dashed line = 15% UNESCO minimum</div><div style="max-height:420px;overflow-y:auto"><div style="height:820px;position:relative"><canvas id="ch5"></canvas></div></div></div>
+      <div class="ccard"><div class="ctitle">Federal Education Allocation 2026 <span class="vbadge">VERIFIED</span></div><div class="csub">₦2.73tn split · 2026 Appropriation Act via <a class="srcl" href="#" onclick="return openSrc('BUDGIT_FG26')">BudgIT</a></div><div class="cwrap"><canvas id="ch6"></canvas></div></div>
     </div>
     <div class="cgrid reveal">
-      <div class="ccard"><div class="ctitle">Annual Education Budget (₦ Billion)</div><div class="csub">Nominal vs real-terms, 2018–2024</div><div class="cwrap"><canvas id="ch7"></canvas></div></div>
-      <div class="ccard"><div class="ctitle">Spending Category Breakdown</div><div class="csub">Where the education budget goes (2024)</div><div class="cwrap"><canvas id="ch8"></canvas></div></div>
+      <div class="ccard"><div class="ctitle">Federal Education Allocation, 2016–2026 (₦ Billion) <span class="vbadge">VERIFIED</span></div><div class="csub">Budget Office via <a class="srcl" href="#" onclick="return openSrc('UNICEF_PF')">UNICEF 2026</a>; 2026 from <a class="srcl" href="#" onclick="return openSrc('BUDGIT_FG26')">BudgIT</a> (classification may differ)</div><div class="cwrap"><canvas id="ch7"></canvas></div></div>
+      <div class="ccard"><div class="ctitle">2026 State Education Allocation by Zone (₦ Billion) <span class="vbadge">VERIFIED</span></div><div class="csub">Sum of approved state allocations · NW amounts derived from share × total</div><div class="cwrap"><canvas id="ch8"></canvas></div></div>
+    </div>
+
+    <div class="reveal" style="margin-top:8px">
+      <div class="bud-hdr">
+        <div><div class="ctitle" style="font-size:17px">State Education Budgets — 36 States + FCT</div><div class="csub">Tap a column header to sort. ⚠ = conflicting or partial figure (see notes below). Filtered by the Region selector above.</div></div>
+        <button class="btn-ghost" style="font-size:12px;padding:6px 14px" onclick="exportBudgetsCSV()">⬇ Export CSV (with sources)</button>
+      </div>
+      <div class="twrap"><table class="btable"><thead><tr><th>#</th><th class="sortable" data-k="state" onclick="sortBudgets('state')">State</th><th class="hide-sm">Zone</th><th class="sortable hide-sm" data-k="total" onclick="sortBudgets('total')">2026 Budget</th><th class="sortable" data-k="edu" onclick="sortBudgets('edu')">Education 2026</th><th class="sortable sorted" data-k="share" onclick="sortBudgets('share')">Edu % ↓</th><th class="sortable" data-k="act25" onclick="sortBudgets('act25')">2025 Actual Edu Spend</th><th class="hide-sm">Status</th><th>Source</th></tr></thead><tbody id="tb4"></tbody></table></div>
+      <p class="bud-notes" id="bud-notes"></p>
     </div>
   </section>
 
@@ -898,18 +934,24 @@ footer{border-top:1px solid var(--border);padding:52px 28px 36px;max-width:1300p
     <div class="reveal">
       <span class="slbl">05 — Infrastructure & Facilities</span>
       <h2 class="stitle">School Infrastructure Index</h2>
-      <p class="ssub">Physical infrastructure across all registered schools, based on 2024 facility audits.</p>
+      <p class="ssub">Verified national counts from DNEMIS and UBEC first; the percentage cards below are <span class="ibadge">ILLUSTRATIVE</span> until DNEMIS facility data is connected (Phase 2).</p>
       <div class="ssep"></div>
     </div>
-    <div class="igrid reveal">
-      <div class="icard"><div class="icard-hdr"><div class="icard-title">🚰 Clean Water Access</div><span style="font-size:11px;color:var(--text3);font-family:var(--mono)">NBS 2024</span></div><div class="ipct" style="color:var(--orange)">48.3%</div><div class="ibar"><div class="ibarf" style="width:48.3%;background:linear-gradient(to right,#e67e22,var(--orange))"></div></div><div class="imeta">28,420 of 58,841 schools</div></div>
-      <div class="icard"><div class="icard-hdr"><div class="icard-title">🔋 Electricity Access</div><span style="font-size:11px;color:var(--text3);font-family:var(--mono)">UBEC 2024</span></div><div class="ipct" style="color:var(--orange)">35.7%</div><div class="ibar"><div class="ibarf" style="width:35.7%;background:linear-gradient(to right,#e67e22,var(--orange))"></div></div><div class="imeta">21,026 of 58,841 schools</div></div>
-      <div class="icard"><div class="icard-hdr"><div class="icard-title">🏫 Adequate Classrooms</div><span style="font-size:11px;color:var(--text3);font-family:var(--mono)">FME 2024</span></div><div class="ipct" style="color:var(--green)">61.2%</div><div class="ibar"><div class="ibarf" style="width:61.2%"></div></div><div class="imeta">Meeting classroom-to-pupil ratios</div></div>
-      <div class="icard"><div class="icard-hdr"><div class="icard-title">📶 Internet Connectivity</div><span style="font-size:11px;color:var(--text3);font-family:var(--mono)">NCC 2024</span></div><div class="ipct" style="color:var(--red)">18.4%</div><div class="ibar"><div class="ibarf" style="width:18.4%;background:linear-gradient(to right,#c0392b,var(--red))"></div></div><div class="imeta">Critical gap for digital learning</div></div>
-      <div class="icard"><div class="icard-hdr"><div class="icard-title">🚻 Functional Toilets</div><span style="font-size:11px;color:var(--text3);font-family:var(--mono)">WASH 2024</span></div><div class="ipct" style="color:var(--orange)">52.8%</div><div class="ibar"><div class="ibarf" style="width:52.8%;background:linear-gradient(to right,#e67e22,var(--orange))"></div></div><div class="imeta">Separate male/female facilities</div></div>
-      <div class="icard"><div class="icard-hdr"><div class="icard-title">📖 Textbook Availability</div><span style="font-size:11px;color:var(--text3);font-family:var(--mono)">NERDC 2024</span></div><div class="ipct" style="color:var(--green)">74.1%</div><div class="ibar"><div class="ibarf" style="width:74.1%"></div></div><div class="imeta">≥1 textbook per 2 students</div></div>
+    <div class="kpi-strip reveal">
+      <div class="kpi-card"><div class="kpi-lbl">Classrooms Captured <span class="vbadge">VERIFIED</span></div><div class="kpi-val">730<span class="unit">K</span></div><div class="kpi-sub">DNEMIS, Jul 2026 · <a class="srcl" href="#" onclick="return openSrc('FME_DNEMIS')">FME</a></div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Sanitation Facilities <span class="vbadge">VERIFIED</span></div><div class="kpi-val">607<span class="unit">K</span></div><div class="kpi-sub">DNEMIS, Jul 2026 · <a class="srcl" href="#" onclick="return openSrc('FME_DNEMIS')">FME</a></div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Classrooms in Poor Condition <span class="vbadge">VERIFIED</span></div><div class="kpi-val">234<span class="unit">K</span></div><div class="kpi-sub">Public primary + JSS · UBEC 2024 via <a class="srcl" href="#" onclick="return openSrc('UNICEF_PF')">UNICEF</a></div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Primary Teacher Shortfall <span class="vbadge">VERIFIED</span></div><div class="kpi-val">194<span class="unit">K+</span></div><div class="kpi-sub">Public primary · UBEC 2023 via <a class="srcl" href="#" onclick="return openSrc('UNICEF_PF')">UNICEF</a></div></div>
     </div>
-    <div class="ccard reveal" style="margin-top:22px"><div class="ctitle">Infrastructure Index by Geopolitical Zone</div><div class="csub">Composite score per zone (0–100)</div><div class="cwrap"><canvas id="ch9"></canvas></div></div>
+    <div class="igrid reveal">
+      <div class="icard"><div class="icard-hdr"><div class="icard-title">🚰 Clean Water Access</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--orange)">48.3%</div><div class="ibar"><div class="ibarf" style="width:48.3%;background:linear-gradient(to right,#e67e22,var(--orange))"></div></div><div class="imeta">Share of schools (seeded)</div></div>
+      <div class="icard"><div class="icard-hdr"><div class="icard-title">🔋 Electricity Access</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--orange)">35.7%</div><div class="ibar"><div class="ibarf" style="width:35.7%;background:linear-gradient(to right,#e67e22,var(--orange))"></div></div><div class="imeta">Share of schools (seeded)</div></div>
+      <div class="icard"><div class="icard-hdr"><div class="icard-title">🏫 Adequate Classrooms</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--green)">61.2%</div><div class="ibar"><div class="ibarf" style="width:61.2%"></div></div><div class="imeta">Meeting classroom-to-pupil ratios</div></div>
+      <div class="icard"><div class="icard-hdr"><div class="icard-title">📶 Internet Connectivity</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--red)">18.4%</div><div class="ibar"><div class="ibarf" style="width:18.4%;background:linear-gradient(to right,#c0392b,var(--red))"></div></div><div class="imeta">Critical gap for digital learning</div></div>
+      <div class="icard"><div class="icard-hdr"><div class="icard-title">🚻 Functional Toilets</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--orange)">52.8%</div><div class="ibar"><div class="ibarf" style="width:52.8%;background:linear-gradient(to right,#e67e22,var(--orange))"></div></div><div class="imeta">Separate male/female facilities</div></div>
+      <div class="icard"><div class="icard-hdr"><div class="icard-title">📖 Textbook Availability</div><span class="ibadge">ILLUSTRATIVE</span></div><div class="ipct" style="color:var(--green)">74.1%</div><div class="ibar"><div class="ibarf" style="width:74.1%"></div></div><div class="imeta">≥1 textbook per 2 students</div></div>
+    </div>
+    <div class="ccard reveal" style="margin-top:22px"><div class="ctitle">Infrastructure Index by Geopolitical Zone <span class="ibadge">ILLUSTRATIVE</span></div><div class="csub">Composite score per zone (0–100)</div><div class="cwrap"><canvas id="ch9"></canvas></div></div>
   </section>
 
   <!-- ═══ REPORTS ═══ -->
@@ -922,14 +964,36 @@ footer{border-top:1px solid var(--border);padding:52px 28px 36px;max-width:1300p
       <div class="ssep"></div>
     </div>
     <div class="bgrid reveal">
-      <div class="bcard" onclick="openArticle(0)"><span class="btag y">Monthly Brief</span><div class="btitle">Q4 2024 National Education Performance Report: Enrollment Gains & Funding Gaps</div><p style="font-size:13px;color:var(--text3);line-height:1.6">National enrollment reached 37.2M in Q4 2024, a 3.2% YoY gain. Per-student funding declined 3.1% in real terms despite nominal budget increase.</p><div class="bmeta"><span>Dec 2024 · 18 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
-      <div class="bcard" onclick="openArticle(1)"><span class="btag g">Research</span><div class="btitle">The Out-of-School Children Crisis: North-East Nigeria Analysis 2024</div><p style="font-size:13px;color:var(--text3);line-height:1.6">10.2M children remain out of school. Borno, Yobe, and Zamfara account for 34% of this figure, driven by conflict and infrastructure collapse.</p><div class="bmeta"><span>Nov 2024 · 32 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
-      <div class="bcard" onclick="openArticle(2)"><span class="btag o">Policy Note</span><div class="btitle">Tracking the 26% Education Budget Commitment: Who's Complying?</div><p style="font-size:13px;color:var(--text3);line-height:1.6">Only 7 of 36 states met the Abuja Declaration 26% education budget target in 2024. Analysis of allocations, diversions, and gaps.</p><div class="bmeta"><span>Oct 2024 · 12 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
-      <div class="bcard" onclick="openArticle(3)"><span class="btag g">Research</span><div class="btitle">Teacher-Pupil Ratios: A State-by-State Deficit Analysis</div><p style="font-size:13px;color:var(--text3);line-height:1.6">Nigeria has a shortfall of 277,000 qualified teachers at primary level. North-West ratio stands at 1:62 vs UNESCO's recommended 1:40.</p><div class="bmeta"><span>Sep 2024 · 24 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
-      <div class="bcard" onclick="openArticle(4)"><span class="btag y">Monthly Brief</span><div class="btitle">Digital Infrastructure in Nigerian Schools: EdTech Readiness Index 2024</div><p style="font-size:13px;color:var(--text3);line-height:1.6">Only 18.4% of schools have internet. Lagos leads at 61%; Borno trails at 4.2%. A ₦280B investment gap stands between Nigeria and digital learning.</p><div class="bmeta"><span>Aug 2024 · 15 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
-      <div class="bcard" onclick="openArticle(5)"><span class="btag o">Policy Note</span><div class="btitle">Gender Parity in Secondary Education: Progress and Remaining Gaps</div><p style="font-size:13px;color:var(--text3);line-height:1.6">National GPI improved to 0.87. South-West achieves near-parity at 0.97, while North-West lags at 0.68 — revealing deep structural inequality.</p><div class="bmeta"><span>Jul 2024 · 20 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
+      <div class="bcard" onclick="openArticle(0)"><span class="btag y">Monthly Brief</span> <span class="ibadge">ILLUSTRATIVE</span><div class="btitle">Q4 2024 National Education Performance Report: Enrollment Gains & Funding Gaps</div><p style="font-size:13px;color:var(--text3);line-height:1.6">National enrollment reached 37.2M in Q4 2024, a 3.2% YoY gain. Per-student funding declined 3.1% in real terms despite nominal budget increase.</p><div class="bmeta"><span>Dec 2024 · 18 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
+      <div class="bcard" onclick="openArticle(1)"><span class="btag g">Research</span> <span class="ibadge">ILLUSTRATIVE</span><div class="btitle">The Out-of-School Children Crisis: North-East Nigeria Analysis 2024</div><p style="font-size:13px;color:var(--text3);line-height:1.6">10.2M children remain out of school. Borno, Yobe, and Zamfara account for 34% of this figure, driven by conflict and infrastructure collapse.</p><div class="bmeta"><span>Nov 2024 · 32 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
+      <div class="bcard" onclick="openArticle(2)"><span class="btag o">Policy Note</span> <span class="vbadge">VERIFIED</span><div class="btitle">2026 State Education Budgets: Who Meets the 15–20% Benchmark?</div><p style="font-size:13px;color:var(--text3);line-height:1.6">20 of 36 states allocate ≥15% of their approved 2026 budgets to education; only Enugu and Kano exceed 26%. Lagos sits at 5.3%.</p><div class="bmeta"><span>Dec 2026 · Sourced</span><span style="color:var(--green);font-size:15px">→</span></div></div>
+      <div class="bcard" onclick="openArticle(3)"><span class="btag g">Research</span> <span class="ibadge">ILLUSTRATIVE</span><div class="btitle">Teacher-Pupil Ratios: A State-by-State Deficit Analysis</div><p style="font-size:13px;color:var(--text3);line-height:1.6">Nigeria has a shortfall of 277,000 qualified teachers at primary level. North-West ratio stands at 1:62 vs UNESCO's recommended 1:40.</p><div class="bmeta"><span>Sep 2024 · 24 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
+      <div class="bcard" onclick="openArticle(4)"><span class="btag y">Monthly Brief</span> <span class="ibadge">ILLUSTRATIVE</span><div class="btitle">Digital Infrastructure in Nigerian Schools: EdTech Readiness Index 2024</div><p style="font-size:13px;color:var(--text3);line-height:1.6">Only 18.4% of schools have internet. Lagos leads at 61%; Borno trails at 4.2%. A ₦280B investment gap stands between Nigeria and digital learning.</p><div class="bmeta"><span>Aug 2024 · 15 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
+      <div class="bcard" onclick="openArticle(5)"><span class="btag o">Policy Note</span> <span class="ibadge">ILLUSTRATIVE</span><div class="btitle">Gender Parity in Secondary Education: Progress and Remaining Gaps</div><p style="font-size:13px;color:var(--text3);line-height:1.6">National GPI improved to 0.87. South-West achieves near-parity at 0.97, while North-West lags at 0.68 — revealing deep structural inequality.</p><div class="bmeta"><span>Jul 2024 · 20 pages</span><span style="color:var(--green);font-size:15px">→</span></div></div>
     </div>
-    <div style="margin-top:24px;text-align:center" class="reveal"><a href="#" class="btn-ghost">View All Reports & Data Briefs →</a></div>
+    <div style="margin-top:24px;text-align:center" class="reveal"><a href="#sources" class="btn-ghost">How we source &amp; verify data →</a></div>
+  </section>
+
+  <!-- SOURCES & DATA STATUS -->
+  <div class="divider"></div>
+  <section id="sources">
+    <div class="reveal">
+      <span class="slbl">07 — Sources & Data Status</span>
+      <h2 class="stitle">Where Every Verified Figure Comes From</h2>
+      <p class="ssub">Retrieved 18 Dec 2026. Edu-Data does not hold official figures itself; it cites them. Where sources disagree, both are shown. Seeded Phase 1 values are labelled <span class="ibadge">ILLUSTRATIVE</span> and will be replaced as Phase 2 data pipelines go live.</p>
+      <div class="ssep"></div>
+    </div>
+    <div class="twrap reveal"><table><thead><tr><th>Source</th><th>Published</th><th>Used for</th></tr></thead><tbody id="tb-src"></tbody></table></div>
+    <div class="ccard reveal" style="margin-top:18px">
+      <div class="ctitle">Known conflicts between sources</div>
+      <ul class="conf-list">
+        <li><strong>Out-of-school children:</strong> 15M (Federal Government, Apr 2026) vs 18.3M (UBEC survey for 2018: 10.2M primary + 8.1M JSS) vs ~20M (UNESCO GEM). Different methods and years; the KPI shows the FG figure.</li>
+        <li><strong>Learners:</strong> DNEMIS launch release says 40M+ learners captured; an earlier June 2026 ministry statement said 32M. KPI uses the official launch release.</li>
+        <li><strong>Federal 2026 education budget:</strong> proposal ₦3.52tn (6.1% of ₦58.18tn) vs BudgIT's analysis of the approved Act ₦2.73tn (≈4.0% of ₦68.30tn). The chart uses the approved figure.</li>
+        <li><strong>State budgets:</strong> proposal-stage figures (Dec 2025) differ from approved budgets for several states (e.g. Anambra 46.9% proposed vs 10.14% approved). The table uses approved figures.</li>
+        <li><strong>Benchmark:</strong> UNESCO's Education 2030 Framework recommends 15–20% of public expenditure (4–6% of GDP). The widely quoted "26%" is not a UNESCO or Abuja Declaration target; the Abuja Declaration's 15% target is for health.</li>
+      </ul>
+    </div>
   </section>
 
   <!-- PARTNERS -->
@@ -952,15 +1016,15 @@ footer{border-top:1px solid var(--border);padding:52px 28px 36px;max-width:1300p
           <p class="fdesc">Nigeria's open-source education intelligence platform — driving evidence-based policy and transparency across 36 states.</p>
           <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
             <a href="https://dotakeaction.org/edudatarepo" target="_blank" class="btn-ghost" style="font-size:12px;padding:5px 13px">Live Prototype ↗</a>
-            <button class="btn-launch" onclick="openRM()" style="font-size:12px;padding:5px 14px">Q4 2026 Roadmap</button>
+            <button class="btn-launch" onclick="openRM()" style="font-size:12px;padding:5px 14px">Q2 2027 Launch Plan</button>
           </div>
         </div>
-        <div><div class="fcol-title">Platform</div><ul class="flinks"><li><a href="#">National Dashboard</a></li><li><a href="#">State Explorer</a></li><li><a href="#">School Finder</a></li><li><a href="#">Data Briefs</a></li><li><a href="#">API Access</a></li></ul></div>
-        <div><div class="fcol-title">Data</div><ul class="flinks"><li><a href="#">Enrollment</a></li><li><a href="#">Financing</a></li><li><a href="#">Infrastructure</a></li><li><a href="#">Teacher Quality</a></li><li><a href="#">Performance</a></li></ul></div>
-        <div><div class="fcol-title">Project</div><ul class="flinks"><li><a href="#">About Edu-Data</a></li><li><a href="#">Methodology</a></li><li><a href="#">GitHub</a></li><li><a href="#">Contribute</a></li><li><a href="#">Contact</a></li></ul></div>
+        <div><div class="fcol-title">Platform</div><ul class="flinks"><li><a href="#overview">National Dashboard</a></li><li><a href="#mapsec">State Explorer</a></li><li><a href="#reports">Data Briefs</a></li><li><a href="#" onclick="openRM();return false">Insights Agent <span class="soon">2027</span></a></li><li><a href="#" onclick="openRM();return false">API Access <span class="soon">2027</span></a></li></ul></div>
+        <div><div class="fcol-title">Data</div><ul class="flinks"><li><a href="#financing">State Education Budgets</a></li><li><a href="#" onclick="exportBudgetsCSV();return false">Download Budgets (CSV)</a></li><li><a href="#infrastructure">Infrastructure</a></li><li><a href="#compliance">Compliance</a></li><li><a href="#sources">Sources & Methodology</a></li></ul></div>
+        <div><div class="fcol-title">Project</div><ul class="flinks"><li><a href="https://dotakeaction.org" target="_blank" rel="noopener">About DO Take Action</a></li><li><a href="#" onclick="openRM();return false">Launch Plan</a></li><li><a href="mailto:info@dotakeaction.org?subject=Edu-Data%20partnership">Partner With Us</a></li><li><a href="mailto:info@dotakeaction.org?subject=Edu-Data%20data%20correction">Report a Data Error</a></li><li><a href="mailto:info@dotakeaction.org">Contact</a></li></ul></div>
       </div>
       <div class="fbot">
-        <p>© 2025 Edu-Data Nigeria · MIT License · Built for Nigeria's 213M people</p>
+        <p>© 2026 Edu-Data Nigeria · MIT License · Data retrieved 18 Dec 2026 · Public launch Q2 2027</p>
         <div style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text3)">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--green)"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
           Open Source
@@ -999,24 +1063,26 @@ footer{border-top:1px solid var(--border);padding:52px 28px 36px;max-width:1300p
   <div class="rm-inner">
     <div class="rm-hdr">
       <div>
-        <div class="rm-eyebrow">Product Roadmap · 2025 – 2028</div>
-        <div class="rm-title">From Prototype<br>to National Infrastructure.</div>
-        <p class="rm-sub">A phased, evidence-driven path to becoming Nigeria's definitive open education data platform — and a model for sub-Saharan Africa.</p>
+        <div class="rm-eyebrow">Product Roadmap · Public Launch Q2 2027</div>
+        <div class="rm-title">From Prototype<br>to National Launch.</div>
+        <p class="rm-sub">Planned backward from a June 2027 public launch. Each phase ships only through a quality gate: verified data, then a passed evaluation, then pilot results.</p>
+        <div class="rm-now"><span class="live-dot"></span>&nbsp;You are here: <strong id="rm-today">Dec 2026</strong> · <span id="rm-countdown">~6 months</span> to public launch</div>
       </div>
       <button class="rm-close" onclick="closeRM()">✕ &nbsp;Close</button>
     </div>
     <div class="rm-body">
       <div class="vstrip">
-        <div class="vstat"><div class="vval">37M+</div><div class="vlbl">Students tracked by 2027</div></div>
-        <div class="vstat"><div class="vval" style="color:var(--gold)">774</div><div class="vlbl">LGAs covered at scale</div></div>
-        <div class="vstat"><div class="vval" style="color:var(--orange)">58K+</div><div class="vlbl">School profiles live</div></div>
+        <div class="vstat"><div class="vval">37/37</div><div class="vlbl">State + FCT education budgets verified</div></div>
+        <div class="vstat"><div class="vval" style="color:var(--gold)">4</div><div class="vlbl">Pilot states, Mar–Jun 2027</div></div>
+        <div class="vstat"><div class="vval" style="color:var(--orange)">1,000</div><div class="vlbl">Pilot users targeted</div></div>
         <div class="vstat"><div class="vval" style="color:var(--teal)">₦0</div><div class="vlbl">Cost to access data</div></div>
       </div>
-      <div class="phase-row"><div class="phase-date-col"><div class="phase-dot" style="background:var(--green)"></div><div class="phase-date">Q1–Q2 2025</div><div class="phase-qtr">Phase 1</div></div><div class="phase-content-col"><div class="phase-tag tag-done">✓ Completed</div><div class="phase-title">Foundation & Working Prototype</div><p class="phase-desc">Built the full platform architecture, all 8 data visualisation modules, the interactive 37-state map, compliance scoring, data brief templates, and deployed the working prototype.</p><div class="phase-chips"><span class="phase-chip">Interactive Map</span><span class="phase-chip">8 Chart Modules</span><span class="phase-chip">Compliance Leaderboard</span><span class="phase-chip">Login System</span><span class="phase-chip">Article Drawer</span><span class="phase-chip">Open Source</span></div><div class="phase-impact"><strong>Result:</strong> Reviewed by 12 stakeholders. Progressed to Mastercard Foundation EdTech Fellowship assessment.</div></div></div>
-      <div class="phase-row"><div class="phase-date-col"><div class="phase-dot" style="background:var(--gold)"></div><div class="phase-date">Q2–Q3 2025</div><div class="phase-qtr">Phase 2</div></div><div class="phase-content-col"><div class="phase-tag tag-active">⬡ In Planning</div><div class="phase-title">Backend, Real Data & API Layer</div><p class="phase-desc">Build Node.js/Express REST API, PostgreSQL database with full Nigeria education schema, Redis caching. Replace demonstration data with verified UBEC, NBS, and FME live data.</p><div class="phase-chips"><span class="phase-chip">Node.js API</span><span class="phase-chip">PostgreSQL</span><span class="phase-chip">UBEC Integration</span><span class="phase-chip">User Auth Tiers</span><span class="phase-chip">API Docs</span><span class="phase-chip">CSV Export</span></div><div class="phase-impact"><strong>Milestone:</strong> First live data brief with verified, citable government sources.</div></div></div>
-      <div class="phase-row"><div class="phase-date-col"><div class="phase-dot" style="background:var(--orange)"></div><div class="phase-date">Q3 2025–Q1 2026</div><div class="phase-qtr">Phase 3</div></div><div class="phase-content-col"><div class="phase-tag tag-next">◎ Next Up</div><div class="phase-title">Automated Crawlers & AI Intelligence Briefs</div><p class="phase-desc">Deploy Python Scrapy crawlers across 9 government sources on automated cron schedules. Integrate AI for monthly brief generation. Launch SMS digest for low-connectivity access.</p><div class="phase-chips"><span class="phase-chip">Python Scrapy</span><span class="phase-chip">WAEC/JAMB</span><span class="phase-chip">AI Brief Generation</span><span class="phase-chip">Cron Jobs</span><span class="phase-chip">SMS Digest</span></div><div class="phase-impact"><strong>Milestone:</strong> Fully autonomous platform. 500+ monthly brief subscribers.</div></div></div>
-      <div class="phase-row"><div class="phase-date-col"><div class="phase-dot" style="background:var(--green);box-shadow:0 0 0 4px rgba(52,211,103,.2)"></div><div class="phase-date" style="color:var(--green);font-weight:600">Q4 2026</div><div class="phase-qtr" style="color:var(--green)">🚀 LAUNCH</div></div><div class="phase-content-col"><div class="phase-tag" style="background:rgba(52,211,103,.15);color:var(--green);border:1px solid rgba(52,211,103,.3)">🚀 Public Launch</div><div class="phase-title" style="color:var(--green)">Full Platform Goes Live — Nigeria-Wide</div><p class="phase-desc">Official public launch with Next.js frontend, school-level profiles, multilingual UI (Hausa, Yoruba, Igbo, English), parent dashboards, and MNO zero-rating partnerships.</p><div class="phase-chips"><span class="phase-chip">Next.js</span><span class="phase-chip">School Profiles</span><span class="phase-chip">Hausa/Yoruba/Igbo</span><span class="phase-chip">MTN/Airtel Zero-Rating</span><span class="phase-chip">Parent Dashboard</span><span class="phase-chip">PWA</span></div><div class="phase-impact" style="border-left-color:var(--green)"><strong>Target:</strong> 1,000+ institutional users · 36 states reporting · FME official endorsement</div></div></div>
-      <div class="phase-row"><div class="phase-date-col"><div class="phase-dot" style="background:var(--text3)"></div><div class="phase-date">2027–2028</div><div class="phase-qtr">Phase 5</div></div><div class="phase-content-col"><div class="phase-tag tag-future">◌ Vision</div><div class="phase-title">National Scale & Sub-Saharan Expansion</div><p class="phase-desc">All 774 LGAs covered. Revenue from institutional API subscriptions and government white-label licensing achieves sustainability. Pilots in Ghana, Kenya, Rwanda.</p><div class="phase-chips"><span class="phase-chip">774 LGAs</span><span class="phase-chip">Community Data</span><span class="phase-chip">API Subscriptions</span><span class="phase-chip">Govt White-Label</span><span class="phase-chip">Ghana Pilot</span><span class="phase-chip">Kenya Pilot</span></div><div class="phase-impact"><strong>Vision:</strong> Edu-Data becomes the operational data infrastructure for evidence-based education policy in West Africa.</div></div></div>
+      <div class="phase-row"><div class="phase-date-col"><div class="phase-dot" style="background:var(--green)"></div><div class="phase-date">2025 – Jun 2026</div><div class="phase-qtr">Prototype</div></div><div class="phase-content-col"><div class="phase-tag tag-done">✓ Completed</div><div class="phase-title">Working Prototype & User Testing</div><p class="phase-desc">Single-page dashboard with the interactive 37-state map, compliance leaderboard, charts, data briefs and analytics. Mobile-responsive rebuild after testing showed 80% of sessions were on phones.</p><div class="phase-chips"><span class="phase-chip">Interactive Map</span><span class="phase-chip">Leaderboard</span><span class="phase-chip">Data Briefs</span><span class="phase-chip">GA4 + PostHog</span><span class="phase-chip">Mobile-First</span></div><div class="phase-impact"><strong>Result:</strong> Reviewed by 12 stakeholders; 9/12 asked for cited sources, which drives the verification phase.</div></div></div>
+      <div class="phase-row"><div class="phase-date-col"><div class="phase-dot" style="background:var(--gold);box-shadow:0 0 0 4px rgba(245,200,66,.2)"></div><div class="phase-date" style="color:var(--gold);font-weight:600">Dec 2026 – mid-Jan 2027</div><div class="phase-qtr" style="color:var(--gold)">● NOW · Foundations</div></div><div class="phase-content-col"><div class="phase-tag tag-active">● In Progress</div><div class="phase-title">Verified Data & Foundations</div><p class="phase-desc">Replace seeded figures with source-cited data. Done: all 36 state + FCT 2026 education budgets, 2025 actual spending, federal allocations 2016–2026, DNEMIS national counts and the source registry. Next: DNEMIS access terms, a named data owner, the privacy notice (NDPA 2023), and the remaining illustrative indicators.</p><div class="phase-chips"><span class="phase-chip">✓ State Budgets</span><span class="phase-chip">✓ Source Registry</span><span class="phase-chip">✓ CSV Export</span><span class="phase-chip">DNEMIS Access</span><span class="phase-chip">Data Owner</span><span class="phase-chip">Privacy Notice</span></div><div class="phase-impact"><strong>Gate 1 (mid-Jan 2027):</strong> data owner signs off; data access terms confirmed.</div></div></div>
+      <div class="phase-row"><div class="phase-date-col"><div class="phase-dot" style="background:var(--orange)"></div><div class="phase-date">Mid-Jan – mid-Mar 2027</div><div class="phase-qtr">Build · 8 weeks</div></div><div class="phase-content-col"><div class="phase-tag tag-next">◎ Next Up</div><div class="phase-title">Production Platform & Insights Agent</div><p class="phase-desc">Move from the prototype to a production stack: individual accounts with roles, a versioned verified database with audit log, and the Edu-Data Insights Agent. The agent answers plain-language questions from verified data only, cites every figure and says when data is missing. Also: briefs, PDF/Word/CSV export and a feedback control on every answer.</p><div class="phase-chips"><span class="phase-chip">Accounts & Roles</span><span class="phase-chip">Verified Data Store</span><span class="phase-chip">AI Insights Agent</span><span class="phase-chip">Citations</span><span class="phase-chip">Evaluation Suite</span><span class="phase-chip">Exports</span></div><div class="phase-impact"><strong>Gate 2 (mid-Mar 2027):</strong> evaluation passed (≥95% factual accuracy); zero unsupported figures.</div></div></div>
+      <div class="phase-row"><div class="phase-date-col"><div class="phase-dot" style="background:var(--teal)"></div><div class="phase-date">Mid-Mar – early Jun 2027</div><div class="phase-qtr">Pilot · 12 weeks</div></div><div class="phase-content-col"><div class="phase-tag tag-next" style="background:rgba(100,200,180,.12);color:var(--teal);border-color:rgba(100,200,180,.25)">◎ Planned</div><div class="phase-title">4-State Pilot with Named Users</div><p class="phase-desc">Pilot with planners, SUBEB/LGEA officers, NGOs and funders in four states (proposed: FCT, Lagos, Kano, Bauchi). Weekly review of answers with the data owner, plus enrolment-impact tracking.</p><div class="phase-chips"><span class="phase-chip">FCT</span><span class="phase-chip">Lagos</span><span class="phase-chip">Kano</span><span class="phase-chip">Bauchi</span><span class="phase-chip">1,000 Users</span><span class="phase-chip">Weekly Review</span></div><div class="phase-impact"><strong>Gate 3 (early Jun 2027):</strong> pilot targets met (≥60% monthly active, 30% export or share); impact review done.</div></div></div>
+      <div class="phase-row"><div class="phase-date-col"><div class="phase-dot" style="background:var(--green);box-shadow:0 0 0 4px rgba(52,211,103,.2)"></div><div class="phase-date" style="color:var(--green);font-weight:600">June 2027 (Q2)</div><div class="phase-qtr" style="color:var(--green)">🚀 LAUNCH</div></div><div class="phase-content-col"><div class="phase-tag" style="background:rgba(52,211,103,.15);color:var(--green);border:1px solid rgba(52,211,103,.3)">🚀 Public Launch</div><div class="phase-title" style="color:var(--green)">Edu-Data Goes Live Nationwide</div><p class="phase-desc">Public launch for all 36 states and FCT: the verified data repository, Insights Agent, state budget tracker and downloadable briefs, on a light, mobile-first web app that works on weak connections.</p><div class="phase-chips"><span class="phase-chip">36 States + FCT</span><span class="phase-chip">Insights Agent</span><span class="phase-chip">Budget Tracker</span><span class="phase-chip">Mobile-First PWA</span><span class="phase-chip">Open Data</span></div><div class="phase-impact" style="border-left-color:var(--green)"><strong>Target:</strong> 1,000+ institutional users in the pilot states, onboarding nationwide.</div></div></div>
+      <div class="phase-row"><div class="phase-date-col"><div class="phase-dot" style="background:var(--text3)"></div><div class="phase-date">H2 2027 – 2028</div><div class="phase-qtr">Scale</div></div><div class="phase-content-col"><div class="phase-tag tag-future">◌ Vision</div><div class="phase-title">LGA Coverage, Local Languages & New Channels</div><p class="phase-desc">LGA-level data for all 774 LGAs; Hausa, Yoruba and Igbo; WhatsApp and SMS access with the same guardrails; institutional API and government partnerships; West African expansion.</p><div class="phase-chips"><span class="phase-chip">774 LGAs</span><span class="phase-chip">Hausa/Yoruba/Igbo</span><span class="phase-chip">WhatsApp/SMS</span><span class="phase-chip">Open API</span><span class="phase-chip">Govt Partnerships</span></div><div class="phase-impact"><strong>Vision:</strong> Edu-Data becomes the trusted, citable source for where Nigeria's next naira, teacher or programme should go.</div></div></div>
     </div>
     <div class="rm-footer">
       <div class="rm-footer-text"><strong>Edu-Data Nigeria</strong> · DO Take Action &amp; SPPG Endgame Technology Office &nbsp;·&nbsp; <a href="https://dotakeaction.org/edudatarepo" target="_blank" style="color:var(--green);text-decoration:none">Live Prototype ↗</a></div>
@@ -1032,12 +1098,12 @@ footer{border-top:1px solid var(--border);padding:52px 28px 36px;max-width:1300p
 ════════════════════════════════════════════════ -->
 
 <!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-18R1ZHTQ1C"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-XXXXXXXXXX', {
+  gtag('config', 'G-18R1ZHTQ1C', {
     page_title: 'Edu-Data Nigeria Dashboard',
     send_page_view: true,
     custom_map: {
@@ -1138,7 +1204,11 @@ if(sessionStorage.getItem('edu_ok')){
 // ══════════════════════════════════════
 // ROADMAP
 // ══════════════════════════════════════
+const LAUNCH_DATE=new Date('2027-06-30T00:00:00+01:00'); // Public launch: Q2 2027 (end of June)
 function openRM(){
+  const now=new Date(),days=Math.max(0,Math.ceil((LAUNCH_DATE-now)/864e5));
+  document.getElementById('rm-today').textContent=now.toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+  document.getElementById('rm-countdown').textContent=days>60?`~${Math.round(days/30.4)} months (${days} days)`:days>0?`${days} days`:'launched';
   document.getElementById('rm').classList.add('open');document.body.style.overflow='hidden';
   gaEvent('roadmap_opened');phEvent('roadmap_opened');
 }
@@ -1156,44 +1226,127 @@ const YR_DATA={
 };
 
 const SD=[
-  {name:"FCT Abuja",region:"NC",lat:9.0579,lng:7.4951,enrollment:650000,compliance:91,funding:52100,infra:88,trend:"up"},
-  {name:"Lagos",region:"SW",lat:6.5244,lng:3.3792,enrollment:2100000,compliance:87,funding:42300,infra:82,trend:"up"},
-  {name:"Anambra",region:"SE",lat:6.2107,lng:7.0681,enrollment:720000,compliance:83,funding:31200,infra:79,trend:"up"},
-  {name:"Enugu",region:"SE",lat:6.4584,lng:7.5464,enrollment:580000,compliance:81,funding:29800,infra:76,trend:"stable"},
-  {name:"Ogun",region:"SW",lat:6.9980,lng:3.4737,enrollment:830000,compliance:80,funding:31500,infra:77,trend:"up"},
-  {name:"Rivers",region:"SS",lat:4.8396,lng:6.9116,enrollment:890000,compliance:79,funding:38700,infra:75,trend:"up"},
-  {name:"Delta",region:"SS",lat:5.8904,lng:5.6803,enrollment:760000,compliance:77,funding:35600,infra:72,trend:"up"},
-  {name:"Akwa Ibom",region:"SS",lat:5.0077,lng:7.8536,enrollment:710000,compliance:78,funding:33400,infra:73,trend:"up"},
-  {name:"Edo",region:"SS",lat:6.3350,lng:5.6037,enrollment:720000,compliance:78,funding:34200,infra:74,trend:"stable"},
-  {name:"Ekiti",region:"SW",lat:7.7190,lng:5.3110,enrollment:310000,compliance:78,funding:28400,infra:72,trend:"up"},
-  {name:"Osun",region:"SW",lat:7.5629,lng:4.5200,enrollment:490000,compliance:75,funding:27900,infra:69,trend:"stable"},
-  {name:"Oyo",region:"SW",lat:8.1574,lng:3.6146,enrollment:1200000,compliance:76,funding:24500,infra:70,trend:"stable"},
-  {name:"Imo",region:"SE",lat:5.4920,lng:7.0260,enrollment:590000,compliance:76,funding:28900,infra:71,trend:"stable"},
-  {name:"Abia",region:"SE",lat:5.4527,lng:7.5248,enrollment:430000,compliance:74,funding:27100,infra:68,trend:"up"},
-  {name:"Ondo",region:"SW",lat:7.2500,lng:5.1933,enrollment:620000,compliance:74,funding:27300,infra:68,trend:"stable"},
-  {name:"Cross River",region:"SS",lat:5.8702,lng:8.5988,enrollment:490000,compliance:72,funding:25100,infra:66,trend:"stable"},
-  {name:"Kwara",region:"NC",lat:8.9669,lng:4.3874,enrollment:480000,compliance:73,funding:26800,infra:67,trend:"up"},
-  {name:"Bayelsa",region:"SS",lat:4.7719,lng:6.0699,enrollment:280000,compliance:70,funding:32800,infra:65,trend:"stable"},
-  {name:"Ebonyi",region:"SE",lat:6.2649,lng:8.0137,enrollment:340000,compliance:69,funding:23400,infra:63,trend:"up"},
-  {name:"Kano",region:"NW",lat:12.0022,lng:8.5920,enrollment:1850000,compliance:71,funding:28100,infra:64,trend:"up"},
-  {name:"Kaduna",region:"NW",lat:10.5222,lng:7.4383,enrollment:1100000,compliance:68,funding:22300,infra:62,trend:"stable"},
-  {name:"Plateau",region:"NC",lat:9.2182,lng:9.5179,enrollment:510000,compliance:67,funding:22700,infra:63,trend:"stable"},
-  {name:"Benue",region:"NC",lat:7.3369,lng:8.7400,enrollment:620000,compliance:65,funding:21600,infra:59,trend:"stable"},
-  {name:"Nassarawa",region:"NC",lat:8.5378,lng:8.3259,enrollment:370000,compliance:63,funding:20300,infra:60,trend:"up"},
-  {name:"Niger",region:"NC",lat:9.9306,lng:5.5983,enrollment:680000,compliance:61,funding:20100,infra:57,trend:"stable"},
-  {name:"Kogi",region:"NC",lat:7.7337,lng:6.6906,enrollment:450000,compliance:62,funding:19800,infra:58,trend:"down"},
-  {name:"Bauchi",region:"NE",lat:10.3158,lng:9.8442,enrollment:520000,compliance:58,funding:17500,infra:52,trend:"up"},
-  {name:"Adamawa",region:"NE",lat:9.3265,lng:12.3984,enrollment:420000,compliance:56,funding:16800,infra:51,trend:"stable"},
-  {name:"Taraba",region:"NE",lat:7.8700,lng:11.3600,enrollment:350000,compliance:54,funding:17100,infra:49,trend:"down"},
-  {name:"Katsina",region:"NW",lat:12.9890,lng:7.6006,enrollment:890000,compliance:55,funding:16400,infra:50,trend:"stable"},
-  {name:"Gombe",region:"NE",lat:10.2901,lng:11.1671,enrollment:340000,compliance:53,funding:16200,infra:47,trend:"stable"},
-  {name:"Sokoto",region:"NW",lat:13.0059,lng:5.2476,enrollment:680000,compliance:52,funding:18900,infra:48,trend:"stable"},
-  {name:"Jigawa",region:"NW",lat:12.2280,lng:9.5616,enrollment:620000,compliance:50,funding:15700,infra:46,trend:"down"},
-  {name:"Kebbi",region:"NW",lat:12.4500,lng:4.1997,enrollment:380000,compliance:49,funding:15300,infra:45,trend:"stable"},
-  {name:"Zamfara",region:"NW",lat:12.1666,lng:6.2500,enrollment:410000,compliance:47,funding:14900,infra:43,trend:"down"},
-  {name:"Yobe",region:"NE",lat:12.2939,lng:11.4390,enrollment:310000,compliance:46,funding:13800,infra:40,trend:"stable"},
-  {name:"Borno",region:"NE",lat:11.8333,lng:13.1500,enrollment:420000,compliance:44,funding:14200,infra:38,trend:"up"},
+  {name:"FCT Abuja",region:"NC",lat:9.0579,lng:7.4951,enrollment:650000,compliance:91,infra:88,trend:"up"},
+  {name:"Lagos",region:"SW",lat:6.5244,lng:3.3792,enrollment:2100000,compliance:87,infra:82,trend:"up"},
+  {name:"Anambra",region:"SE",lat:6.2107,lng:7.0681,enrollment:720000,compliance:83,infra:79,trend:"up"},
+  {name:"Enugu",region:"SE",lat:6.4584,lng:7.5464,enrollment:580000,compliance:81,infra:76,trend:"stable"},
+  {name:"Ogun",region:"SW",lat:6.9980,lng:3.4737,enrollment:830000,compliance:80,infra:77,trend:"up"},
+  {name:"Rivers",region:"SS",lat:4.8396,lng:6.9116,enrollment:890000,compliance:79,infra:75,trend:"up"},
+  {name:"Delta",region:"SS",lat:5.8904,lng:5.6803,enrollment:760000,compliance:77,infra:72,trend:"up"},
+  {name:"Akwa Ibom",region:"SS",lat:5.0077,lng:7.8536,enrollment:710000,compliance:78,infra:73,trend:"up"},
+  {name:"Edo",region:"SS",lat:6.3350,lng:5.6037,enrollment:720000,compliance:78,infra:74,trend:"stable"},
+  {name:"Ekiti",region:"SW",lat:7.7190,lng:5.3110,enrollment:310000,compliance:78,infra:72,trend:"up"},
+  {name:"Osun",region:"SW",lat:7.5629,lng:4.5200,enrollment:490000,compliance:75,infra:69,trend:"stable"},
+  {name:"Oyo",region:"SW",lat:8.1574,lng:3.6146,enrollment:1200000,compliance:76,infra:70,trend:"stable"},
+  {name:"Imo",region:"SE",lat:5.4920,lng:7.0260,enrollment:590000,compliance:76,infra:71,trend:"stable"},
+  {name:"Abia",region:"SE",lat:5.4527,lng:7.5248,enrollment:430000,compliance:74,infra:68,trend:"up"},
+  {name:"Ondo",region:"SW",lat:7.2500,lng:5.1933,enrollment:620000,compliance:74,infra:68,trend:"stable"},
+  {name:"Cross River",region:"SS",lat:5.8702,lng:8.5988,enrollment:490000,compliance:72,infra:66,trend:"stable"},
+  {name:"Kwara",region:"NC",lat:8.9669,lng:4.3874,enrollment:480000,compliance:73,infra:67,trend:"up"},
+  {name:"Bayelsa",region:"SS",lat:4.7719,lng:6.0699,enrollment:280000,compliance:70,infra:65,trend:"stable"},
+  {name:"Ebonyi",region:"SE",lat:6.2649,lng:8.0137,enrollment:340000,compliance:69,infra:63,trend:"up"},
+  {name:"Kano",region:"NW",lat:12.0022,lng:8.5920,enrollment:1850000,compliance:71,infra:64,trend:"up"},
+  {name:"Kaduna",region:"NW",lat:10.5222,lng:7.4383,enrollment:1100000,compliance:68,infra:62,trend:"stable"},
+  {name:"Plateau",region:"NC",lat:9.2182,lng:9.5179,enrollment:510000,compliance:67,infra:63,trend:"stable"},
+  {name:"Benue",region:"NC",lat:7.3369,lng:8.7400,enrollment:620000,compliance:65,infra:59,trend:"stable"},
+  {name:"Nasarawa",region:"NC",lat:8.5378,lng:8.3259,enrollment:370000,compliance:63,infra:60,trend:"up"},
+  {name:"Niger",region:"NC",lat:9.9306,lng:5.5983,enrollment:680000,compliance:61,infra:57,trend:"stable"},
+  {name:"Kogi",region:"NC",lat:7.7337,lng:6.6906,enrollment:450000,compliance:62,infra:58,trend:"down"},
+  {name:"Bauchi",region:"NE",lat:10.3158,lng:9.8442,enrollment:520000,compliance:58,infra:52,trend:"up"},
+  {name:"Adamawa",region:"NE",lat:9.3265,lng:12.3984,enrollment:420000,compliance:56,infra:51,trend:"stable"},
+  {name:"Taraba",region:"NE",lat:7.8700,lng:11.3600,enrollment:350000,compliance:54,infra:49,trend:"down"},
+  {name:"Katsina",region:"NW",lat:12.9890,lng:7.6006,enrollment:890000,compliance:55,infra:50,trend:"stable"},
+  {name:"Gombe",region:"NE",lat:10.2901,lng:11.1671,enrollment:340000,compliance:53,infra:47,trend:"stable"},
+  {name:"Sokoto",region:"NW",lat:13.0059,lng:5.2476,enrollment:680000,compliance:52,infra:48,trend:"stable"},
+  {name:"Jigawa",region:"NW",lat:12.2280,lng:9.5616,enrollment:620000,compliance:50,infra:46,trend:"down"},
+  {name:"Kebbi",region:"NW",lat:12.4500,lng:4.1997,enrollment:380000,compliance:49,infra:45,trend:"stable"},
+  {name:"Zamfara",region:"NW",lat:12.1666,lng:6.2500,enrollment:410000,compliance:47,infra:43,trend:"down"},
+  {name:"Yobe",region:"NE",lat:12.2939,lng:11.4390,enrollment:310000,compliance:46,infra:40,trend:"stable"},
+  {name:"Borno",region:"NE",lat:11.8333,lng:13.1500,enrollment:420000,compliance:44,infra:38,trend:"up"},
 ];
+
+// ══════════════════════════════════════
+// VERIFIED DATA (source-cited). Rule: every figure here has a source key in SOURCES.
+// Retrieved 2026-12-18. Anything outside this block (SD, YR_DATA, most charts) is ILLUSTRATIVE.
+// ══════════════════════════════════════
+const RETRIEVED='18 Dec 2026';
+const SOURCES={
+  PT_SE:{name:'Premium Times — South-east 2026 education budgets (approved)',date:'14 Apr 2026',url:'https://www.premiumtimesng.com/regional/ssouth-east/871882-enugu-abia-and-ebonyi-lead-south-east-education-spending-in-2026-budgets.html'},
+  PT_SW:{name:'Premium Times — South-west 2026 education budgets (approved)',date:'17 Apr 2026',url:'https://www.premiumtimesng.com/news/top-news/872671-south-west-states-fail-to-meet-education-funding-benchmarks-in-2026-budgets.html'},
+  PT_SS:{name:'Premium Times — South-south 2026 education budgets',date:'15 Apr 2026',url:'https://www.premiumtimesng.com/regional/south-south-regional/872180-despite-oil-windfall-south-south-states-miss-26-education-funding-benchmark-in-2026-budgets.html'},
+  PT_NW:{name:'Premium Times — North-west 2026 education budgets',date:'27 Apr 2026',url:'https://www.premiumtimesng.com/news/top-news/875194-north-west-budgets-kano-tops-2026-education-spending-plan-as-katsina-jigawa-deepen-almajiri-investments.html'},
+  PT_NC:{name:'Premium Times (via allAfrica) — North-central 2026 education budgets',date:'20 Apr 2026',url:'https://allafrica.com/stories/202604220337.html'},
+  PT_NE:{name:'Premium Times (via allAfrica) — North-east 2026 education budgets',date:'6 Oct 2026',url:'https://allafrica.com/stories/202610060310.html'},
+  RIVERS:{name:'TheCitizen — Fubara signs Rivers 2026 budget (₦1.854tn) into law',date:'Sep 2026',url:'https://thecitizenng.com/fubara-signs-n1-84tt-rivers-2026-budget-into-law/'},
+  FCT:{name:'TheCable — National Assembly passes ₦2.285tn FCT 2026 budget',date:'2026',url:'https://www.thecable.ng/nassembly-passes-n2-28trn-fct-2026-budget/'},
+  BUDGIT_SOS:{name:'BudgIT — State of States 2026 (2025 actual sector spending)',date:'Nov 2026',url:'https://budgit.org/wp-content/uploads/2026/11/States26SMDF1.pdf'},
+  BUDGIT_H1:{name:'BudgIT — H1 2026 Education Expenditure Performance by State',date:'21 Oct 2026',url:'https://budgit.org/post_infographics/h1-2026-education-expenditure-performance-by-state/'},
+  BUDGIT_FG26:{name:'BudgIT — 2026 FG Approved Budget Analysis',date:'Jun 2026',url:'https://budgit.org/wp-content/uploads/2026/06/2026FGApprovedBudgetAnalysisNF_-1.pdf'},
+  UNICEF_PF:{name:'UNICEF (2026) — Public Finance for Basic Education in Nigeria (Budget Office series)',date:'2026',url:'https://www.unicef.org/nigeria/media/16181/file/UNICEF%20(2026)%20Public%20Finance%20for%20Basic%20Education%20in%20Nigeria.pdf.pdf'},
+  FME_DNEMIS:{name:'Federal Ministry of Education — DNEMIS launch press release',date:'2 Jul 2026',url:'https://x.com/NigEducation/status/2072806334261567916'},
+  FME_OOSC:{name:'Vanguard — FG: 15m Nigerian children out of school',date:'Apr 2026',url:'https://www.vanguardngr.com/2026/04/fg-raises-fresh-alarm-15m-nigerian-children-out-of-school/'}
+};
+
+// 2026 state education budgets. Amounts in ₦ billion. share = % of total 2026 budget as reported.
+// edu:null means the source gave only a share; the table shows a derived amount (share × total) marked "≈".
+// act25 = 2025 ACTUAL education expenditure (BudgIT State of States 2026); null = not covered.
+const STATE_BUDGETS=[
+  {state:'Abia',zone:'SE',total:1020,edu:203.25,share:19.93,src:'PT_SE',status:'Approved',act25:68.28},
+  {state:'Anambra',zone:'SE',total:766.37,edu:77.71,share:10.14,src:'PT_SE',status:'Approved',act25:31.72,note:'Dec 2025 proposal was reported at 46.9% of ₦757bn; approved budget shows 10.14%.'},
+  {state:'Ebonyi',zone:'SE',total:885.81,edu:175.89,share:19.86,src:'PT_SE',status:'Approved',act25:57.85},
+  {state:'Enugu',zone:'SE',total:1620,edu:521.87,share:32.21,src:'PT_SE',status:'Approved',act25:156.46},
+  {state:'Imo',zone:'SE',total:1470,edu:86.6,share:5.89,src:'PT_SE',status:'Approved',act25:29.41},
+  {state:'Ekiti',zone:'SW',total:415.57,edu:67.44,share:16.2,src:'PT_SW',status:'Approved',act25:69.05},
+  {state:'Lagos',zone:'SW',total:4400,edu:234.6,share:5.3,src:'PT_SW',status:'Approved',act25:194.19},
+  {state:'Ogun',zone:'SW',total:1670,edu:271.6,share:16.3,src:'PT_SW',status:'Approved',act25:83.97},
+  {state:'Ondo',zone:'SW',total:524.4,edu:64.57,share:12.3,src:'PT_SW',status:'Approved',act25:55.49},
+  {state:'Osun',zone:'SW',total:723.45,edu:87.17,share:12.0,src:'PT_SW',status:'Approved',act25:42.98},
+  {state:'Oyo',zone:'SW',total:892.09,edu:145.97,share:16.4,src:'PT_SW',status:'Approved',act25:87.83},
+  {state:'Akwa Ibom',zone:'SS',total:1158,edu:94.41,share:8.15,src:'PT_SS',status:'Approved',act25:46.59},
+  {state:'Bayelsa',zone:'SS',total:1020,edu:76.7,share:7.52,src:'PT_SS',status:'Approved',act25:88.81},
+  {state:'Cross River',zone:'SS',total:961.62,edu:92.74,share:9.6,src:'PT_SS',status:'Approved',act25:17.50},
+  {state:'Delta',zone:'SS',total:1730,edu:207.27,share:11.98,src:'PT_SS',status:'Approved',act25:132.89},
+  {state:'Edo',zone:'SS',total:939.85,edu:59.72,share:6.35,src:'PT_SS',status:'Approved',act25:42.62},
+  {state:'Rivers',zone:'SS',total:1854.25,edu:315,share:16.99,src:'RIVERS',status:'Signed 3 Sep 2026',act25:null,note:'Share computed from ₦315bn ÷ ₦1,854.25bn. Rivers was not covered in BudgIT 2025/H1-2026 reviews (no implementation reports).'},
+  {state:'Jigawa',zone:'NW',total:901.84,edu:null,share:25.0,src:'PT_NW',status:'Approved',act25:161.99,note:'2025 actual from BudgIT narrative (₦161.99bn of ₦194.36bn); the report infographic prints "₦165.13m", a likely typo.'},
+  {state:'Kaduna',zone:'NW',total:985.92,edu:null,share:24.7,src:'PT_NW',status:'Approved',act25:74.09},
+  {state:'Kano',zone:'NW',total:1480,edu:null,share:28.6,src:'PT_NW',status:'Approved',act25:99.69,note:'2025 actual from BudgIT narrative (₦99.69bn of ₦185.59bn); infographic prints "₦103.10m". An earlier proposal was reported at 30% of ₦1.368tn.'},
+  {state:'Katsina',zone:'NW',total:897.87,edu:null,share:17.2,src:'PT_NW',status:'Approved',act25:63.31},
+  {state:'Kebbi',zone:'NW',total:642.93,edu:null,share:10.9,src:'PT_NW',status:'Approved',act25:35.87},
+  {state:'Sokoto',zone:'NW',total:758.7,edu:null,share:13.6,src:'PT_NW',status:'Approved',act25:54.71},
+  {state:'Zamfara',zone:'NW',total:871.34,edu:null,share:7.5,src:'PT_NW',status:'Approved',act25:26.80},
+  {state:'Benue',zone:'NC',total:695.01,edu:148.73,share:21.4,src:'PT_NC',status:'Approved',act25:46.85},
+  {state:'Kogi',zone:'NC',total:820.49,edu:169.99,share:17.1,src:'PT_NC',status:'Approved',act25:49.24,conflict:true,note:'Source states 17.1%, but ₦169.99bn ÷ ₦820.49bn = 20.7%. Unreconciled; confirm against the Kogi appropriation law.'},
+  {state:'Kwara',zone:'NC',total:656.6,edu:103.71,share:15.8,src:'PT_NC',status:'Approved',act25:53.28},
+  {state:'Nasarawa',zone:'NC',total:545.18,edu:94.25,share:17.3,src:'PT_NC',status:'Approved',act25:50.63},
+  {state:'Niger',zone:'NC',total:1070,edu:145.77,share:13.6,src:'PT_NC',status:'Approved',act25:39.55},
+  {state:'Plateau',zone:'NC',total:817.51,edu:91.3,share:11.2,src:'PT_NC',status:'Approved',act25:42.24},
+  {state:'FCT Abuja',zone:'NC',total:2285,edu:162,share:7.09,src:'FCT',status:'Passed by NASS',act25:null,partial:true,note:'₦162bn is the education CAPITAL allocation only; recurrent education spend is not itemised in the source. Share understates the true figure.'},
+  {state:'Adamawa',zone:'NE',total:583.33,edu:113.38,share:19.4,src:'PT_NE',status:'Approved',act25:47.90},
+  {state:'Bauchi',zone:'NE',total:877.05,edu:131.72,share:15.01,src:'PT_NE',status:'Approved',act25:51.38},
+  {state:'Borno',zone:'NE',total:892.45,edu:134.90,share:15.1,src:'PT_NE',status:'Approved',act25:57.49},
+  {state:'Gombe',zone:'NE',total:617.95,edu:71.89,share:11.6,src:'PT_NE',status:'Approved',act25:30.84},
+  {state:'Taraba',zone:'NE',total:653.63,edu:114.44,share:17.5,src:'PT_NE',status:'Approved',act25:49.15},
+  {state:'Yobe',zone:'NE',total:515.53,edu:79.79,share:15.5,src:'PT_NE',status:'Approved',act25:45.00}
+];
+const eduAmt=b=>b.edu!=null?b.edu:+(b.total*b.share/100).toFixed(2);
+const budgetOf=name=>STATE_BUDGETS.find(b=>b.state===name);
+
+// Federal education allocation, ₦ billion. 2016–2025: Budget Office of the Federation via UNICEF (2026).
+// 2026: BudgIT analysis of the 2026 Appropriation Act (sector classification may differ from earlier years).
+const FED_EDU={labels:['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'],
+  vals:[370,551,606,621,691,742,923,1540,2180,3520,2730]};
+
+// National headline figures (verified)
+const NAT={
+  schoolsTotal:213235,schoolsCaptured:124548,coverage:58.4,learners:40,teachers:1.19,classrooms:730000,sanitation:607000, // FME_DNEMIS
+  lgas:774,
+  ooscGov:15,ooscUbec:18.3, // FME_OOSC (2026) ; UBEC 2019 survey for 2018 (10.2M primary + 8.1M JSS), cited in UNICEF_PF
+  literacy:70.4, // 2024, World Bank via BUDGIT_FG26
+  fed26:2730,fed26Share:4.0,fed26Total:68300,ubec26:441.92,ubecCut:31.4, // BUDGIT_FG26
+  fed26Capex:686.47,fed26Recurrent:1870, // BUDGIT_FG26
+  h1StatesSpend:1049 // BUDGIT_H1, 34 states, Jan–Jun 2026
+};
 
 // Adjust compliance scores per year (2023 ≈ -4pts, 2022 ≈ -8pts)
 function getSDForYear(yr){
@@ -1207,15 +1360,17 @@ function getSDForYear(yr){
 let inited=false;
 function initApp(){
   if(inited)return;inited=true;
+  // Verified headline KPIs (do not vary with the illustrative year filter)
+  ac('c1',NAT.learners,0);ac('c2',NAT.schoolsTotal/1000,1);ac('c3',NAT.lgas,0);ac('c4',NAT.ooscGov,0);
   updateKPIs('2024');
-  initCharts();initMap();renderTables(SD,'all');
+  initCharts();initMap();renderTables(SD,'all');renderBudgets('all');renderSources();
   const obs=new IntersectionObserver((es)=>es.forEach((e,i)=>{if(e.isIntersecting){e.target.style.transitionDelay=(i%3)*.08+'s';e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:.08});
   document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 }
 
 function updateKPIs(yr){
+  // Illustrative metric cards only. Verified cards (literacy, federal budget) are static in the HTML.
   const d=YR_DATA[yr];
-  ac('c1',d.students,1);ac('c2',d.schools,1);ac('c3',d.lgas,0);ac('c4',d.datapts,1);
   document.getElementById('m-ner').textContent=d.ner;
   document.getElementById('m-ner-t').textContent=d.nerT;
   document.getElementById('m-comp').textContent=d.comp;
@@ -1225,7 +1380,6 @@ function updateKPIs(yr){
   document.getElementById('m-gpi-t').textContent=d.gpiT;
   document.getElementById('m-cs').textContent=d.cs;
   document.getElementById('m-cs-t').textContent=d.csT;
-  document.getElementById('m-fund').textContent=d.fund;
 }
 
 function applyFilters(){
@@ -1237,6 +1391,7 @@ function applyFilters(){
   const data=getSDForYear(yr);
   const filtered=region==='all'?data:data.filter(s=>s.region===region);
   renderTables(filtered,region);
+  renderBudgets(region);
 }
 
 function ac(id,target,d=1,dur=1600){
@@ -1258,11 +1413,21 @@ function initCharts(){
   new Chart('ch2',{type:'doughnut',data:{labels:['Primary','Junior Sec.','Senior Sec.','Tertiary','Vocational'],datasets:[{data:[22.1,7.4,4.8,2.1,0.8],backgroundColor:[G,Y,O,T,B],borderColor:'#0D1C11',borderWidth:3,hoverOffset:7}]},options:{responsive:true,maintainAspectRatio:true,cutout:'68%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:12},padding:12}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed}M`}}}}});
   new Chart('ch3',{type:'bar',data:{labels:['South-West','South-East','South-South','North-Central','North-East','North-West'],datasets:[{label:'Completion %',data:[84.2,80.7,77.4,68.3,52.1,48.6],backgroundColor:[G,T,B,O,Y,R],borderRadius:5,borderSkipped:false},{label:'Nat. Avg',data:[71.2,71.2,71.2,71.2,71.2,71.2],type:'line',borderColor:'rgba(245,200,66,.5)',backgroundColor:'transparent',borderDash:[6,4],borderWidth:1.5,pointRadius:0}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:12}}}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'}},y:{grid:{color:'rgba(52,211,103,.06)'},ticks:{callback:v=>v+'%'},min:0,max:100}}}});
   new Chart('ch4',{type:'bar',data:{labels:['Pre-primary','Primary','JSS','SSS','Tertiary'],datasets:[{label:'Girls per 100 Boys',data:[94,90,83,79,72],backgroundColor:[G,G,O,O,R].map(c=>c+'CC'),borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:true,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'},min:0,max:100},y:{grid:{color:'rgba(52,211,103,.06)'}}}}});
-  const bs=[...SD].sort((a,b)=>b.funding-a.funding).slice(0,14);
-  new Chart('ch5',{type:'bar',data:{labels:bs.map(s=>s.name),datasets:[{label:'₦/Student',data:bs.map(s=>s.funding),backgroundColor:bs.map(s=>s.funding>=35000?G+'CC':s.funding>=22000?O+'CC':R+'CC'),borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'},ticks:{callback:v=>'₦'+(v/1000).toFixed(0)+'K'}},y:{grid:{color:'rgba(52,211,103,.06)'},ticks:{font:{size:11}}}}}});
-  new Chart('ch6',{type:'doughnut',data:{labels:['Federal Govt','State Govts','LGA Allocations','Dev. Partners','Household'],datasets:[{data:[38,31,12,8,11],backgroundColor:[G,Y,O,T,B],borderColor:'#0D1C11',borderWidth:3,hoverOffset:7}]},options:{responsive:true,maintainAspectRatio:true,cutout:'65%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:12},padding:12}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed}%`}}}}});
-  new Chart('ch7',{type:'line',data:{labels:['2018','2019','2020','2021','2022','2023','2024'],datasets:[{label:'Nominal (₦B)',data:[605,620,681,742,891,1147,1380],borderColor:G,backgroundColor:gs('ch7','rgba(52,211,103,.2)','rgba(52,211,103,0)'),fill:true,tension:.4,pointBackgroundColor:G,pointRadius:4,borderWidth:2},{label:'Real Terms (₦B)',data:[605,598,572,548,501,487,462],borderColor:R,backgroundColor:'transparent',fill:false,tension:.4,pointBackgroundColor:R,pointRadius:4,borderWidth:2,borderDash:[4,4]}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:12}}}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'}},y:{grid:{color:'rgba(52,211,103,.06)'},ticks:{callback:v=>'₦'+v+'B'}}}}});
-  new Chart('ch8',{type:'doughnut',data:{labels:['Personnel/Salaries','Capital Projects','Operations','Textbooks','Training & Research'],datasets:[{data:[52,18,14,10,6],backgroundColor:[G,Y,O,T,R],borderColor:'#0D1C11',borderWidth:3,hoverOffset:7}]},options:{responsive:true,maintainAspectRatio:true,cutout:'65%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:12},padding:12}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed}%`}}}}});
+  // ch5: education share of approved 2026 budget, all 36 states + FCT (VERIFIED)
+  const bs=[...STATE_BUDGETS].sort((a,b)=>b.share-a.share);
+  new Chart('ch5',{type:'bar',data:{labels:bs.map(s=>s.state+((s.conflict||s.partial)?' ⚠':'')),datasets:[
+    {label:'Edu % of 2026 budget',data:bs.map(s=>s.share),backgroundColor:bs.map(s=>s.share>=20?G+'CC':s.share>=15?T+'CC':s.share>=10?O+'CC':R+'CC'),borderRadius:4,borderSkipped:false},
+    {label:'15% UNESCO minimum',type:'line',data:bs.map(()=>15),borderColor:'rgba(245,200,66,.6)',borderDash:[6,4],borderWidth:1.5,pointRadius:0,fill:false}
+  ]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.datasetIndex?' Benchmark: 15%':` ${c.parsed.x}% · ₦${eduAmt(bs[c.dataIndex]).toLocaleString()}bn${bs[c.dataIndex].edu==null?' (derived)':''}`}}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'},ticks:{callback:v=>v+'%'},min:0},y:{grid:{display:false},ticks:{font:{size:11},autoSkip:false}}}}});
+  // ch6: federal 2026 education allocation split (VERIFIED, BudgIT)
+  const fedOther=+(NAT.fed26-NAT.fed26Capex-NAT.fed26Recurrent).toFixed(2);
+  new Chart('ch6',{type:'doughnut',data:{labels:['Recurrent (₦1.87tn)','Capital (₦686.47bn)','Other education lines'],datasets:[{data:[NAT.fed26Recurrent,NAT.fed26Capex,fedOther],backgroundColor:[O,G,T],borderColor:'#0D1C11',borderWidth:3,hoverOffset:7}]},options:{responsive:true,maintainAspectRatio:true,cutout:'65%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:12},padding:12}},tooltip:{callbacks:{label:c=>` ₦${c.parsed.toLocaleString()}bn (${(c.parsed/NAT.fed26*100).toFixed(1)}%)`}}}}});
+  // ch7: federal education allocation 2016–2026 (VERIFIED)
+  new Chart('ch7',{type:'bar',data:{labels:FED_EDU.labels,datasets:[{label:'Federal education allocation (₦bn)',data:FED_EDU.vals,backgroundColor:FED_EDU.vals.map((v,i)=>i===FED_EDU.vals.length-1?O+'CC':G+'AA'),borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ₦${c.parsed.y.toLocaleString()}bn${c.label==='2026'?' (approved Act, BudgIT)':''}`}}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'}},y:{grid:{color:'rgba(52,211,103,.06)'},ticks:{callback:v=>'₦'+v.toLocaleString()+'B'}}}}});
+  // ch8: 2026 state education allocation summed by zone (VERIFIED; NW derived)
+  const zn=['NW','NE','NC','SW','SE','SS'],zl={NW:'North-West',NE:'North-East',NC:'North-Central',SW:'South-West',SE:'South-East',SS:'South-South'};
+  const zsum=zn.map(z=>+STATE_BUDGETS.filter(b=>b.zone===z).reduce((t,b)=>t+eduAmt(b),0).toFixed(1));
+  new Chart('ch8',{type:'bar',data:{labels:zn.map(z=>zl[z]),datasets:[{label:'₦bn',data:zsum,backgroundColor:[R,Y,O,G,T,B].map(c=>c+'CC'),borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ₦${c.parsed.y.toLocaleString()}bn`}}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'}},y:{grid:{color:'rgba(52,211,103,.06)'},ticks:{callback:v=>'₦'+v+'B'}}}}});
   new Chart('ch9',{type:'bar',data:{labels:['South-West','South-East','South-South','North-Central','North-East','North-West'],datasets:[{label:'Classrooms',data:[78,75,72,61,48,45],backgroundColor:G+'99',borderRadius:4,borderSkipped:false},{label:'Water',data:[67,60,55,44,29,25],backgroundColor:T+'99',borderRadius:4,borderSkipped:false},{label:'Electricity',data:[55,48,44,32,18,14],backgroundColor:Y+'99',borderRadius:4,borderSkipped:false},{label:'Internet',data:[38,27,25,14,6,4],backgroundColor:O+'99',borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:12}}}},scales:{x:{grid:{color:'rgba(52,211,103,.06)'}},y:{grid:{color:'rgba(52,211,103,.06)'},ticks:{callback:v=>v+'%'},min:0,max:100}}}});
 }
 
@@ -1279,7 +1444,7 @@ function initMap(){
     const tc=s.trend==='up'?'#34D367':s.trend==='down'?'#F56565':'#9EC4AC';
     const sc=s.compliance>=80?'g':s.compliance>=60?'o':'r';
     const c=L.circleMarker([s.lat,s.lng],{radius:sz,fillColor:col,color:col,weight:1.5,opacity:.9,fillOpacity:.75}).addTo(map);
-    c.bindPopup(`<div class="pname">${s.name}</div><div class="prow"><span class="pk">Compliance</span><span class="pv ${sc}">${s.compliance}/100</span></div><div class="prow"><span class="pk">Enrollment</span><span class="pv">${(s.enrollment/1e6).toFixed(2)}M</span></div><div class="prow"><span class="pk">₦/Student</span><span class="pv">₦${s.funding.toLocaleString()}</span></div><div class="prow"><span class="pk">Infra Score</span><span class="pv">${s.infra}/100</span></div><div class="prow"><span class="pk">Trend</span><span class="pv" style="color:${tc}">${ti} ${s.trend}</span></div>`,{maxWidth:230});
+    c.bindPopup(`<div class="pname">${s.name}</div><div class="prow"><span class="pk">Compliance</span><span class="pv ${sc}">${s.compliance}/100</span></div><div class="prow"><span class="pk">Enrollment</span><span class="pv">${(s.enrollment/1e6).toFixed(2)}M</span></div><div class="prow"><span class="pk">Edu % 2026 ✓</span><span class="pv">${budgetOf(s.name)?budgetOf(s.name).share+'%':'—'}</span></div><div class="prow"><span class="pk">Edu ₦ 2026 ✓</span><span class="pv">${budgetOf(s.name)?'₦'+eduAmt(budgetOf(s.name)).toLocaleString()+'bn':'—'}</span></div><div class="prow"><span class="pk">Infra Score</span><span class="pv">${s.infra}/100</span></div><div class="prow"><span class="pk">Trend</span><span class="pv" style="color:${tc}">${ti} ${s.trend}</span></div>`,{maxWidth:230});
     c.on('mouseover',function(){this.openPopup();});
   });
 }
@@ -1294,7 +1459,7 @@ function renderTables(data,region){
   sorted.forEach((s,i)=>{
     const r=i+1,sc=s.compliance>=80?'hi':s.compliance>=60?'med':'low',fc=s.compliance>=80?'':'med',rk=r<=3?`r${r}`:'rn';
     const th=s.trend==='up'?'<span class="tc up">↑ Up</span>':s.trend==='down'?'<span class="tc dn">↓ Down</span>':'<span class="tc nt">→ Stable</span>';
-    b1.innerHTML+=`<tr><td><span class="rb ${rk}">${r}</span></td><td>${s.name}</td><td><span class="rgbdg region-${s.region.toLowerCase()}">${s.region}</span></td><td><div class="sbw"><div class="sb"><div class="sbf ${fc}" style="width:${s.compliance}%"></div></div><span class="sn ${sc}">${s.compliance}</span></div></td><td>${(s.enrollment/1e6).toFixed(2)}M</td><td>₦${(s.funding/1000).toFixed(0)}K</td><td>${s.infra}/100</td><td>${th}</td></tr>`;
+    b1.innerHTML+=`<tr><td><span class="rb ${rk}">${r}</span></td><td>${s.name}</td><td><span class="rgbdg region-${s.region.toLowerCase()}">${s.region}</span></td><td><div class="sbw"><div class="sb"><div class="sbf ${fc}" style="width:${s.compliance}%"></div></div><span class="sn ${sc}">${s.compliance}</span></div></td><td>${(s.enrollment/1e6).toFixed(2)}M</td><td>${(b=>b?`<span class="sn ${b.share>=20?'hi':b.share>=15?'med':'low'}">${b.share}%</span>`:'—')(budgetOf(s.name))}</td><td>${s.infra}/100</td><td>${th}</td></tr>`;
   });
   // Top performers
   const b2=document.getElementById('tb2');b2.innerHTML='';
@@ -1307,7 +1472,65 @@ function renderTables(data,region){
     b3.innerHTML+=`<tr><td>${i+1}</td><td>${s.name}</td><td><span class="sn low">${s.compliance}</span></td><td style="font-size:12px;color:var(--text3)">${issues[s.region]||'Multiple deficits'}</td><td>${th}</td></tr>`;
   });
 }
-function switchTab(id,btn){document.querySelectorAll('.tcontent').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active');}
+// ══════════════════════════════════════
+// STATE BUDGETS (verified) · SOURCES · EXPORT
+// ══════════════════════════════════════
+let budSort={k:'share',dir:-1},budRegion='all';
+function sortBudgets(k){
+  budSort=budSort.k===k?{k,dir:-budSort.dir}:{k,dir:k==='state'?1:-1};
+  renderBudgets(budRegion);
+  gaEvent('budget_sort',{key:k});phEvent('budget_sort',{key:k});
+}
+const fmtBn=v=>v==null?'—':v>=1000?'₦'+(v/1000).toFixed(2)+'tn':'₦'+v.toLocaleString(undefined,{maximumFractionDigits:2})+'bn';
+function renderBudgets(region){
+  const all=STATE_BUDGETS;
+  // Summary strip (always national)
+  const states=all.filter(b=>b.state!=='FCT Abuja');
+  const n15=states.filter(b=>b.share>=15).length,n20=states.filter(b=>b.share>=20).length;
+  const totEdu=all.reduce((t,b)=>t+eduAmt(b),0),totBud=all.reduce((t,b)=>t+b.total,0);
+  const k=document.getElementById('bud-kpis');
+  if(k)k.innerHTML=`
+    <div class="kpi-card"><div class="kpi-lbl">2026 State + FCT Edu Allocations</div><div class="kpi-val">${fmtBn(totEdu)}</div><div class="kpi-sub">${(totEdu/totBud*100).toFixed(1)}% of ${fmtBn(totBud)} combined budgets</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">States at ≥15% (UNESCO min.)</div><div class="kpi-val">${n15}<span class="unit">/36</span></div><div class="kpi-sub">${n20} states at ≥20%</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">H1 2026 Actual Edu Spend</div><div class="kpi-val">₦1.05<span class="unit">tn</span></div><div class="kpi-sub">34 states, Jan–Jun · <a class="srcl" href="#" onclick="return openSrc('BUDGIT_H1')">BudgIT</a></div></div>
+    <div class="kpi-card"><div class="kpi-lbl">UBEC 2026 Allocation</div><div class="kpi-val">₦442<span class="unit">bn</span></div><div class="kpi-sub"><span class="dn">↓ 31.4%</span> vs 2025 · <a class="srcl" href="#" onclick="return openSrc('BUDGIT_FG26')">BudgIT</a></div></div>`;
+  // Table (respects region filter)
+  budRegion=region;
+  const {k:sk,dir}=budSort;
+  const val=b=>sk==='edu'?eduAmt(b):sk==='state'?b.state:b[sk];
+  const rows=[...(region==='all'?all:all.filter(b=>b.zone===region))].sort((a,b)=>{
+    const x=val(a),y=val(b);
+    if(x==null&&y==null)return 0; if(x==null)return 1; if(y==null)return -1; // missing values always last
+    return (typeof x==='string'?x.localeCompare(y):x-y)*dir;
+  });
+  document.querySelectorAll('.btable th.sortable').forEach(th=>{
+    const on=th.dataset.k===sk;th.classList.toggle('sorted',on);
+    th.textContent=th.textContent.replace(/ [↑↓]$/,'')+(on?(dir<0?' ↓':' ↑'):'');
+  });
+  const tb=document.getElementById('tb4');if(!tb)return;
+  tb.innerHTML=rows.map((b,i)=>{
+    const sc=b.share>=20?'hi':b.share>=15?'med':'low';
+    const flag=b.note?`<span class="flag" title="${b.note.replace(/"/g,'&quot;')}">⚠</span>`:'';
+    const s=SOURCES[b.src];
+    return `<tr><td>${i+1}</td><td>${b.state}${flag}</td><td class="hide-sm"><span class="rgbdg region-${b.zone.toLowerCase()}">${b.zone}</span></td><td class="num hide-sm">${fmtBn(b.total)}</td><td class="num">${b.edu==null?'≈':''}${fmtBn(eduAmt(b))}</td><td><span class="sn ${sc}">${b.share}%</span></td><td class="num">${b.act25==null?'<span style="color:var(--text3)">not covered</span>':fmtBn(b.act25)}</td><td class="hide-sm" style="font-size:12px">${b.status}</td><td><a class="srcl" href="${s.url}" target="_blank" rel="noopener">${s.date}</a></td></tr>`;
+  }).join('');
+  const notes=rows.filter(b=>b.note).map(b=>`<strong>${b.state}:</strong> ${b.note}`);
+  document.getElementById('bud-notes').innerHTML=`≈ = derived (share × total; source gave share only). 2025 actuals: <a class="srcl" href="#" onclick="return openSrc('BUDGIT_SOS')">BudgIT State of States 2026</a>. Retrieved ${RETRIEVED}.<br>`+notes.join('<br>');
+}
+function exportBudgetsCSV(){
+  const esc=v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`;
+  const hdr=['state','zone','budget_2026_ngn_bn','education_2026_ngn_bn','education_amount_derived','education_share_pct','actual_education_2025_ngn_bn','status','note','source','source_published','source_url','actual_2025_source_url','retrieved'];
+  const lines=[hdr.join(',')].concat(STATE_BUDGETS.map(b=>{const s=SOURCES[b.src];return [b.state,b.zone,b.total,eduAmt(b),b.edu==null?'yes':'no',b.share,b.act25,b.status,b.note||'',s.name,s.date,s.url,b.act25==null?'':SOURCES.BUDGIT_SOS.url,RETRIEVED].map(esc).join(',');}));
+  const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='edudata_state_education_budgets_2026.csv';a.click();
+  gaEvent('export_csv',{dataset:'state_budgets_2026'});phEvent('export_csv',{dataset:'state_budgets_2026'});
+}
+function openSrc(key){const s=SOURCES[key];if(s)window.open(s.url,'_blank','noopener');return false;}
+function renderSources(){
+  const used={PT_SE:'2026 state budgets (South-east)',PT_SW:'2026 state budgets (South-west)',PT_SS:'2026 state budgets (South-south)',PT_NW:'2026 state budgets (North-west)',PT_NC:'2026 state budgets (North-central)',PT_NE:'2026 state budgets (North-east)',RIVERS:'Rivers 2026 budget',FCT:'FCT 2026 budget',BUDGIT_SOS:'2025 actual state education spending',BUDGIT_H1:'H1 2026 state education spending',BUDGIT_FG26:'Federal 2026 education budget, UBEC, literacy',UNICEF_PF:'Federal series 2016–2025; teacher & classroom gaps; UBEC OOSC survey',FME_DNEMIS:'Schools, learners, teachers, classrooms, sanitation',FME_OOSC:'Out-of-school children (FG estimate)'};
+  const tb=document.getElementById('tb-src');if(!tb)return;
+  tb.innerHTML=Object.entries(SOURCES).map(([k,s])=>`<tr><td><a class="srcl" href="${s.url}" target="_blank" rel="noopener">${s.name}</a></td><td>${s.date}</td><td style="font-size:13px">${used[k]||''}</td></tr>`).join('');
+}
 
 // ══════════════════════════════════════
 // ARTICLES
@@ -1315,7 +1538,7 @@ function switchTab(id,btn){document.querySelectorAll('.tcontent').forEach(t=>t.c
 const ARTICLES=[
 {tag:'y',tagText:'Monthly Brief',date:'December 2024',pages:'18 pages',title:'Q4 2024 National Education Performance Report: Enrollment Gains & Funding Gaps',authors:'Edu-Data Nigeria Research Team · DO Take Action',findings:[{val:'37.2M',lbl:'Total enrolled students Q4 2024',color:'var(--green)'},{val:'+3.2%',lbl:'Year-on-year enrollment growth',color:'var(--green)'},{val:'−3.1%',lbl:'Per-student funding in real terms',color:'var(--red)'}],body:`<div class="dr-sec"><div class="dr-sec-title">Executive Summary</div><p class="dr-p">Nigeria's Q4 2024 education data presents a story of two realities: encouraging enrollment growth at the top line, and deepening resource stress underneath. Total enrollment across all levels reached 37.2 million — the highest recorded figure — driven by improved primary access in the South-West and North-Central zones. Yet per-student public funding fell to ₦48,200 in real terms, a 3.1% decline driven by inflation outpacing nominal budget increases.</p><p class="dr-p">This report synthesises data from UBEC, NBS, FME, and World Bank Nigeria education indicators to provide a comprehensive Q4 assessment for policymakers, development partners, and civil society.</p></div><div class="dr-sec"><div class="dr-sec-title">Enrollment Performance</div><p class="dr-p">Primary school enrollment accounts for 22.1 million of the national total — a 3.4% increase year-on-year. Growth is concentrated in six states: Lagos (2.1M), Kano (1.85M), Oyo (1.2M), Kaduna (1.1M), Rivers (890K), and Ogun (830K), which together represent 44% of total national enrollment.</p><div class="dr-callout"><strong>Notable finding:</strong> Net Enrollment Rate rose from 65.3% in 2023 to 67.4% in 2024. Nigeria still has an estimated 10.2 million out-of-school children — the world's second-largest such population.</div></div><div class="dr-sec"><div class="dr-sec-title">Financing Analysis</div><p class="dr-p">The federal education budget reached ₦1.38 trillion in nominal terms in 2024. However, adjusted for inflation (CPI: 33.2%), real education expenditure has declined for the fourth consecutive year.</p><table class="dr-tbl"><thead><tr><th>Zone</th><th>₦/Student</th><th>Change vs 2023</th><th>26% Met?</th></tr></thead><tbody><tr><td>South-West</td><td>₦34,200</td><td style="color:var(--green)">+2.1%</td><td style="color:var(--green)">Yes (6/6)</td></tr><tr><td>South-East</td><td>₦28,100</td><td style="color:var(--orange)">−0.8%</td><td style="color:var(--orange)">Partial (3/5)</td></tr><tr><td>North-Central</td><td>₦21,900</td><td style="color:var(--red)">−4.2%</td><td style="color:var(--red)">No (1/6)</td></tr><tr><td>North-East</td><td>₦15,900</td><td style="color:var(--red)">−6.1%</td><td style="color:var(--red)">No (0/6)</td></tr><tr><td>North-West</td><td>₦16,800</td><td style="color:var(--red)">−5.3%</td><td style="color:var(--red)">No (0/7)</td></tr></tbody></table></div><div class="dr-sec"><div class="dr-sec-title">Policy Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Ring-fence education allocations.</strong> State legislatures should enact budget protection clauses preventing mid-year reallocation of education votes.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Index per-student funding to inflation.</strong> UBEC and FME should jointly develop an Education Financing Index that automatically adjusts capitation grants to track CPI movements.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Targeted enrollment drives in the North.</strong> Community mobilisation grants tied to female enrollment targets should be prioritised in 2025 state budgets.</div></div></div>`},
 {tag:'g',tagText:'Research',date:'November 2024',pages:'32 pages',title:'The Out-of-School Children Crisis: North-East Nigeria Analysis 2024',authors:'Edu-Data Nigeria Research Team · DO Take Action',findings:[{val:'10.2M',lbl:'Children out of school nationally',color:'var(--red)'},{val:'34%',lbl:'From Borno, Yobe & Zamfara alone',color:'var(--red)'},{val:'72%',lbl:'Of OoSC in conflict-affected LGAs',color:'var(--orange)'}],body:`<div class="dr-sec"><div class="dr-sec-title">Executive Summary</div><p class="dr-p">Nigeria remains home to the world's second-largest population of out-of-school children (OoSC), estimated at 10.2 million as of Q3 2024. The North-East geopolitical zone — Borno, Yobe, Adamawa, Gombe, Bauchi, and Taraba — accounts for 3.5 million children, or 34% of the national total, despite representing only 14% of Nigeria's population.</p></div><div class="dr-sec"><div class="dr-sec-title">State-Level Breakdown</div><table class="dr-tbl"><thead><tr><th>State</th><th>OoSC Estimate</th><th>OoSC Rate</th><th>Primary Driver</th></tr></thead><tbody><tr><td>Borno</td><td>820,000</td><td style="color:var(--red)">61%</td><td>Armed conflict, displacement</td></tr><tr><td>Yobe</td><td>630,000</td><td style="color:var(--red)">58%</td><td>Conflict spillover, poverty</td></tr><tr><td>Zamfara</td><td>590,000</td><td style="color:var(--red)">52%</td><td>Banditry, school attacks</td></tr><tr><td>Adamawa</td><td>480,000</td><td style="color:var(--orange)">43%</td><td>Displacement, low GPI</td></tr><tr><td>Gombe</td><td>410,000</td><td style="color:var(--orange)">39%</td><td>Poverty, distance to school</td></tr><tr><td>Bauchi</td><td>380,000</td><td style="color:var(--orange)">36%</td><td>Low female enrollment</td></tr></tbody></table><div class="dr-callout alert"><strong>Critical Alert:</strong> 72% of North-East OoSC are in LGAs classified as conflict-affected. School attacks in Borno and Yobe displaced an estimated 218,000 students in 2023–2024.</div></div><div class="dr-sec"><div class="dr-sec-title">Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Safe Schools acceleration.</strong> Scale from 14 to all 112 LGAs in the North-East, prioritising the 28 highest-risk LGAs with documented attack histories.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Accelerated Learning Programmes.</strong> Fund a 3-year ALP expansion targeting 1.2M overage OoSC through flexible, community-based delivery.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Real-time OoSC tracking.</strong> Deploy Edu-Data's LGA-level monitoring module to flag enrollment drops exceeding 5% within 30 days.</div></div></div>`},
-{tag:'o',tagText:'Policy Note',date:'October 2024',pages:'12 pages',title:"Tracking the 26% Education Budget Commitment: Who's Complying?",authors:'Edu-Data Nigeria Policy Analysis Unit · DO Take Action',findings:[{val:'7/36',lbl:'States meeting the 26% Abuja target',color:'var(--orange)'},{val:'14.8%',lbl:'Average state education budget share',color:'var(--red)'},{val:'₦420B',lbl:'Estimated annual underfunding gap',color:'var(--red)'}],body:`<div class="dr-sec"><div class="dr-sec-title">Background</div><p class="dr-p">In 2001, African Union member states signed the Dakar Framework, committing to allocate at least 26% of national budgets to education. Nigeria has never met this target at the federal level. This policy note analyses 2024 state-by-state budget data to assess compliance and quantify the financing gap.</p><div class="dr-callout warn"><strong>Key finding:</strong> The national average education allocation across all 36 states in 2024 was 14.8% — barely half the 26% commitment. Only Lagos, Ogun, Anambra, FCT, Ekiti, Enugu, and Rivers met or exceeded the target.</div></div><div class="dr-sec"><div class="dr-sec-title">Compliance Analysis</div><table class="dr-tbl"><thead><tr><th>State</th><th>Education %</th><th>Status</th><th>₦ Gap</th></tr></thead><tbody><tr><td>Lagos</td><td style="color:var(--green)">31.2%</td><td style="color:var(--green)">✓ Compliant</td><td>—</td></tr><tr><td>FCT Abuja</td><td style="color:var(--green)">28.7%</td><td style="color:var(--green)">✓ Compliant</td><td>—</td></tr><tr><td>Kano</td><td style="color:var(--orange)">18.3%</td><td style="color:var(--orange)">⚠ Below target</td><td>₦42.1B</td></tr><tr><td>Borno</td><td style="color:var(--red)">9.4%</td><td style="color:var(--red)">✗ Critical gap</td><td>₦18.7B</td></tr><tr><td>Zamfara</td><td style="color:var(--red)">8.1%</td><td style="color:var(--red)">✗ Critical gap</td><td>₦14.2B</td></tr></tbody></table><p class="dr-p">The aggregate underfunding gap totals an estimated ₦420 billion — equivalent to approximately 84,000 new classrooms or the annual salary of 560,000 primary teachers.</p></div><div class="dr-sec"><div class="dr-sec-title">Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Mandatory public reporting.</strong> UBEC should require all 36 states to publish quarterly education expenditure reports as a condition for federal matching grants.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Performance-linked FAAC transfers.</strong> Include a 5% compliance bonus for states meeting or exceeding the 26% threshold.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Civil society budget tracking.</strong> Platforms like Edu-Data should be formally recognised as accountability partners with access to state expenditure data.</div></div></div>`},
+{tag:'o',tagText:'Policy Note',date:'December 2026',pages:'Verified',verified:true,title:"2026 State Education Budgets: Who Meets the 15–20% Benchmark?",authors:'Edu-Data Nigeria Policy Analysis Unit · DO Take Action',findings:[{val:'20/36',lbl:'States allocating ≥15% of their 2026 budget to education',color:'var(--orange)'},{val:'₦5.63tn',lbl:'Combined 2026 education allocations, 36 states + FCT (14.2% of budgets)',color:'var(--green)'},{val:'≈4.0%',lbl:'Federal 2026 education share (₦2.73tn of ₦68.30tn)',color:'var(--red)'}],body:`<div class="dr-sec"><div class="dr-sec-title">The benchmark</div><p class="dr-p">UNESCO's Education 2030 Framework for Action recommends that governments allocate 15–20% of public expenditure (or 4–6% of GDP) to education. The frequently quoted "26%" is not a UNESCO or Abuja Declaration target; the Abuja Declaration's 15% target is for health. This note measures every state's approved 2026 budget against the 15–20% range.</p></div><div class="dr-sec"><div class="dr-sec-title">Headline findings</div><p class="dr-p">Across the 36 states and FCT, approved 2026 budgets total about ₦39.62tn, of which about ₦5.63tn (14.2%) is allocated to education. Twenty of 36 states reach the 15% minimum; five reach 20% (Enugu 32.21%, Kano 28.6%, Jigawa 25.0%, Kaduna 24.7%, Benue 21.4%). Only Enugu and Kano exceed 26%.</p><div class="dr-callout warn"><strong>Lowest shares:</strong> Lagos 5.3% (₦234.6bn of ₦4.4tn), Imo 5.89%, Edo 6.35%, Zamfara 7.5%, Bayelsa 7.52%, Akwa Ibom 8.15%. FCT shows 7.09%, but that counts only its ₦162bn education capital vote.</div></div><div class="dr-sec"><div class="dr-sec-title">Top and bottom states, 2026 approved budgets</div><table class="dr-tbl"><thead><tr><th>State</th><th>Education %</th><th>Education ₦</th><th>vs 15%</th></tr></thead><tbody><tr><td>Enugu</td><td style="color:var(--green)">32.21%</td><td>₦521.87bn</td><td style="color:var(--green)">✓ Above</td></tr><tr><td>Kano</td><td style="color:var(--green)">28.6%</td><td>≈₦423.3bn</td><td style="color:var(--green)">✓ Above</td></tr><tr><td>Jigawa</td><td style="color:var(--green)">25.0%</td><td>≈₦225.5bn</td><td style="color:var(--green)">✓ Above</td></tr><tr><td>Benue</td><td style="color:var(--green)">21.4%</td><td>₦148.73bn</td><td style="color:var(--green)">✓ Above</td></tr><tr><td>Edo</td><td style="color:var(--red)">6.35%</td><td>₦59.72bn</td><td style="color:var(--red)">✗ Below</td></tr><tr><td>Imo</td><td style="color:var(--red)">5.89%</td><td>₦86.6bn</td><td style="color:var(--red)">✗ Below</td></tr><tr><td>Lagos</td><td style="color:var(--red)">5.3%</td><td>₦234.6bn</td><td style="color:var(--red)">✗ Below</td></tr></tbody></table><p class="dr-p">≈ = derived from the reported share × total budget (the source reported shares only for North-west states). Full 37-row table with sources: Financing section.</p></div><div class="dr-sec"><div class="dr-sec-title">Allocation is not spending</div><p class="dr-p">BudgIT's H1 2026 review found 34 states spent ₦1.049tn on education in January–June 2026. Execution varies sharply: Jigawa devoted 29.9% of actual spending to education, while Akwa Ibom spent 0.6%. In 2025, Kano spent ₦99.69bn of its ₦185.59bn education budget (53.7%), leaving ₦85.9bn unspent.</p><div class="dr-callout alert"><strong>Federal squeeze:</strong> BudgIT's analysis of the 2026 Appropriation Act puts federal education at ₦2.73tn (≈4.0% of spending), and UBEC's allocation fell 31.4% to ₦441.92bn. Lower UBEC funding means less matching-grant money reaching states.</div></div><div class="dr-sec"><div class="dr-sec-title">Data caveats</div><p class="dr-p">Kogi's source figures conflict: ₦169.99bn of ₦820.49bn is 20.7%, but the report states 17.1%. Proposal-stage figures differ from approved budgets for several states (Anambra was reported at 46.9% when proposed, 10.14% approved). Rivers (signed Sept 2026) and FCT are not covered by BudgIT's spending reviews.</p></div><div class="dr-sec"><div class="dr-sec-title">Suggestions for decision-makers</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Track releases, not just allocations.</strong> State Assemblies can require quarterly education budget performance reports; the gap between allocation and spend is where children lose out.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Protect counterpart funds.</strong> With UBEC cut 31.4%, states should ring-fence UBEC matching counterpart funds so available grants are not left unaccessed.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Publish itemised budgets.</strong> States and FCT that bundle education with other social services should publish education-specific lines so citizens can verify the share.</div></div></div><div class="dr-sec"><div class="dr-sec-title">Sources</div><p class="dr-p">Premium Times zonal 2026 state budget analyses (Apr & Oct 2026); TheCitizen (Rivers); TheCable (FCT); BudgIT State of States 2026, H1 2026 Education Expenditure, 2026 FG Approved Budget Analysis. Links in the Sources section. Retrieved 18 Dec 2026.</p></div>`},
 {tag:'g',tagText:'Research',date:'September 2024',pages:'24 pages',title:'Teacher-Pupil Ratios: A State-by-State Deficit Analysis',authors:'Edu-Data Nigeria Research Team · DO Take Action',findings:[{val:'277K',lbl:'Teacher shortfall at primary level',color:'var(--red)'},{val:'1:62',lbl:'North-West average vs 1:40 target',color:'var(--red)'},{val:'31%',lbl:'Teachers lacking minimum qualification',color:'var(--orange)'}],body:`<div class="dr-sec"><div class="dr-sec-title">Executive Summary</div><p class="dr-p">Nigeria's teacher crisis is simultaneously a quantity and quality problem. The national Teacher-Pupil Ratio (TPR) stands at 1:46 — above UNESCO's recommended maximum — but this average conceals extreme state-level disparities. In the North-West, the average TPR reaches 1:62, while rural LGAs in Zamfara record ratios exceeding 1:90. Meanwhile, 31% of practising teachers lack the Nigeria Certificate in Education (NCE) minimum qualification.</p></div><div class="dr-sec"><div class="dr-sec-title">Regional Disparities</div><table class="dr-tbl"><thead><tr><th>Zone</th><th>Avg TPR</th><th>Qualified %</th><th>Female Teachers %</th></tr></thead><tbody><tr><td>South-West</td><td style="color:var(--green)">1:36</td><td style="color:var(--green)">84%</td><td style="color:var(--green)">52%</td></tr><tr><td>South-East</td><td style="color:var(--green)">1:38</td><td style="color:var(--green)">81%</td><td style="color:var(--green)">49%</td></tr><tr><td>North-Central</td><td style="color:var(--orange)">1:49</td><td style="color:var(--orange)">67%</td><td style="color:var(--orange)">38%</td></tr><tr><td>North-East</td><td style="color:var(--red)">1:57</td><td style="color:var(--red)">46%</td><td style="color:var(--red)">18%</td></tr><tr><td>North-West</td><td style="color:var(--red)">1:62</td><td style="color:var(--red)">41%</td><td style="color:var(--red)">21%</td></tr></tbody></table><div class="dr-callout alert"><strong>Crisis zone:</strong> Zamfara State records the worst TPR at 1:89. A child in Zamfara has access to less than half the teacher attention of a child in Lagos (1:32).</div></div><div class="dr-sec"><div class="dr-sec-title">Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Emergency Teacher Training Programme.</strong> Fast-track a 24-month distance NCE programme targeting 277,000 unqualified practitioners via NTI partnerships.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Northern deployment incentives.</strong> Introduce a ₦60,000/month hardship supplement for qualified teachers in LGAs with TPR exceeding 1:60.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Real-time TPR monitoring.</strong> Integrate IPPIS payroll data with Edu-Data's school mapping to produce monthly LGA-level TPR dashboards for State UBEBs.</div></div></div>`},
 {tag:'y',tagText:'Monthly Brief',date:'August 2024',pages:'15 pages',title:'Digital Infrastructure in Nigerian Schools: EdTech Readiness Index 2024',authors:'Edu-Data Nigeria Research Team · DO Take Action',findings:[{val:'18.4%',lbl:'Schools with internet connectivity',color:'var(--red)'},{val:'₦280B',lbl:'Estimated digital infrastructure gap',color:'var(--orange)'},{val:'61%',lbl:'Lagos connectivity vs 4.2% Borno',color:'var(--green)'}],body:`<div class="dr-sec"><div class="dr-sec-title">Executive Summary</div><p class="dr-p">The 2024 Edu-Data EdTech Readiness Index (ERI) presents a composite measure of digital infrastructure across Nigeria's 58,841 registered schools. The national ERI score stands at 24.7 out of 100. Only 18.4% of schools have any form of internet connectivity — up from 14.1% in 2022, but far below the 60% target set in Nigeria's NDEPS 2020–2030. At current growth rates, Nigeria will not reach 60% school connectivity until 2041.</p></div><div class="dr-sec"><div class="dr-sec-title">State Connectivity Rankings</div><table class="dr-tbl"><thead><tr><th>Rank</th><th>State</th><th>Connectivity %</th><th>ERI Score</th></tr></thead><tbody><tr><td>1</td><td>Lagos</td><td style="color:var(--green)">61.2%</td><td style="color:var(--green)">68/100</td></tr><tr><td>2</td><td>FCT Abuja</td><td style="color:var(--green)">58.4%</td><td style="color:var(--green)">64/100</td></tr><tr><td>3</td><td>Rivers</td><td style="color:var(--green)">44.1%</td><td style="color:var(--green)">51/100</td></tr><tr><td>35</td><td>Yobe</td><td style="color:var(--red)">4.7%</td><td style="color:var(--red)">7/100</td></tr><tr><td>36</td><td>Borno</td><td style="color:var(--red)">4.2%</td><td style="color:var(--red)">6/100</td></tr></tbody></table><div class="dr-callout warn"><strong>The digital divide within Nigeria is wider than the divide between many countries.</strong> The gap between Lagos (ERI: 68) and Borno (ERI: 6) is larger than the gap between Kenya and Nigeria as a whole.</div></div><div class="dr-sec"><div class="dr-sec-title">Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Accelerate USPF school connectivity grants.</strong> NCC should increase annual USPF disbursements to schools 4× to ₦16B, prioritising LGAs with zero connected schools.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>MNO zero-rating for educational platforms.</strong> Mandate that MTN, Airtel, Glo, and 9mobile zero-rate approved educational platforms for data-free access.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Offline-first EdTech procurement.</strong> FME's guidelines should mandate offline functionality as a minimum requirement for any platform receiving federal subsidy.</div></div></div>`},
 {tag:'o',tagText:'Policy Note',date:'July 2024',pages:'20 pages',title:'Gender Parity in Secondary Education: Progress and Remaining Gaps',authors:'Edu-Data Nigeria Policy Analysis Unit · DO Take Action',findings:[{val:'0.87',lbl:'National Gender Parity Index 2024',color:'var(--orange)'},{val:'0.68',lbl:'North-West GPI — lowest in Nigeria',color:'var(--red)'},{val:'0.97',lbl:'South-West GPI — near parity',color:'var(--green)'}],body:`<div class="dr-sec"><div class="dr-sec-title">Executive Summary</div><p class="dr-p">Nigeria's national Gender Parity Index improved from 0.77 in 2015 to 0.87 in 2024 at primary level. However, this aggregate progress conceals deepening polarisation: national GPI falls to 0.72 at tertiary level, and the North-West records a senior secondary GPI of just 0.48 — meaning fewer than half as many girls as boys transition from JSS to SSS.</p></div><div class="dr-sec"><div class="dr-sec-title">GPI Across Levels and Regions</div><table class="dr-tbl"><thead><tr><th>Zone</th><th>Primary GPI</th><th>JSS GPI</th><th>SSS GPI</th><th>2030 Target?</th></tr></thead><tbody><tr><td>South-West</td><td style="color:var(--green)">0.97</td><td style="color:var(--green)">0.94</td><td style="color:var(--green)">0.91</td><td style="color:var(--green)">Yes</td></tr><tr><td>South-East</td><td style="color:var(--green)">0.96</td><td style="color:var(--green)">0.93</td><td style="color:var(--green)">0.89</td><td style="color:var(--green)">Yes</td></tr><tr><td>North-Central</td><td style="color:var(--orange)">0.86</td><td style="color:var(--orange)">0.80</td><td style="color:var(--orange)">0.74</td><td style="color:var(--orange)">Uncertain</td></tr><tr><td>North-East</td><td style="color:var(--orange)">0.78</td><td style="color:var(--red)">0.71</td><td style="color:var(--red)">0.61</td><td style="color:var(--red)">No</td></tr><tr><td>North-West</td><td style="color:var(--red)">0.68</td><td style="color:var(--red)">0.59</td><td style="color:var(--red)">0.48</td><td style="color:var(--red)">No</td></tr></tbody></table><div class="dr-callout alert"><strong>The North-West emergency:</strong> At current trajectory, North-West GPI at SSS will reach 0.48 by 2030. Without radical intervention, the region is moving further from parity, not toward it.</div></div><div class="dr-sec"><div class="dr-sec-title">Recommendations</div><div class="dr-reco"><div class="dr-reco-num">1</div><div class="dr-reco-text"><strong>Conditional Cash Transfer expansion.</strong> Scale the Girls Education Project CCT from 180,000 to 1.2 million girls, targeting 74 LGAs with GPI below 0.60.</div></div><div class="dr-reco"><div class="dr-reco-num">2</div><div class="dr-reco-text"><strong>Female teacher parity quotas.</strong> Set a binding target of 40% female teachers in Northern states by 2027, with recruitment bonuses and community housing.</div></div><div class="dr-reco"><div class="dr-reco-num">3</div><div class="dr-reco-text"><strong>Real-time GPI monitoring.</strong> Integrate Edu-Data's gender parity module into SUBEB reporting to flag LGAs where female enrollment drops more than 3% month-on-month.</div></div></div>`}
@@ -1361,7 +1584,8 @@ function renderArticle(idx){
   document.getElementById('dr-prev').textContent='← '+ARTICLES[(idx-1+ARTICLES.length)%ARTICLES.length].tagText;
   document.getElementById('dr-next').textContent=ARTICLES[(idx+1)%ARTICLES.length].tagText+' →';
   const fh=`<div class="dr-findings">${a.findings.map(f=>`<div class="dr-finding"><div class="dr-finding-val" style="color:${f.color}">${f.val}</div><div class="dr-finding-lbl">${f.lbl}</div></div>`).join('')}</div>`;
-  document.getElementById('dr-body').innerHTML=fh+a.body;
+  const disc=a.verified?`<div class="dr-callout"><strong>Verified brief.</strong> Every figure is drawn from the cited sources listed in the Sources section (retrieved ${RETRIEVED}).</div>`:`<div class="dr-callout warn"><strong>Illustrative Phase 1 brief.</strong> Figures in this brief are seeded demonstration values, not verified statistics. Do not cite. Verified figures are in the Overview KPIs, Financing section and Sources.</div>`;
+  document.getElementById('dr-body').innerHTML=fh+disc+a.body;
 }
 </script>
 </body>
